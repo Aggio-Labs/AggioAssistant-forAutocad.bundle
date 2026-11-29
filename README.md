@@ -1,69 +1,69 @@
-# Claude Assistant pour AutoCAD
+# Claude Assistant for AutoCAD
 
-Une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur.
+**English** · [Français](README.fr.md)
 
-> **État : en construction.** L'Assistant est en train de sortir de [DynALisp](https://github.com/samagior/DynALisp), où il est né. Ce dépôt se remplit au fil des étapes du plan de migration.
+An AutoCAD palette that chats with **Claude** about the open drawing: Claude reads the drawing, suggests changes, and each change is applied only once the user approves it.
 
-## Ce qu'il fait
+> **Status: under construction.** The Assistant is being moved out of [DynALisp](https://github.com/samagior/DynALisp), where it started. This repository fills up step by step as the migration plan goes.
 
-- **Une palette de conversation** ancrée dans AutoCAD, avec *Reprendre la dernière conversation*.
-- **Des lectures libres** du dessin : informations du dessin, liste et détail des objets (avec les données étendues de toute application), sélection.
-- **Des écritures approuvées** : chaque changement passe par une carte d'approbation dans la palette et s'annule d'un seul `U`. Aucune écriture pendant une commande en cours.
-- **AutoLISP en option** : l'outil `run_lisp` attend le réglage *Allow Lisp*, éteint à l'installation, dans le menu de la palette.
-- **Une requête unique** en Lisp (`AggioLabs:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
-- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(AggioLabs:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
+## What it does
 
-## Ce qu'il faut
+- **A chat palette** docked in AutoCAD, with *Resume last chat*.
+- **Free reads** of the drawing: drawing information, the list and details of objects (with the extended data of every application), the selection.
+- **Approved writes**: every change goes through an approval card in the palette and is undone with a single `U`. No write while a command is running.
+- **Optional AutoLISP**: the `run_lisp` tool waits for the *Allow Lisp* setting, off on installation, in the palette menu.
+- **A single request** in Lisp (`AggioLabs:Run`), used by other programs such as DynALisp's Text Fix.
+- **Extensions**: a Lisp or .NET program registers with `(AggioLabs:Extension ...)` and adds its tools and instructions to the conversation. [DynALisp](https://github.com/samagior/DynALisp) is the first extension (materials, assemblies, presets, Quick Draw).
 
-- AutoCAD 2025 ou plus récent (et ses verticaux, comme AutoCAD Architecture), sous Windows.
-- [Claude Code](https://claude.com/claude-code), installé et connecté avec son propre compte Claude. Le plug-in peut l'installer pour l'utilisateur ; il n'utilise jamais de clé d'API.
+## Requirements
 
-## Confidentialité et sécurité
+- AutoCAD 2025 or later (and its verticals, such as AutoCAD Architecture), on Windows.
+- [Claude Code](https://claude.com/claude-code), installed and signed in with the user's own Claude account. The plug-in can install it for the user; it never uses an API key.
 
-- Claude Code tourne isolé : sans ses outils, sans les réglages ni les serveurs MCP de l'utilisateur. Il n'atteint le dessin que par le serveur MCP du plug-in, sur `127.0.0.1`, avec un jeton propre à chaque session.
-- Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
-- Ce que l'utilisateur écrit et ce que Claude lit du dessin est envoyé à Claude par Claude Code, sous le compte et selon les conditions de l'utilisateur.
+## Privacy and security
 
-## Commandes
+- Claude Code runs isolated: without its tools, and without the user's settings or MCP servers. It reaches the drawing only through the plug-in's MCP server, on `127.0.0.1`, with a token of its own for each session.
+- Nothing in the drawing is changed without the user's approval.
+- What the user writes and what Claude reads from the drawing are sent to Claude by Claude Code, under the user's account and terms.
 
-| Commande | Rôle |
+## Commands
+
+| Command | Role |
 |---|---|
-| `AGLBASSISTANT` | Ouvre la palette |
-| `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
+| `AGLBASSISTANT` | Opens the palette |
+| `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
 
-Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.
+The `AGLB` prefix is provisional until it is registered with Autodesk.
 
-## Versions d'AutoCAD
+## AutoCAD versions
 
-| AutoCAD | .NET | Composant |
+| AutoCAD | .NET | Component |
 |---|---|---|
 | 2025, 2026 | .NET 8 | `Win64/Net8` |
 | 2027 | .NET 10 | `Win64/Net10` |
 
-## Installer
+## Install
 
-Le plug-in s'installe par son setup (`AggioLabs.Assistant.AutoCAD.bundle` dans `%ProgramData%\Autodesk\ApplicationPlugins`), puis par l'Autodesk App Store. Les DLL ne sont pas commises dans ce dépôt : elles sont construites par la CI.
+The plug-in is installed by its setup (`AggioLabs.Assistant.AutoCAD.bundle` in `%ProgramData%\Autodesk\ApplicationPlugins`), later through the Autodesk App Store. The DLLs are not committed to this repository: they are built by CI.
 
-## Construire
+## Build
 
-Une fois le code importé :
-
-Le plug-in se construit sur le paquet [`AggioLabs.Assistant.Core`](https://github.com/Aggio-Labs/ClaudeAssistant-Core), pour .NET 8 et .NET 10 :
+The plug-in is built on the [`AggioLabs.Assistant.Core`](https://github.com/Aggio-Labs/ClaudeAssistant-Core) package, for .NET 8 and .NET 10. Once the code is imported:
 
 ```
 dotnet build -c Release
 ```
 
-## La famille Claude Assistant
+## The Claude Assistant family
 
-| Dépôt | Rôle |
+| Repository | Role |
 |---|---|
-| [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
-| [ClaudeAssistant-forAutocad](https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad) | Le plug-in AutoCAD |
-| [ClaudeAssistant-forRevit](https://github.com/Aggio-Labs/ClaudeAssistant-forRevit) | Le plug-in Revit (plus tard) |
-| [Autodesk-forClaudeAssistant](https://github.com/Aggio-Labs/Autodesk-forClaudeAssistant) | Le plugin de l'annuaire de Claude |
+| [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core) | The shared core, independent of any Autodesk software |
+| [ClaudeAssistant-forAutocad](https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad) | The AutoCAD plug-in |
+| [ClaudeAssistant-forRevit](https://github.com/Aggio-Labs/ClaudeAssistant-forRevit) | The Revit plug-in (later) |
+| [Autodesk-forClaudeAssistant](https://github.com/Aggio-Labs/Autodesk-forClaudeAssistant) | The Claude directory plugin |
 
-## Licence
+## License
 
-Copyright © 2026 Aggio Labs. Distribué sous la licence publique générale GNU, version 3 ([GPL v3](LICENSE)) : chacun peut utiliser, modifier et redistribuer ce code, à condition que toute version distribuée reste sous GPL v3 avec son code source.
+Copyright © 2026 Aggio Labs. Released under the GNU General Public License, version 3 ([GPL v3](LICENSE)): anyone may use, modify and redistribute this code, provided that any distributed version stays under GPL v3 with its source code.
 
