@@ -1,4 +1,4 @@
-// Plugin.cs - DynALisp.Assistant: the Lisp functions of the Assistant
+// Plugin.cs - AggioLabs.Assistant.AutoCAD: the Lisp functions of the Assistant
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -55,11 +55,12 @@ using System.Linq;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Runtime;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-[assembly: ExtensionApplication(typeof(DynALisp.Assistant.Plugin))]
-[assembly: CommandClass(typeof(DynALisp.Assistant.Bridge))]
+[assembly: ExtensionApplication(typeof(AggioLabs.Assistant.AutoCAD.Plugin))]
+[assembly: CommandClass(typeof(AggioLabs.Assistant.AutoCAD.Bridge))]
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     public class Plugin : IExtensionApplication
     {
@@ -67,7 +68,7 @@ namespace DynALisp.Assistant
         // (Host.cs), and the selection of each drawing is kept as it changes (Tools.cs).
         public void Initialize()
         {
-            Assistant.Host = new AutoCadHost();
+            CoreHost.Current = new AutoCadHost();
             Settings.Migrate();
             Host.Main = System.Windows.Threading.Dispatcher.CurrentDispatcher;
             try { Selection.Watch(); } catch { }
@@ -168,20 +169,20 @@ namespace DynALisp.Assistant
                 if (!string.IsNullOrEmpty(schema)) { cmd.Add("--json-schema"); cmd.Add(schema); }
                 var o = Cli.Run(exe, cmd, input, timeout * 1000);
                 if (o.TimedOut) return Answer(false, "Claude Code did not answer in " + timeout + " s.");
-                var r = Json.TryParse(o.Out.Trim());
+                var r = JsonText.TryParse(o.Out.Trim());
                 if (r == null)
                 {
                     var err = (o.Err.Trim() != "" ? o.Err : o.Out).Trim();
                     return Answer(false, err == "" ? "Claude Code returned nothing (exit code " + o.Exit + ")." : err);
                 }
-                if (Json.Get(r, "is_error") is bool bad && bad)
-                    return Answer(false, Json.Text(r, "result") ?? Json.Text(r, "subtype") ?? "Claude Code returned an error.");
+                if (JsonText.Get(r, "is_error") is bool bad && bad)
+                    return Answer(false, JsonText.Text(r, "result") ?? JsonText.Text(r, "subtype") ?? "Claude Code returned an error.");
                 if (!string.IsNullOrEmpty(schema))
                 {
-                    var so = Json.Get(r, "structured_output");
-                    if (so != null) return Answer(true, Json.Write(so));
+                    var so = JsonText.Get(r, "structured_output");
+                    if (so != null) return Answer(true, JsonText.Write(so));
                 }
-                return Answer(true, Json.Text(r, "result") ?? "");
+                return Answer(true, JsonText.Text(r, "result") ?? "");
             }
             catch (System.Exception e)
             {
@@ -251,8 +252,8 @@ namespace DynALisp.Assistant
                 var st = Cli.AuthStatus(exe);
                 if (st != null)
                 {
-                    pairs.Add(new KeyValuePair<string, string>("loggedIn", Json.Get(st, "loggedIn") is bool b && b ? "1" : "0"));
-                    pairs.Add(new KeyValuePair<string, string>("authMethod", Json.Text(st, "authMethod") ?? ""));
+                    pairs.Add(new KeyValuePair<string, string>("loggedIn", JsonText.Get(st, "loggedIn") is bool b && b ? "1" : "0"));
+                    pairs.Add(new KeyValuePair<string, string>("authMethod", JsonText.Text(st, "authMethod") ?? ""));
                 }
             }
             pairs.Add(new KeyValuePair<string, string>("apiKey", Cli.ApiKeySet() ? "1" : "0"));

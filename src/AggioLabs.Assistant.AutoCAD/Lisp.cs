@@ -1,4 +1,4 @@
-// Lisp.cs - DynALisp.Assistant: the calls of the tools to Lisp
+// Lisp.cs - AggioLabs.Assistant.AutoCAD: the calls of the tools to Lisp
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -39,8 +39,9 @@ using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
 using Autodesk.AutoCAD.Runtime;
 using CoreApp = Autodesk.AutoCAD.ApplicationServices.Core.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static class Lisp
     {

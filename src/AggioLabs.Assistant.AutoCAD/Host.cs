@@ -1,4 +1,4 @@
-// Host.cs - DynALisp.Assistant: runs the work of the tools on the thread of AutoCAD
+// Host.cs - AggioLabs.Assistant.AutoCAD: runs the work of the tools on the thread of AutoCAD
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -34,8 +34,9 @@ using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static class Host
     {

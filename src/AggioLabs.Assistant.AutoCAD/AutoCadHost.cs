@@ -1,4 +1,4 @@
-// AutoCadHost.cs - DynALisp.Assistant: what AutoCAD gives the core of the Assistant
+// AutoCadHost.cs - AggioLabs.Assistant.AutoCAD: what AutoCAD gives the core of the Assistant
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// The IHost of AutoCAD (Core\Contract.cs), given to the core when the plugin loads
-// (Plugin.Initialize). The names below are those of the Assistant while it ships with
-// DynALisp; they change with the plugin of its own (AggioLabs.Assistant.AutoCAD).
+// The IHost and IHostView of AutoCAD (the contract of AggioLabs.Assistant.Core), given to the
+// core when the plugin loads (Plugin.Initialize). Its names are new, so that nothing crosses
+// the Assistant that shipped with DynALisp (dynalisp, %LOCALAPPDATA%\DynALisp\Assistant):
 //
-//   ServerName      dynalisp: the tools are mcp__dynalisp__<name> for Claude Code
-//   TokenVariable   DYL_ASSISTANT_TOKEN
-//   Workspace       %LOCALAPPDATA%\DynALisp\Assistant
+//   ServerName      aggiolabs-autocad: the tools are mcp__aggiolabs-autocad__<name>
+//   TokenVariable   AGGIOLABS_ASSISTANT_TOKEN
+//   Workspace       %LOCALAPPDATA%\AggioLabs\Assistant\AutoCAD
 //   Tools           those of AutoCAD (Tools.cs), then those of the extensions (Extensions.cs)
 //   Prompt          Prompt.txt of this folder (in the DLL), then the instructions of the
 //                   extensions
@@ -36,18 +36,19 @@ using System.Reflection;
 using System.Text;
 using System.Windows;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
-    sealed class AutoCadHost : IHost
+    sealed class AutoCadHost : IHost, IHostView
     {
         // The page the Open Docs button opens: the one given by the command that showed the
-        // palette (Dyl-Assistant gives the docs of DynALisp), else this one.
-        public static string Docs = "https://samagior.github.io/DynALisp.docs/Dynalisp/Utilities/Dyl-Assistant.htm";
+        // palette (Dyl-Assistant of DynALisp gives its own page), else this one.
+        public static string Docs = "https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad#readme";
 
-        public string ServerName => "dynalisp";
-        public string TokenVariable => "DYL_ASSISTANT_TOKEN";
-        public string Workspace => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DynALisp", "Assistant");
+        public string ServerName => "aggiolabs-autocad";
+        public string TokenVariable => "AGGIOLABS_ASSISTANT_TOKEN";
+        public string Workspace => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AggioLabs", "Assistant", "AutoCAD");
 
         public string Welcome =>
             "Ask about AutoCAD or AutoLISP, or about the drawing: the Assistant reads it, and changes it or runs a command once you allow it. Select objects before asking about them."
@@ -57,13 +58,13 @@ namespace DynALisp.Assistant
 
         public List<ToolSpec> Tools()
         {
-            var l = new List<ToolSpec>(DynALisp.Assistant.Tools.List());
+            var l = new List<ToolSpec>(AggioLabs.Assistant.AutoCAD.Tools.List());
             l.AddRange(Extensions.Tools());
             return l;
         }
 
         public object Call(string name, Dictionary<string, object> args, string useId) =>
-            Extensions.Has(name) ? Extensions.Call(name, args, useId) : DynALisp.Assistant.Tools.Call(name, args, useId);
+            Extensions.Has(name) ? Extensions.Call(name, args, useId) : AggioLabs.Assistant.AutoCAD.Tools.Call(name, args, useId);
 
         public string Refuse(string tool) =>
             tool == "run_lisp" && !Settings.AllowLisp
@@ -73,7 +74,7 @@ namespace DynALisp.Assistant
         public Card Summary(string tool, Dictionary<string, object> input) =>
             Extensions.Has(tool)
                 ? Extensions.Summary(tool, input)
-                : Host.Read((doc, tr) => DynALisp.Assistant.Tools.Summary(tool, input, doc, tr));
+                : Host.Read((doc, tr) => AggioLabs.Assistant.AutoCAD.Tools.Summary(tool, input, doc, tr));
 
         public object Target() => Host.OnMain(() => Host.Doc());
 
@@ -83,7 +84,7 @@ namespace DynALisp.Assistant
         public string Prompt()
         {
             string text = "";
-            using (var s = typeof(AutoCadHost).Assembly.GetManifestResourceStream("DynALisp.Assistant.Prompt.txt"))
+            using (var s = typeof(AutoCadHost).Assembly.GetManifestResourceStream("AggioLabs.Assistant.AutoCAD.Prompt.txt"))
                 if (s != null) using (var r = new StreamReader(s, Encoding.UTF8)) text = r.ReadToEnd();
             var ext = Extensions.Prompt();
             return string.IsNullOrWhiteSpace(ext) ? text : text.TrimEnd() + "\n\n" + ext;

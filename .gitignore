@@ -1,0 +1,6 @@
+# Built by dotnet build, never committed: the plug-in is installed by its setup.
+bin/
+obj/
+bundle/Contents/Win64/
+*.user
+.vs/

@@ -1,4 +1,4 @@
-// Settings.cs - DynALisp.Assistant: the settings of the Assistant in AutoCAD
+// Settings.cs - AggioLabs.Assistant.AutoCAD: the settings of the Assistant in AutoCAD
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -26,8 +26,9 @@
 using System;
 using Autodesk.AutoCAD.DatabaseServices;
 using Microsoft.Win32;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static class Settings
     {

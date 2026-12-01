@@ -1,4 +1,4 @@
-// Writes.cs - DynALisp.Assistant: the tools that change the drawing, and their approval card
+// Writes.cs - AggioLabs.Assistant.AutoCAD: the tools that change the drawing, and their approval card
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// Nothing changes the drawing without a click of the user (Core\Approvals.cs): Summary says in
+// Nothing changes the drawing without a click of the user (Approvals of AggioLabs.Assistant.Core): Summary says in
 // one sentence what a call will do, in which drawing, the objects it changes highlighted while
 // its card is open (Palette.Ask); once allowed, the tool runs in the drawing approved only
 // (Approvals.Take), in one undo group (Host.Write): one U undoes it. Allow for this chat is
@@ -31,8 +31,9 @@ using Autodesk.AutoCAD.Colors;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static partial class Tools
     {
@@ -74,9 +75,9 @@ namespace DynALisp.Assistant
                 case "create_entities":
                 {
                     var items = Items(a, "items");
-                    var kinds = items.GroupBy(i => (Json.Text(i, "type") ?? "?").ToLowerInvariant())
+                    var kinds = items.GroupBy(i => (JsonText.Text(i, "type") ?? "?").ToLowerInvariant())
                         .Select(g => Count(g.Count(), Noun(g.Key)));
-                    var layers = items.Select(i => Json.Text(i, "layer")).Where(l => !string.IsNullOrEmpty(l)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+                    var layers = items.Select(i => JsonText.Text(i, "layer")).Where(l => !string.IsNullOrEmpty(l)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
                     c.Title = "Create " + Join(kinds) + (layers.Count == 1 ? " on " + layers[0] : layers.Count > 1 ? " on " + layers.Count + " layers" : "");
                     break;
                 }
@@ -87,12 +88,12 @@ namespace DynALisp.Assistant
                     foreach (var k in new[] { "layer", "color", "linetype", "lineweight", "move", "rotate", "scale", "text", "attributes" })
                         if (items.Any(i => i.ContainsKey(k))) what.Add(k == "move" ? "move" : k == "rotate" ? "rotate" : k == "scale" ? "scale" : k);
                     c.Title = "Change " + Count(items.Count, "object") + (what.Count > 0 ? ": " + string.Join(", ", what) : "");
-                    foreach (var i in items) AddObject(c, db, Json.Text(i, "handle"));
+                    foreach (var i in items) AddObject(c, db, JsonText.Text(i, "handle"));
                     break;
                 }
                 case "erase_entities":
                 {
-                    var hs = Strings(Json.Get(a, "handles"));
+                    var hs = Strings(JsonText.Get(a, "handles"));
                     if (hs.Count == 0) throw new ToolError("handles: give at least one handle.");
                     if (hs.Count > MaxItems) throw new ToolError("handles: " + MaxItems + " at most a call.");
                     foreach (var h in hs) AddObject(c, db, h);
@@ -103,20 +104,20 @@ namespace DynALisp.Assistant
                 {
                     var items = Items(a, "layers");
                     var lt = (LayerTable)tr.GetObject(db.LayerTableId, OpenMode.ForRead);
-                    var made = items.Select(i => Json.Text(i, "name") ?? "").Where(n => !lt.Has(n)).ToList();
+                    var made = items.Select(i => JsonText.Text(i, "name") ?? "").Where(n => !lt.Has(n)).ToList();
                     var changed = items.Count - made.Count;
                     var parts = new List<string>();
                     if (made.Count > 0) parts.Add("create " + (made.Count == 1 ? "layer " + made[0] : made.Count + " layers"));
                     if (changed > 0) parts.Add("change " + Count(changed, "layer"));
-                    var cur = items.FirstOrDefault(i => Json.Get(i, "current") is bool b && b);
-                    if (cur != null) parts.Add("make " + Json.Text(cur, "name") + " current");
+                    var cur = items.FirstOrDefault(i => JsonText.Get(i, "current") is bool b && b);
+                    if (cur != null) parts.Add("make " + JsonText.Text(cur, "name") + " current");
                     var s = string.Join(", ", parts);
                     c.Title = s.Length > 0 ? char.ToUpperInvariant(s[0]) + s.Substring(1) : "Change layers";
                     break;
                 }
                 case "run_lisp":
                 {
-                    var code = Json.Text(a, "code");
+                    var code = JsonText.Text(a, "code");
                     if (string.IsNullOrWhiteSpace(code)) throw new ToolError("code: give the AutoLISP code.");
                     c.Title = "Run this AutoLISP code";
                     c.Code = code;
@@ -170,7 +171,7 @@ namespace DynALisp.Assistant
 
         static List<Dictionary<string, object>> Items(Dictionary<string, object> a, string key)
         {
-            if (!(Json.Get(a, key) is List<object> l) || l.Count == 0) throw new ToolError(key + ": give at least one item.");
+            if (!(JsonText.Get(a, key) is List<object> l) || l.Count == 0) throw new ToolError(key + ": give at least one item.");
             if (l.Count > MaxItems) throw new ToolError(key + ": " + MaxItems + " at most a call.");
             var r = new List<Dictionary<string, object>>();
             foreach (var x in l)
@@ -188,7 +189,7 @@ namespace DynALisp.Assistant
 
         static List<string> CommandArgs(Dictionary<string, object> a)
         {
-            if (!(Json.Get(a, "command") is List<object> l) || l.Count == 0) throw new ToolError("command: give the command and its answers.");
+            if (!(JsonText.Get(a, "command") is List<object> l) || l.Count == 0) throw new ToolError("command: give the command and its answers.");
             if (l.Count > 100) throw new ToolError("command: 100 answers at most.");
             var cmd = l.Select(x => x is double d ? d.ToString("R", CultureInfo.InvariantCulture) : Convert.ToString(x, CultureInfo.InvariantCulture) ?? "").ToList();
             var name = cmd[0].Trim().TrimStart('_', '.', '\'').TrimStart('_', '.');
@@ -215,7 +216,7 @@ namespace DynALisp.Assistant
                 case "run_command": return RunCommand(doc, a);
                 case "run_lisp":
                     if (!Settings.AllowLisp) throw new ToolError("Allow Lisp is off in the menu of the palette: nothing was run.");
-                    return Host.WriteAsync(doc, (d, ed) => Task.FromResult(Json.Write(Lisp.Eval(Json.Text(a, "code") ?? ""))));
+                    return Host.WriteAsync(doc, (d, ed) => Task.FromResult(JsonText.Write(Lisp.Eval(JsonText.Text(a, "code") ?? ""))));
             }
             throw new ToolError("Unknown tool: " + tool);
         }
@@ -232,7 +233,7 @@ namespace DynALisp.Assistant
                 n++;
                 try
                 {
-                    var type = (Json.Text(i, "type") ?? "").ToLowerInvariant();
+                    var type = (JsonText.Text(i, "type") ?? "").ToLowerInvariant();
                     if (type == "hatch") { made.Add(H(MakeHatch(db, tr, space, i))); continue; }
                     Entity e = MakeEntity(db, tr, type, i);
                     Common(db, tr, e, i);
@@ -244,7 +245,7 @@ namespace DynALisp.Assistant
                 catch (ToolError e) { throw new ToolError("Item " + n + ": " + e.Message + " Nothing was created."); }
                 catch (Exception e) { throw new ToolError("Item " + n + ": " + e.Message + " Nothing was created."); }
             }
-            return Json.Write(new Dictionary<string, object> { ["created"] = made, ["note"] = "One U in AutoCAD undoes this change." });
+            return JsonText.Write(new Dictionary<string, object> { ["created"] = made, ["note"] = "One U in AutoCAD undoes this change." });
         }
 
         static Entity MakeEntity(Database db, Transaction tr, string type, Dictionary<string, object> i)
@@ -257,12 +258,12 @@ namespace DynALisp.Assistant
                 {
                     var pts = Points(i, "points");
                     if (pts.Count < 2) throw new ToolError("points: a polyline has 2 vertices at least.");
-                    var bulges = Nums(Json.Get(i, "bulges"));
+                    var bulges = Nums(JsonText.Get(i, "bulges"));
                     var pl = new Polyline(pts.Count);
                     for (int k = 0; k < pts.Count; k++)
                         pl.AddVertexAt(k, new Point2d(pts[k].X, pts[k].Y), bulges != null && k < bulges.Length ? bulges[k] : 0, 0, 0);
-                    pl.Closed = Json.Get(i, "closed") is bool b && b;
-                    if (Json.Get(i, "width") != null) pl.ConstantWidth = NumOf(i, "width");
+                    pl.Closed = JsonText.Get(i, "closed") is bool b && b;
+                    if (JsonText.Get(i, "width") != null) pl.ConstantWidth = NumOf(i, "width");
                     if (pts[0].Z != 0) pl.Elevation = pts[0].Z;
                     return pl;
                 }
@@ -278,7 +279,7 @@ namespace DynALisp.Assistant
                     t.SetDatabaseDefaults(db);
                     Style(db, tr, i, id => t.TextStyleId = id);
                     var p = Pt(i, "position");
-                    var j = TextJustify(Json.Text(i, "justify"));
+                    var j = TextJustify(JsonText.Text(i, "justify"));
                     t.Position = p;
                     if (j != AttachmentPoint.BaseLeft) { t.Justify = j; t.AlignmentPoint = p; }
                     return t;
@@ -290,15 +291,15 @@ namespace DynALisp.Assistant
                     m.Location = Pt(i, "position");
                     m.Contents = Text(i);
                     m.TextHeight = Positive(i, "height");
-                    if (Json.Get(i, "width") != null) m.Width = NumOf(i, "width");
+                    if (JsonText.Get(i, "width") != null) m.Width = NumOf(i, "width");
                     m.Rotation = Rad(NumOr(i, "rotation", 0));
-                    m.Attachment = MTextAttach(Json.Text(i, "justify"));
+                    m.Attachment = MTextAttach(JsonText.Text(i, "justify"));
                     Style(db, tr, i, id => m.TextStyleId = id);
                     return m;
                 }
                 case "insert":
                 {
-                    var name = Json.Text(i, "block") ?? "";
+                    var name = JsonText.Text(i, "block") ?? "";
                     var bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
                     if (!bt.Has(name)) throw new ToolError("No block named " + name + " in the drawing.");
                     var br = new BlockReference(Pt(i, "position"), bt[name]);
@@ -314,7 +315,7 @@ namespace DynALisp.Assistant
 
         static void AddAttributes(Transaction tr, BlockReference br, Dictionary<string, object> i)
         {
-            var values = Json.Get(i, "attributes") as Dictionary<string, object>;
+            var values = JsonText.Get(i, "attributes") as Dictionary<string, object>;
             var def = (BlockTableRecord)tr.GetObject(br.BlockTableRecord, OpenMode.ForRead);
             if (!def.HasAttributeDefinitions) return;
             foreach (ObjectId id in def)
@@ -336,12 +337,12 @@ namespace DynALisp.Assistant
             Common(db, tr, h, i);
             space.AppendEntity(h);
             tr.AddNewlyCreatedDBObject(h, true);
-            var pattern = Json.Text(i, "pattern");
+            var pattern = JsonText.Text(i, "pattern");
             if (string.IsNullOrEmpty(pattern)) pattern = "SOLID";
             h.PatternAngle = Rad(NumOr(i, "angle", 0));
             h.PatternScale = NumOr(i, "scale", 1);
             h.SetHatchPattern(HatchPatternType.PreDefined, pattern.ToUpperInvariant());
-            var bound = Strings(Json.Get(i, "boundary"));
+            var bound = Strings(JsonText.Get(i, "boundary"));
             if (bound.Count > 0)
             {
                 var ids = new ObjectIdCollection();
@@ -375,16 +376,16 @@ namespace DynALisp.Assistant
         static void Common(Database db, Transaction tr, Entity e, Dictionary<string, object> i)
         {
             e.SetDatabaseDefaults(db);
-            var layer = Json.Text(i, "layer");
+            var layer = JsonText.Text(i, "layer");
             if (!string.IsNullOrEmpty(layer))
             {
                 var lt = (LayerTable)tr.GetObject(db.LayerTableId, OpenMode.ForRead);
                 if (!lt.Has(layer)) throw new ToolError("The layer " + layer + " does not exist: create it with set_layers first.");
                 e.Layer = layer;
             }
-            var color = Json.Get(i, "color");
+            var color = JsonText.Get(i, "color");
             if (color != null) e.Color = ColorOf(color);
-            var ltype = Json.Text(i, "linetype");
+            var ltype = JsonText.Text(i, "linetype");
             if (!string.IsNullOrEmpty(ltype)) e.Linetype = Linetype(db, tr, ltype);
         }
 
@@ -396,45 +397,45 @@ namespace DynALisp.Assistant
             foreach (var i in items)
             {
                 n++;
-                var hd = Json.Text(i, "handle");
+                var hd = JsonText.Text(i, "handle");
                 try
                 {
                     var id = Id(db, hd);
                     if (id.IsNull || id.IsErased) throw new ToolError("no object has the handle " + hd + ".");
                     if (!(tr.GetObject(id, OpenMode.ForWrite) is Entity e)) throw new ToolError(hd + " is not an object of the drawing.");
-                    var layer = Json.Text(i, "layer");
+                    var layer = JsonText.Text(i, "layer");
                     if (!string.IsNullOrEmpty(layer))
                     {
                         var lt = (LayerTable)tr.GetObject(db.LayerTableId, OpenMode.ForRead);
                         if (!lt.Has(layer)) throw new ToolError("the layer " + layer + " does not exist: create it with set_layers first.");
                         e.Layer = layer;
                     }
-                    if (Json.Get(i, "color") != null) e.Color = ColorOf(Json.Get(i, "color"));
-                    var ltype = Json.Text(i, "linetype");
+                    if (JsonText.Get(i, "color") != null) e.Color = ColorOf(JsonText.Get(i, "color"));
+                    var ltype = JsonText.Text(i, "linetype");
                     if (!string.IsNullOrEmpty(ltype)) e.Linetype = Linetype(db, tr, ltype);
-                    if (Json.Get(i, "lineweight") != null) e.LineWeight = WeightOf(Json.Get(i, "lineweight"), entity: true);
-                    var mv = Nums(Json.Get(i, "move"));
+                    if (JsonText.Get(i, "lineweight") != null) e.LineWeight = WeightOf(JsonText.Get(i, "lineweight"), entity: true);
+                    var mv = Nums(JsonText.Get(i, "move"));
                     if (mv != null)
                     {
                         if (mv.Length < 2) throw new ToolError("move: [dx, dy].");
                         e.TransformBy(Matrix3d.Displacement(new Vector3d(mv[0], mv[1], mv.Length > 2 ? mv[2] : 0)));
                     }
-                    if (Json.Get(i, "rotate") is Dictionary<string, object> ro)
+                    if (JsonText.Get(i, "rotate") is Dictionary<string, object> ro)
                         e.TransformBy(Matrix3d.Rotation(Rad(NumOf(ro, "angle")), Vector3d.ZAxis, Pt(ro, "base")));
-                    if (Json.Get(i, "scale") is Dictionary<string, object> sc)
+                    if (JsonText.Get(i, "scale") is Dictionary<string, object> sc)
                     {
                         var f = NumOf(sc, "factor");
                         if (f <= 0) throw new ToolError("scale: a factor more than 0.");
                         e.TransformBy(Matrix3d.Scaling(f, Pt(sc, "base")));
                     }
-                    var text = Json.Text(i, "text");
+                    var text = JsonText.Text(i, "text");
                     if (text != null)
                     {
                         if (e is MText mt) mt.Contents = text;
                         else if (e is DBText t) t.TextString = text;
                         else throw new ToolError("text: " + hd + " is not a text or an mtext.");
                     }
-                    if (Json.Get(i, "attributes") is Dictionary<string, object> av)
+                    if (JsonText.Get(i, "attributes") is Dictionary<string, object> av)
                     {
                         if (!(e is BlockReference br)) throw new ToolError("attributes: " + hd + " is not a block.");
                         foreach (ObjectId aid in br.AttributeCollection)
@@ -447,12 +448,12 @@ namespace DynALisp.Assistant
                 }
                 catch (Exception e) { throw new ToolError("Item " + n + " (" + hd + "): " + e.Message + " Nothing was changed."); }
             }
-            return Json.Write(new Dictionary<string, object> { ["changed"] = items.Count, ["note"] = "One U in AutoCAD undoes this change." });
+            return JsonText.Write(new Dictionary<string, object> { ["changed"] = items.Count, ["note"] = "One U in AutoCAD undoes this change." });
         }
 
         static string Erase(Document doc, Transaction tr, Dictionary<string, object> a)
         {
-            var hs = Strings(Json.Get(a, "handles"));
+            var hs = Strings(JsonText.Get(a, "handles"));
             if (hs.Count > MaxItems) throw new ToolError("handles: " + MaxItems + " at most a call.");
             foreach (var hd in hs)
             {
@@ -461,7 +462,7 @@ namespace DynALisp.Assistant
                 try { tr.GetObject(id, OpenMode.ForWrite).Erase(); }
                 catch (Exception e) { throw new ToolError(hd + ": " + e.Message + " Nothing was erased."); }
             }
-            return Json.Write(new Dictionary<string, object> { ["erased"] = hs.Count, ["note"] = "One U in AutoCAD undoes this change." });
+            return JsonText.Write(new Dictionary<string, object> { ["erased"] = hs.Count, ["note"] = "One U in AutoCAD undoes this change." });
         }
 
         static string SetLayers(Document doc, Transaction tr, Dictionary<string, object> a)
@@ -474,7 +475,7 @@ namespace DynALisp.Assistant
             ObjectId current = ObjectId.Null;
             foreach (var i in items)
             {
-                var name = (Json.Text(i, "name") ?? "").Trim();
+                var name = (JsonText.Text(i, "name") ?? "").Trim();
                 try { SymbolUtilityServices.ValidateSymbolName(name, false); }
                 catch { throw new ToolError("\"" + name + "\" is not a valid layer name. Nothing was changed."); }
                 LayerTableRecord r;
@@ -489,16 +490,16 @@ namespace DynALisp.Assistant
                 }
                 try
                 {
-                    if (Json.Get(i, "color") != null) r.Color = ColorOf(Json.Get(i, "color"));
-                    var ltype = Json.Text(i, "linetype");
+                    if (JsonText.Get(i, "color") != null) r.Color = ColorOf(JsonText.Get(i, "color"));
+                    var ltype = JsonText.Text(i, "linetype");
                     if (!string.IsNullOrEmpty(ltype)) r.LinetypeObjectId = LinetypeId(db, tr, ltype);
-                    if (Json.Get(i, "lineweight") != null) r.LineWeight = WeightOf(Json.Get(i, "lineweight"), entity: false);
-                    if (Json.Get(i, "description") is string ds) r.Description = ds;
-                    if (Json.Get(i, "on") is bool on) r.IsOff = !on;
-                    if (Json.Get(i, "locked") is bool lk) r.IsLocked = lk;
-                    if (Json.Get(i, "plot") is bool pl) r.IsPlottable = pl;
-                    bool cur = Json.Get(i, "current") is bool c && c;
-                    if (Json.Get(i, "frozen") is bool fr)
+                    if (JsonText.Get(i, "lineweight") != null) r.LineWeight = WeightOf(JsonText.Get(i, "lineweight"), entity: false);
+                    if (JsonText.Get(i, "description") is string ds) r.Description = ds;
+                    if (JsonText.Get(i, "on") is bool on) r.IsOff = !on;
+                    if (JsonText.Get(i, "locked") is bool lk) r.IsLocked = lk;
+                    if (JsonText.Get(i, "plot") is bool pl) r.IsPlottable = pl;
+                    bool cur = JsonText.Get(i, "current") is bool c && c;
+                    if (JsonText.Get(i, "frozen") is bool fr)
                     {
                         if (fr && (cur || r.ObjectId == db.Clayer)) throw new ToolError("the current layer cannot be frozen.");
                         r.IsFrozen = fr;
@@ -512,7 +513,7 @@ namespace DynALisp.Assistant
                 catch (Exception e) { throw new ToolError(name + ": " + e.Message + " Nothing was changed."); }
             }
             if (!current.IsNull) db.Clayer = current;
-            return Json.Write(new Dictionary<string, object>
+            return JsonText.Write(new Dictionary<string, object>
             {
                 ["created"] = made, ["changed"] = changed,
                 ["current"] = current.IsNull ? null : Name(tr, current),
@@ -528,7 +529,7 @@ namespace DynALisp.Assistant
                 await ed.CommandAsync(cmd.Cast<object>().ToArray());
                 var still = Convert.ToString(AcApp.GetSystemVariable("CMDNAMES"), CultureInfo.InvariantCulture) ?? "";
                 var name = cmd[0].Trim().TrimStart('_', '.', '\'').TrimStart('_', '.').ToUpperInvariant();
-                return Json.Write(new Dictionary<string, object>
+                return JsonText.Write(new Dictionary<string, object>
                 {
                     ["ran"] = string.Join(" ", cmd),
                     ["still_waiting"] = still.ToUpperInvariant().Contains(name) ? (object)("The command " + name + " still waits for answers: the user can finish it.") : null,
@@ -543,13 +544,13 @@ namespace DynALisp.Assistant
 
         static double NumOf(Dictionary<string, object> i, string k)
         {
-            var v = Json.Get(i, k);
+            var v = JsonText.Get(i, k);
             if (v == null) throw new ToolError(k + ": a number is needed.");
             try { return Convert.ToDouble(v, CultureInfo.InvariantCulture); }
-            catch { throw new ToolError(k + ": a number is needed, not " + Json.Write(v) + "."); }
+            catch { throw new ToolError(k + ": a number is needed, not " + JsonText.Write(v) + "."); }
         }
 
-        static double NumOr(Dictionary<string, object> i, string k, double def) => Json.Get(i, k) == null ? def : NumOf(i, k);
+        static double NumOr(Dictionary<string, object> i, string k, double def) => JsonText.Get(i, k) == null ? def : NumOf(i, k);
 
         static double Positive(Dictionary<string, object> i, string k)
         {
@@ -560,14 +561,14 @@ namespace DynALisp.Assistant
 
         static Point3d Pt(Dictionary<string, object> i, string k)
         {
-            var n = Nums(Json.Get(i, k));
+            var n = Nums(JsonText.Get(i, k));
             if (n == null || n.Length < 2) throw new ToolError(k + ": a point [x, y] is needed.");
             return new Point3d(n[0], n[1], n.Length > 2 ? n[2] : 0);
         }
 
         static List<Point3d> Points(Dictionary<string, object> i, string k)
         {
-            if (!(Json.Get(i, k) is List<object> l)) throw new ToolError(k + ": a list of points [[x, y], ...] is needed.");
+            if (!(JsonText.Get(i, k) is List<object> l)) throw new ToolError(k + ": a list of points [[x, y], ...] is needed.");
             return l.Select(p =>
             {
                 var n = Nums(p);
@@ -578,7 +579,7 @@ namespace DynALisp.Assistant
 
         static string Text(Dictionary<string, object> i)
         {
-            var t = Json.Text(i, "text");
+            var t = JsonText.Text(i, "text");
             if (string.IsNullOrEmpty(t)) throw new ToolError("text: the text is needed.");
             return t;
         }
@@ -634,7 +635,7 @@ namespace DynALisp.Assistant
 
         static void Style(Database db, Transaction tr, Dictionary<string, object> i, Action<ObjectId> set)
         {
-            var s = Json.Text(i, "style");
+            var s = JsonText.Text(i, "style");
             if (string.IsNullOrEmpty(s)) return;
             var st = (TextStyleTable)tr.GetObject(db.TextStyleTableId, OpenMode.ForRead);
             if (!st.Has(s)) throw new ToolError("No text style named " + s + " in the drawing.");

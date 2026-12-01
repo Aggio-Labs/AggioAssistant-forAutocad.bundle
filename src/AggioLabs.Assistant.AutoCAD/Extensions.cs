@@ -1,4 +1,4 @@
-// Extensions.cs - DynALisp.Assistant: the tools that another program adds to the Assistant
+// Extensions.cs - AggioLabs.Assistant.AutoCAD: the tools that another program adds to the Assistant
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -51,8 +51,9 @@ using System.Threading.Tasks;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Runtime;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static class Extensions
     {
@@ -95,28 +96,28 @@ namespace DynALisp.Assistant
             string name = a.Count > 0 ? a[0] as string : null, fn = a.Count > 1 ? a[1] as string : null;
             if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(fn)) return false;
             var e = new Ext { Name = name.Trim(), Fn = fn.Trim() };
-            var builtin = new HashSet<string>(DynALisp.Assistant.Tools.List().Select(t => t.Name)) { "approve" };
+            var builtin = new HashSet<string>(AggioLabs.Assistant.AutoCAD.Tools.List().Select(t => t.Name)) { "approve" };
             var given = a.Count > 2 ? a[2] : null;
-            var tools = Json.Get(given ?? Lisp.Call(e.Fn, e.Name, "Tools", null), "tools") as List<object> ?? new List<object>();
+            var tools = JsonText.Get(given ?? Lisp.Call(e.Fn, e.Name, "Tools", null), "tools") as List<object> ?? new List<object>();
             foreach (var t in tools)
             {
-                var n = Json.Text(t, "name");
+                var n = JsonText.Text(t, "name");
                 if (string.IsNullOrEmpty(n) || builtin.Contains(n) || e.Tools.Any(x => x.Name == n)) continue;
-                var schema = Json.TryParse(Json.Text(t, "schema") ?? "") as Dictionary<string, object>;
+                var schema = JsonText.TryParse(JsonText.Text(t, "schema") ?? "") as Dictionary<string, object>;
                 e.Tools.Add(new ToolSpec
                 {
                     Name = n,
-                    Description = Json.Text(t, "description") ?? n,
+                    Description = JsonText.Text(t, "description") ?? n,
                     Schema = schema,
-                    Writes = Json.Get(t, "write") is bool w && w,
-                    Activity = Json.Text(t, "activity"),
+                    Writes = JsonText.Get(t, "write") is bool w && w,
+                    Activity = JsonText.Text(t, "activity"),
                 });
             }
             try
             {
                 var p = a.Count > 3 ? a[3] : Lisp.Call(e.Fn, e.Name, "Prompt", null);
-                e.Prompt = Json.Text(p, "prompt");
-                var f = Json.Text(p, "file");
+                e.Prompt = JsonText.Text(p, "prompt");
+                var f = JsonText.Text(p, "file");
                 if (e.Prompt == null && !string.IsNullOrEmpty(f) && File.Exists(f)) e.Prompt = File.ReadAllText(f, System.Text.Encoding.UTF8);
             }
             catch (ToolError) { }
@@ -137,19 +138,19 @@ namespace DynALisp.Assistant
             var doc = Host.OnMain(() => Host.Doc());
             var v = Host.LispRead(() => Lisp.Call(e.Fn, e.Name, "Card", new List<object> { tool, input }));
             var objs = new List<ObjectId>();
-            var c = new Card { Tool = tool, Objects = objs, Title = Json.Text(v, "title") ?? ("Run " + tool), Code = Json.Text(v, "code") };
-            var hs = DynALisp.Assistant.Tools.Strings(Json.Get(v, "handles"));
+            var c = new Card { Tool = tool, Objects = objs, Title = JsonText.Text(v, "title") ?? ("Run " + tool), Code = JsonText.Text(v, "code") };
+            var hs = AggioLabs.Assistant.AutoCAD.Tools.Strings(JsonText.Get(v, "handles"));
             Host.OnMain(() =>
             {
                 foreach (var h in hs)
                 {
-                    var id = DynALisp.Assistant.Tools.Id(doc.Database, h);
+                    var id = AggioLabs.Assistant.AutoCAD.Tools.Id(doc.Database, h);
                     if (!id.IsNull && !id.IsErased && objs.Count < 500) objs.Add(id);
                 }
                 return true;
             });
             c.Highlighted = objs.Count > 0;
-            c.Where = DynALisp.Assistant.Tools.Where(doc, c.Highlighted);
+            c.Where = AggioLabs.Assistant.AutoCAD.Tools.Where(doc, c.Highlighted);
             return c;
         }
 
@@ -160,9 +161,9 @@ namespace DynALisp.Assistant
             var e = Of(tool) ?? throw new ToolError("Unknown tool: " + tool);
             var spec = e.Tools.First(t => t.Name == tool);
             var args = new List<object> { tool, input };
-            if (!spec.Writes) return Json.Write(Host.LispRead(() => Lisp.Call(e.Fn, e.Name, "Call", args)));
+            if (!spec.Writes) return JsonText.Write(Host.LispRead(() => Lisp.Call(e.Fn, e.Name, "Call", args)));
             var doc = (Document)Approvals.Take(tool, useId);
-            return Host.WriteAsync(doc, (d, ed) => Task.FromResult(Json.Write(Lisp.Call(e.Fn, e.Name, "Call", args))));
+            return Host.WriteAsync(doc, (d, ed) => Task.FromResult(JsonText.Write(Lisp.Call(e.Fn, e.Name, "Call", args))));
         }
     }
 }

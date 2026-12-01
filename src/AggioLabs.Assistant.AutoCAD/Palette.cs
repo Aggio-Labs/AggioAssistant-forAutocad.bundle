@@ -1,4 +1,4 @@
-// Palette.cs - DynALisp.Assistant: the Assistant palette of AutoCAD
+// Palette.cs - AggioLabs.Assistant.AutoCAD: the Assistant palette of AutoCAD
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -15,7 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 // A palette of AutoCAD (PaletteSet, dockable left or right) holding the conversation of the
-// core (Core\ChatView.cs), in the light or dark theme of AutoCAD (COLORTHEME), followed when
+// core (ChatView of AggioLabs.Assistant.Core), in the light or dark theme of AutoCAD (COLORTHEME), followed when
 // it changes. The approval card of a change highlights the objects it changes in the drawing
 // while it waits.
 
@@ -25,14 +25,15 @@ using System.Linq;
 using System.Threading;
 using Autodesk.AutoCAD.Windows;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static class Palette
     {
         static PaletteSet _ps;
         static ChatView _view;
-        static readonly Guid Id = new Guid("8f0c2a4e-6d1b-4c7a-9e35-2b7d41c0a913");
+        static readonly Guid Id = new Guid("d7fce523-5001-486b-8ff1-d92dc0d3bc3b");
 
         public static void Show(string docs)
         {

@@ -1,4 +1,4 @@
-// View.cs - DynALisp.Assistant: a picture of the view
+// View.cs - AggioLabs.Assistant.AutoCAD: a picture of the view
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -27,8 +27,9 @@ using System.IO;
 using Autodesk.AutoCAD.ApplicationServices;
 using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.Geometry;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static partial class Tools
     {
@@ -71,7 +72,7 @@ namespace DynALisp.Assistant
                 return (object)new List<object>
                 {
                     new Dictionary<string, object> { ["type"] = "image", ["data"] = Convert.ToBase64String(png), ["mimeType"] = "image/png" },
-                    new Dictionary<string, object> { ["type"] = "text", ["text"] = Json.Write(info) },
+                    new Dictionary<string, object> { ["type"] = "text", ["text"] = JsonText.Write(info) },
                 };
             });
         }

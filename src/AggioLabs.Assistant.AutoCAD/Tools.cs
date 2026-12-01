@@ -1,4 +1,4 @@
-// Tools.cs - DynALisp.Assistant: the tools Claude has on the drawing of AutoCAD, and those that read it
+// Tools.cs - AggioLabs.Assistant.AutoCAD: the tools Claude has on the drawing of AutoCAD, and those that read it
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -19,12 +19,12 @@
 //   read, allowed without asking (--allowedTools):
 //     drawing_info, get_selection, list_objects, get_object, list_layers, list_blocks,
 //     capture_view (View.cs)
-//   write, each one approved by the user in the palette first (Writes.cs, Core\Approvals.cs):
+//   write, each one approved by the user in the palette first (Writes.cs, Approvals of AggioLabs.Assistant.Core):
 //     create_entities, modify_entities, erase_entities, set_layers, run_command,
 //     run_lisp (behind Allow Lisp)
 // The tools of an extension (DynALisp: its materials, assemblies, presets and actions) are
 // added to them while it is loaded (Extensions.cs). approve, called by Claude Code itself
-// before a write, is the core's (Core\Approvals.cs).
+// before a write, is the core's (Approvals of AggioLabs.Assistant.Core).
 // A tool answers a text of JSON (capture_view: an image and a text); a list gives 200 objects a page at most (Claude Code takes
 // 25 000 tokens of a tool at most). Coordinates are in the units of the drawing, angles in
 // degrees, rounded to 6 decimals.
@@ -40,8 +40,9 @@ using Autodesk.AutoCAD.DatabaseServices;
 using Autodesk.AutoCAD.EditorInput;
 using Autodesk.AutoCAD.Geometry;
 using AcApp = Autodesk.AutoCAD.ApplicationServices.Application;
+using AggioLabs.Assistant.Core;
 
-namespace DynALisp.Assistant
+namespace AggioLabs.Assistant.AutoCAD
 {
     static partial class Tools
     {
@@ -263,7 +264,7 @@ namespace DynALisp.Assistant
                 ["objects"] = total,
                 ["objects_by_type"] = counts.ToDictionary(kv => kv.Key, kv => (object)kv.Value),
             };
-            return Json.Write(o);
+            return JsonText.Write(o);
         }
 
         static string GetSelection()
@@ -291,7 +292,7 @@ namespace DynALisp.Assistant
                     if (list.Count < Page && tr.GetObject(id, OpenMode.ForRead) is Entity e)
                         list.Add(new Dictionary<string, object> { ["handle"] = H(id), ["type"] = t, ["layer"] = e.Layer });
                 }
-                return Json.Write(new Dictionary<string, object>
+                return JsonText.Write(new Dictionary<string, object>
                 {
                     ["count"] = counts.Values.Sum(),
                     ["by_type"] = counts.ToDictionary(kv => kv.Key, kv => (object)kv.Value),
@@ -304,10 +305,10 @@ namespace DynALisp.Assistant
         static string ListObjects(Document doc, Transaction tr, Dictionary<string, object> a)
         {
             var db = doc.Database;
-            var space = SpaceOf(db, tr, Json.Text(a, "space"));
-            var types = Wild(Json.Text(a, "types"));
-            var layers = Wild(Json.Text(a, "layers"));
-            var w = Nums(Json.Get(a, "window"));
+            var space = SpaceOf(db, tr, JsonText.Text(a, "space"));
+            var types = Wild(JsonText.Text(a, "types"));
+            var layers = Wild(JsonText.Text(a, "layers"));
+            var w = Nums(JsonText.Get(a, "window"));
             if (w != null && w.Length < 4) throw new ToolError("window: [xmin, ymin, xmax, ymax]");
             int offset = Math.Max(0, IntOf(a, "offset", 0));
             int limit = Math.Max(1, Math.Min(Page, IntOf(a, "limit", 100)));
@@ -331,7 +332,7 @@ namespace DynALisp.Assistant
                     });
                 found++;
             }
-            return Json.Write(new Dictionary<string, object>
+            return JsonText.Write(new Dictionary<string, object>
             {
                 ["space"] = btr.Name, ["total"] = found, ["offset"] = offset, ["objects"] = list,
                 ["more"] = offset + list.Count < found,
@@ -340,7 +341,7 @@ namespace DynALisp.Assistant
 
         static string GetObject(Document doc, Transaction tr, Dictionary<string, object> a)
         {
-            var hs = Strings(Json.Get(a, "handles"));
+            var hs = Strings(JsonText.Get(a, "handles"));
             if (hs.Count == 0) throw new ToolError("handles: give at least one handle.");
             if (hs.Count > 50) throw new ToolError("handles: 50 at most a call.");
             var list = new List<object>();
@@ -350,13 +351,13 @@ namespace DynALisp.Assistant
                 if (id.IsNull || id.IsErased) { list.Add(new Dictionary<string, object> { ["handle"] = h, ["error"] = "no such object" }); continue; }
                 list.Add(Describe(tr.GetObject(id, OpenMode.ForRead), tr));
             }
-            return Json.Write(new Dictionary<string, object> { ["objects"] = list });
+            return JsonText.Write(new Dictionary<string, object> { ["objects"] = list });
         }
 
         static string ListLayers(Document doc, Transaction tr, Dictionary<string, object> a)
         {
             var db = doc.Database;
-            var names = Wild(Json.Text(a, "names"));
+            var names = Wild(JsonText.Text(a, "names"));
             int offset = Math.Max(0, IntOf(a, "offset", 0));
             var lt = (LayerTable)tr.GetObject(db.LayerTableId, OpenMode.ForRead);
             var all = new List<LayerTableRecord>();
@@ -376,13 +377,13 @@ namespace DynALisp.Assistant
                 ["description"] = string.IsNullOrEmpty(r.Description) ? null : r.Description,
                 ["xref"] = r.IsDependent ? (object)true : null,
             }).ToList();
-            return Json.Write(new Dictionary<string, object> { ["total"] = all.Count, ["offset"] = offset, ["layers"] = list, ["more"] = offset + list.Count < all.Count });
+            return JsonText.Write(new Dictionary<string, object> { ["total"] = all.Count, ["offset"] = offset, ["layers"] = list, ["more"] = offset + list.Count < all.Count });
         }
 
         static string ListBlocks(Document doc, Transaction tr, Dictionary<string, object> a)
         {
             var db = doc.Database;
-            var names = Wild(Json.Text(a, "names"));
+            var names = Wild(JsonText.Text(a, "names"));
             int offset = Math.Max(0, IntOf(a, "offset", 0));
             var bt = (BlockTable)tr.GetObject(db.BlockTableId, OpenMode.ForRead);
             var all = new List<BlockTableRecord>();
@@ -414,7 +415,7 @@ namespace DynALisp.Assistant
                     ["attributes"] = atts.Count > 0 ? atts : null,
                 });
             }
-            return Json.Write(new Dictionary<string, object> { ["total"] = all.Count, ["offset"] = offset, ["blocks"] = list, ["more"] = offset + list.Count < all.Count });
+            return JsonText.Write(new Dictionary<string, object> { ["total"] = all.Count, ["offset"] = offset, ["blocks"] = list, ["more"] = offset + list.Count < all.Count });
         }
 
         // Everything a tool can tell of one object.
@@ -682,12 +683,12 @@ namespace DynALisp.Assistant
         {
             if (!(v is List<object> l) || l.Count == 0) return null;
             try { return l.Select(x => Convert.ToDouble(x, CultureInfo.InvariantCulture)).ToArray(); }
-            catch { throw new ToolError("A list of numbers was expected: " + Json.Write(v)); }
+            catch { throw new ToolError("A list of numbers was expected: " + JsonText.Write(v)); }
         }
 
         static int IntOf(Dictionary<string, object> a, string k, int def)
         {
-            var v = Json.Get(a, k);
+            var v = JsonText.Get(a, k);
             if (v == null) return def;
             try { return Convert.ToInt32(v, CultureInfo.InvariantCulture); } catch { return def; }
         }
