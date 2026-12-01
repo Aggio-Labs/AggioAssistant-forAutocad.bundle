@@ -1,0 +1,136 @@
+<?xml version="1.0"?>
+<!--
+Warning! Do not edit the contents of this file.
+If you attempt to edit this file using an XML editor, you could lose
+customization and migration functionality. If you need to change
+information in the customization file, use the Customize User Interface
+dialog in the product.
+To access the Customize User Interface dialog, click the Tools menu,
+Customization panel, User Interface button, or enter CUI on the command line.
+-->
+<TabletMenuRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <TabletMenu TabletArea="9" Rows="3" Columns="3" UID="TMU_241_7EC3F">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>Alternate Tablet Menu 1</Alias>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_6A325">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_ECDFF">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_ED6B5">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_DE491">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_6DCE6">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_2D657">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_98C16">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_83A22">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_1E546">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+  </TabletMenu>
+  <TabletMenu TabletArea="9" Rows="3" Columns="3" UID="TMU_241_AF732">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>Alternate Tablet Menu 2</Alias>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_1BCB9">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_1ECC0">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_2D621">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_EFC7D">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_1F6F9">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_FDF53">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_057D8">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_FDE52">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_CC31D">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+  </TabletMenu>
+  <TabletMenu TabletArea="9" Rows="3" Columns="3" UID="TMU_241_B91F8">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>Alternate Tablet Menu 3</Alias>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_B0F48">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_A2117">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_FB49E">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_3E8F1">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_B4E34">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_ED5FA">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_D4FF1">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_A7D88">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_30F9B">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+  </TabletMenu>
+  <TabletMenu TabletArea="9" Rows="3" Columns="3" UID="TMU_241_C6359">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>Alternate Tablet Menu 4</Alias>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_9F320">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_01162">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_8066D">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_6DC9B">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_066A6">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_F285F">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_EE81E">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_191DB">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+    <TabletMenuItem BlankLine="true" UID="TMIU_241_83F43">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </TabletMenuItem>
+  </TabletMenu>
+</TabletMenuRoot>

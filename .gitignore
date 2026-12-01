@@ -1,6 +1,10 @@
-# Built by dotnet build, never committed: the plug-in is installed by its setup.
+# Built, never committed: the plug-in is always installed by its setup, never run from a clone.
+# The DLLs (dotnet build -c Release) and the CUIx (python ribbon/BuildRibbon.py).
 bin/
 obj/
 bundle/Contents/Win64/
+bundle/Contents/Resources/*.cuix
+*.tmp
 *.user
 .vs/
+__pycache__/
