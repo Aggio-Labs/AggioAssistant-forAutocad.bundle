@@ -74,13 +74,17 @@
         />
     </Components>
 
-    <!-- Its panel on the Add-ins tab (ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT. -->
-    <Components Description="Ribbon">
+    <!-- Its panel on the Add-ins tab (ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT.
+         Declared as the CUIx of DynALisp, which AutoCAD loads, with the folder of the CUIx as
+         its SupportPath: declared without it, the CUIx was not loaded (AutoCAD Architecture
+         2027), although it loads by CUILOAD. -->
+    <Components>
         <RuntimeRequirements
             OS="Win64"
             Platform="AutoCAD|AutoCAD*"
             SeriesMin="R25.0"
             SeriesMax="R26.0"
+            SupportPath="./Contents/Resources"
         />
         <ComponentEntry
             AppName="Claude Assistant ribbon"
