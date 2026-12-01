@@ -18,7 +18,7 @@
 
 ;;  Loaded in each drawing with the plugin of the Assistant (PackageContents.xml, the component
 ;;  Assistant (Lisp)), with or without DynALisp: what the plugin cannot do in .NET, made
-;;  callable by vl-acad-defun for Application.Invoke (Installer\Assistant\AutoCAD\Lisp.cs):
+;;  callable by vl-acad-defun for Application.Invoke (src\AggioLabs.Assistant.AutoCAD\Lisp.cs):
 ;;  run_lisp (AggioLabs:Eval) and the calls of the extensions (AggioLabs:Call).
 
 ;;  The value of the AutoLISP code (a string of one or more expressions) of the tool run_lisp,
@@ -39,7 +39,7 @@
 )
 (vl-acad-defun 'AggioLabs:Eval)
 
-;;  The call (fn op args) of an extension (Installer\Assistant\AutoCAD\Extensions.cs): fn the
+;;  The call (fn op args) of an extension (src\AggioLabs.Assistant.AutoCAD\Extensions.cs): fn the
 ;;  name of its function (a string, "Remote>>Dyl:AssistantCall"), op the call, args the text
 ;;  of its arguments as AutoLISP reads them, a list of pairs for an object
 ;;  ((("kind" . "quick_draw"))): the plugin cannot give AutoLISP a dotted pair inside the
