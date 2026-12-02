@@ -1,4 +1,4 @@
-# Claude Assistant for AutoCAD
+# Assistant for AutoCAD
 
 **English** · [Français](README.fr.md)
 
