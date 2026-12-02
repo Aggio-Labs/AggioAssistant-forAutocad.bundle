@@ -22,7 +22,7 @@
 ;   /DOutDir=...\Releases       where the setup goes
 ;
 ; Install: for the current user only (no admin rights), into the plug-ins folder of
-; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle. An update removes the Contents folder before
+; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle, never over a git clone (updated with git pull). An update removes the Contents folder before
 ; copying the new one (a file removed from the plug-in is not loaded any more). It waits for
 ; AutoCAD to close: silent (/VERYSILENT), in the background; otherwise it asks.
 ;
@@ -81,6 +81,8 @@ en.CloseAcadAgain=Close AutoCAD, then run the setup again.
 fr.CloseAcadAgain=Fermez AutoCAD, puis relancez l'installation.
 en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall Aggio Assistant, then click OK.
 fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller Aggio Assistant, puis cliquez sur OK.
+en.GitClone=This Aggio Assistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
+fr.GitClone=Ce dossier d'Aggio Assistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
 en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Add-ins tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
 fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Add-ins, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
@@ -144,6 +146,13 @@ begin
   if not HasAcad2025() then
   begin
     Result := CustomMessage('NeedsAcad');
+    Exit;
+  end;
+  // Never over a git clone: it is updated with git pull, and the files of a setup copied over
+  // it would leave the clone with changes git did not make.
+  if DirExists(ExpandConstant('{app}\.git')) then
+  begin
+    Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant('{app}')]);
     Exit;
   end;
   while AcadRunning() do
