@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!--
+Warning! Do not edit the contents of this file.
+If you attempt to edit this file using an XML editor, you could lose
+customization and migration functionality. If you need to change
+information in the customization file, use the Customize User Interface
+dialog in the product.
+To access the Customize User Interface dialog, click the Tools menu,
+Customization panel, User Interface button, or enter CUI on the command line.
+-->
+<MouseButtonRoot xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ButtonGroup UID="BGU_241_DC02F">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>ALTERNATE AUX1</Alias>
+    <ButtonItem BlankLine="true" UID="BIU_241_491A4">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_E6B87">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_9BA53">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_406D5">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_123ED">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_C9AB8">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_EAC78">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+  </ButtonGroup>
+  <ButtonGroup UID="BGU_241_9E805">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>ALTERNATE AUX2</Alias>
+    <ButtonItem BlankLine="true" UID="BIU_241_617FC">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_7F858">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_D7DAE">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_9E21D">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_2FA7B">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_1DB53">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_8EF8B">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+  </ButtonGroup>
+  <ButtonGroup UID="BGU_241_4A7E5">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>ALTERNATE AUX3</Alias>
+    <ButtonItem BlankLine="true" UID="BIU_241_EAB9C">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_00D1F">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_98FA6">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_E8F74">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_A84F5">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_A3FA5">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_6EAAF">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+  </ButtonGroup>
+  <ButtonGroup UID="BGU_241_3713F">
+    <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    <Alias>ALTERNATE AUX4</Alias>
+    <ButtonItem BlankLine="true" UID="BIU_241_358B9">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_D122E">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_1E9E2">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_0C21E">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_51FBF">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_CD981">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+    <ButtonItem BlankLine="true" UID="BIU_241_DAB2B">
+      <ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />
+    </ButtonItem>
+  </ButtonGroup>
+</MouseButtonRoot>

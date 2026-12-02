@@ -48,11 +48,14 @@ The plug-in is installed by its setup (`AggioLabs.Assistant.AutoCAD.bundle` in `
 
 ## Build
 
-The plug-in is built on the [`AggioLabs.Assistant.Core`](https://github.com/Aggio-Labs/ClaudeAssistant-Core) package, for .NET 8 and .NET 10. Once the code is imported:
+The plug-in is built on the [`AggioLabs.Assistant.Core`](https://www.nuget.org/packages/AggioLabs.Assistant.Core) package, for .NET 8 and .NET 10, with the .NET 10 SDK (on Linux or macOS too), and its ribbon panel with Python 3:
 
 ```
 dotnet build -c Release
+python ribbon/BuildRibbon.py
 ```
+
+Both write into `bundle/`, which is then the plug-in as installed: copy it to `%ProgramData%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` to try it. Each run of CI keeps the bundle as an artifact. The conventions of the repository are in [CLAUDE.md](CLAUDE.md).
 
 ## The Claude Assistant family
 

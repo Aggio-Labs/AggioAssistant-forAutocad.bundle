@@ -1,0 +1,80 @@
+<!--
+  AggioLabs.Assistant.AutoCAD - the Claude Assistant in AutoCAD: its palette (AGLBASSISTANT),
+  the requests of other programs ((AggioLabs:Run ...)) and the tools of the drawing, on the
+  core shared with the other plug-ins (the package AggioLabs.Assistant.Core): Claude Code,
+  installed and signed in by the user (their own Claude account), the conversation, the MCP
+  server and the approval of each change.
+
+    dotnet build -c Release
+
+  Builds the same code twice, each with the core it needs, into the bundle that
+  PackageContents.xml loads:
+    - net8.0-windows: bundle\Contents\Win64\Net8, AutoCAD 2025 and 2026 (.NET 8), with the
+      references of AutoCAD 2025;
+    - net10.0-windows: bundle\Contents\Win64\Net10, AutoCAD 2027 and later (.NET 10), with the
+      references of AutoCAD 2027: AutoCAD 2027 is not binary compatible with 2025 and 2026.
+  The DLLs are not committed: the plug-in is always installed by its setup, never run from a
+  clone. Needs the .NET 10 SDK, which builds both (on Linux or macOS, the Windows builds need
+  EnableWindowsTargeting, set below).
+
+  What is here: the Lisp functions and the commands (Plugin.cs), the IHost and IHostView of
+  AutoCAD (AutoCadHost.cs), its settings (Settings.cs), the palette (Palette.cs), the tools of
+  the drawing (Tools.cs reads it, Writes.cs changes it once the user approves, View.cs a
+  picture of the view), the thread of AutoCAD and its undo groups (Host.cs), the calls to Lisp
+  (Lisp.cs), the tools of the extensions (Extensions.cs) and the instructions of the Assistant
+  (Prompt.txt, in the DLL).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AggioLabs.Assistant.AutoCAD</AssemblyName>
+    <RootNamespace>AggioLabs.Assistant.AutoCAD</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Deterministic>true</Deterministic>
+    <Version>1.0.0</Version>
+    <Company>Aggio Labs</Company>
+    <Product>Claude Assistant for AutoCAD</Product>
+    <Copyright>Copyright (C) 2026 Samuel Martineau, GNU General Public License v3</Copyright>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Prompt.txt" />
+    <EmbeddedResource Include="Prompt.txt" LogicalName="AggioLabs.Assistant.AutoCAD.Prompt.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.1.1" />
+  </ItemGroup>
+
+  <!-- Compile only: AutoCAD gives its own assemblies at run time. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="26.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The plug-in and its core go where PackageContents.xml loads them: -->
+  <Target Name="CopyToBundle" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(TargetFramework)' != ''">
+    <PropertyGroup>
+      <BundleDir>$(MSBuildThisFileDirectory)..\..\bundle\Contents\Win64\Net8</BundleDir>
+      <BundleDir Condition="'$(TargetFramework)' == 'net10.0-windows'">$(MSBuildThisFileDirectory)..\..\bundle\Contents\Win64\Net10</BundleDir>
+    </PropertyGroup>
+    <ItemGroup>
+      <BundleFiles Include="$(TargetPath);$(OutDir)AggioLabs.Assistant.Core.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(BundleDir)" />
+    <Message Importance="high" Text="Copied @(BundleFiles->'%(Filename)%(Extension)') ($(TargetFramework)) to $(BundleDir)" />
+  </Target>
+
+</Project>
