@@ -2,7 +2,7 @@
 
 [English](CHANGELOG.md) · **Français**
 
-Ce que chaque version de l'Assistant Aggio Labs pour AutoCAD vous apporte. Une version pas encore publiée est sous *Prochaine*.
+Ce que chaque version d'Aggio Assistant pour AutoCAD vous apporte. Une version pas encore publiée est sous *Prochaine*.
 
 ## 1.0.0
 

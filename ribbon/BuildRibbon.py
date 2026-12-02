@@ -1,4 +1,4 @@
-# BuildRibbon.py - build the ribbon of the Aggio Labs Assistant for AutoCAD:
+# BuildRibbon.py - build the ribbon of Aggio Assistant for AutoCAD:
 # bundle\Contents\Resources\AggioLabsAssistant.cuix
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #

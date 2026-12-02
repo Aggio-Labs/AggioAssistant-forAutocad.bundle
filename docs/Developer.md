@@ -1,6 +1,6 @@
 # Developer docs
 
-How the Aggio Labs Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
+How Aggio Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
 
 ## Files
 
