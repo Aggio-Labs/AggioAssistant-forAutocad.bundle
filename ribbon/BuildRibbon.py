@@ -1,12 +1,13 @@
 # BuildRibbon.py - build the ribbon of the Claude Assistant for AutoCAD:
-# bundle\Contents\Resources\AggioLabs.Assistant.AutoCAD.cuix
+# bundle\Contents\Resources\AggioLabsAssistant.cuix
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 #   python ribbon/BuildRibbon.py
 #
 # A partial CUIx of its own menu group (AGGIOLABSASSISTANT: two CUIx of the same menu group
 # never load together, so it never crosses the DynALisp one), loaded by its component of
-# PackageContents.xml. It holds one panel, Claude Assistant, put on the Add-ins tab of
+# PackageContents.xml. Its file is named after its menu group (AggioLabsAssistant.cuix):
+# named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027). It holds one panel, Claude Assistant, put on the Add-ins tab of
 # AutoCAD (the App Store asks a plug-in for a panel there, never a tab of its own): its tab
 # carries the alias ID_ADDINSTAB and WorkspaceBehavior MergeOrAddTab, so AutoCAD merges it
 # into its own Add-ins tab, or adds that tab where the workspace has none.
@@ -23,7 +24,7 @@ from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-CUIX = os.path.join(REPO, 'bundle', 'Contents', 'Resources', 'AggioLabs.Assistant.AutoCAD.cuix')
+CUIX = os.path.join(REPO, 'bundle', 'Contents', 'Resources', 'AggioLabsAssistant.cuix')
 
 MENUGROUP = 'AGGIOLABSASSISTANT'
 PANEL = 'Claude Assistant'

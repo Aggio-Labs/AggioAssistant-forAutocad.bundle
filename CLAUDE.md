@@ -28,7 +28,7 @@ The Claude Assistant plug-in of Aggio Labs for AutoCAD, on the core shared with 
 - `bundle/` is what is installed as it is. `PackageContents.xml` gives each component `Platform="AutoCAD|AutoCAD*"` (the verticals) and a **SeriesMin and a SeriesMax** (the App Store asks it): a new release of AutoCAD gets its line once the plug-in is tried in it.
 - The plug-in is one project built twice: `net8.0-windows` (AutoCAD 2025 and 2026, `Contents/Win64/Net8`, the references of AutoCAD 2025) and `net10.0-windows` (AutoCAD 2027, `Contents/Win64/Net10`, those of AutoCAD 2027), each with its `AggioLabs.Assistant.Core.dll` beside it.
 - The DLLs and the CUIx are **built, never committed** (`dotnet build -c Release`, `python ribbon/BuildRibbon.py`; CI keeps the bundle as an artifact): the plug-in is always installed by its setup, never run from a clone.
-- The ribbon is one panel on the **Add-ins tab** (alias `ID_ADDINSTAB`, `MergeOrAddTab`), never a tab of its own, written by `ribbon/BuildRibbon.py`, never edited in the CUI editor.
+- The ribbon is one panel on the **Add-ins tab** (alias `ID_ADDINSTAB`, `MergeOrAddTab`), never a tab of its own, written by `ribbon/BuildRibbon.py`, never edited in the CUI editor. The CUIx is **named after its menu group** (`AggioLabsAssistant.cuix` for `AGGIOLABSASSISTANT`): AutoCAD never loaded it from the bundle under another name, although `CUILOAD` did.
 - The core is referenced **by version** of the package once it is published (`0.1.1`); a local project reference only while both change together, never merged so.
 
 *Why: the App Store asks for a panel on the Add-ins tab and a SeriesMax; AutoCAD 2027 is not binary compatible with 2025 and 2026; built files in git only grow the history of a plug-in nobody runs from a clone.*
