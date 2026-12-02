@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Assistant for AutoCAD</title>
+<link rel="stylesheet" href="../help.css">
+</head>
+<body>
+<header>
+  <p>Claude Assistant for AutoCAD</p>
+  <nav aria-label="Language"><span title="English">EN</span><a href="../fr/index.html" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+</header>
+<main>
+<h1>Claude Assistant</h1>
+<p>Ask Claude about AutoCAD, AutoLISP and your drawing, in a palette beside it. It reads the drawing and can change it for you, once you say yes.</p>
+<p class="note">What you type, and what the Assistant reads in the drawing, is sent to Anthropic by Claude Code, under your account. Do not paste anything that must stay on your computer.</p>
+
+<h2>Requirements</h2>
+<ul>
+<li>AutoCAD 2025 or later for Windows, or one of its verticals (AutoCAD Architecture...).</li>
+<li>Claude Code, signed in with your own Claude account, and an internet connection.</li>
+</ul>
+
+<h2>How To Use</h2>
+<ol>
+<li><strong>Once</strong>: click <em>Assistant</em> on the <em>Add-ins</em> tab, or type <code>AGLBASSISTANT</code>. If the palette asks, click <em>Install Claude Code</em>, then <em>Sign in</em>.</li>
+<li>Type your question and press <strong>Enter</strong>. Select objects first to ask about them.</li>
+<li>To change the drawing, it shows a card: click <em>Allow</em> or <em>Deny</em>. One <code>U</code> undoes each card.</li>
+<li><em>New chat</em> starts over; <em>Resume last chat</em> takes up the last one.</li>
+</ol>
+
+<h2>Good To Know</h2>
+<ul>
+<li>It uses your own Claude plan. <em>Sonnet</em> is fast, <em>Opus</em> is for harder questions.</li>
+<li>It reads the drawing freely, but changes nothing without your click. It never saves, plots or opens files.</li>
+<li>It answers in the language you write in.</li>
+<li>The <em>&hellip;</em> button of the palette has <em>Allow Lisp</em>: on, the Assistant can run AutoLISP in your drawing. You read and approve each code first, and <code>U</code> undoes it. It is off when installed.</li>
+<li>Other programs can add what they know: with DynALisp, the Assistant also knows its materials, assemblies and presets.</li>
+</ul>
+
+<h2>Commands</h2>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>AGLBASSISTANT</code></td><td>Opens the palette</td></tr>
+<tr><td><code>AGLBINFO</code></td><td>Shows the state of the Assistant and of Claude Code, and whether a new version is out</td></tr>
+<tr><td><code>AGLBHELP</code></td><td>Opens this help</td></tr>
+</table>
+
+<h2>Known Limitations</h2>
+<ul>
+<li>A change waits while a command runs.</li>
+<li>The palette is in English.</li>
+</ul>
+
+<h2>Uninstall</h2>
+<p>In Windows, <em>Settings &gt; Apps</em>, uninstall <em>Claude Assistant for AutoCAD</em>. It also removes its last conversation and its settings; Claude Code and your Claude account stay.</p>
+<p><a href="https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad">The Claude Assistant on GitHub</a></p>
+</main>
+<footer>Aggio Labs. Copyright &copy; 2026 Samuel Martineau, released under the GNU General Public License v3.</footer>
+</body>
+</html>

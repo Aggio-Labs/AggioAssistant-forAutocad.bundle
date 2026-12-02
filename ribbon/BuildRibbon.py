@@ -34,7 +34,7 @@ REV = '<ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />'
 BUTTONS = [
     ('ASSISTANT', '^C^CAGLBASSISTANT', 'Assistant',
      'Opens the palette of the Assistant: ask Claude about AutoCAD, AutoLISP or the drawing.', 'Assistant'),
-    ('HELP', '^C^C_.BROWSER;https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad#readme;', 'Help',
+    ('HELP', '^C^CAGLBHELP', 'Help',
      'Opens the help of the Claude Assistant for AutoCAD.', 'Help'),
 ]
 

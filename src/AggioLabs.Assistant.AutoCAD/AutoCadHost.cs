@@ -43,8 +43,8 @@ namespace AggioLabs.Assistant.AutoCAD
     sealed class AutoCadHost : IHost, IHostView
     {
         // The page the Open Docs button opens: the one given by the command that showed the
-        // palette (Dyl-Assistant of DynALisp gives its own page), else this one.
-        public static string Docs = "https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad#readme";
+        // palette (Dyl-Assistant of DynALisp gives its own page), else the help (Help.cs).
+        public static string Docs;
 
         public string ServerName => "aggiolabs-autocad";
         public string TokenVariable => "AGGIOLABS_ASSISTANT_TOKEN";
@@ -140,6 +140,7 @@ namespace AggioLabs.Assistant.AutoCAD
         public void OpenDocs()
         {
             if (!string.IsNullOrEmpty(Docs)) Process.Start(new ProcessStartInfo(Docs) { UseShellExecute = true });
+            else Help.Open();
         }
 
         public void Say(string msg) => Bridge.Say(msg);

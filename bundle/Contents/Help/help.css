@@ -1,0 +1,20 @@
+/* The offline help of the Claude Assistant for AutoCAD (Contents/Help/<lang>/index.html). */
+:root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --note: #fff8e5; --accent: #c15f3c; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1e2329; --fg: #e6e8eb; --muted: #9aa4af; --line: #3a424c; --note: #3a3220; --accent: #e08a65; }
+}
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 "Segoe UI", system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; border-bottom: 1px solid var(--line); }
+header p { margin: 0; font-weight: 600; }
+header nav a, header nav span { margin-left: 10px; color: var(--muted); text-decoration: none; }
+header nav span { color: var(--fg); font-weight: 600; }
+main { max-width: 760px; padding: 8px 24px 32px; }
+h1 { margin: 20px 0 8px; font-size: 26px; }
+h2 { margin-top: 28px; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+code { font-family: Consolas, monospace; font-size: 14px; }
+li { margin: 6px 0; }
+.note { background: var(--note); border-left: 3px solid var(--accent); padding: 8px 12px; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+footer { padding: 12px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+a { color: var(--accent); }

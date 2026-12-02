@@ -7,6 +7,7 @@
     AppVersion="1.0.0"
     Description="Ask Claude about AutoCAD, AutoLISP and the drawing, in a palette: it reads the drawing, and changes it once you approve each change."
     Author="Aggio Labs"
+    HelpFile="./Contents/Help/en/index.html"
     ProductCode="{5FD285D6-498B-4802-9513-B7D9CFB1765B}"
     UpgradeCode="{27801081-D835-43F8-ADE2-DD696ACF177D}"
     SupportedLocales="Enu|Fra"
