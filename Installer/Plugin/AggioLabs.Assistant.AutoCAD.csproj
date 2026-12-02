@@ -41,6 +41,10 @@
     <DebugType>none</DebugType>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <Deterministic>true</Deterministic>
+    <!-- The same DLL from the same code, whatever the commit or the folder it is built in: the
+         DLLs are committed, and a build that changes nothing must commit nothing. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
     <Version>1.0.0</Version>
     <Company>Aggio Labs</Company>
     <Product>Aggio Assistant for AutoCAD</Product>
