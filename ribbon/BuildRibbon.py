@@ -7,7 +7,7 @@
 # A partial CUIx of its own menu group (AGGIOLABSASSISTANT: two CUIx of the same menu group
 # never load together, so it never crosses the DynALisp one), loaded by its component of
 # PackageContents.xml. Its file is named after its menu group (AggioLabsAssistant.cuix):
-# named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027). It holds one panel, Aggio Labs Assistant, put on the Add-ins tab of
+# named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027). It holds one panel, Aggio Assistant, put on the Add-ins tab of
 # AutoCAD (the App Store asks a plug-in for a panel there, never a tab of its own): its tab
 # carries the alias ID_ADDINSTAB and WorkspaceBehavior MergeOrAddTab, so AutoCAD merges it
 # into its own Add-ins tab, or adds that tab where the workspace has none.
@@ -27,15 +27,15 @@ REPO = os.path.dirname(HERE)
 CUIX = os.path.join(REPO, 'bundle', 'Contents', 'Resources', 'AggioLabsAssistant.cuix')
 
 MENUGROUP = 'AGGIOLABSASSISTANT'
-PANEL = 'Aggio Labs Assistant'
+PANEL = 'Aggio Assistant'
 REV = '<ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />'
 
 # (key, command of the macro, label, tooltip, icon of icons\)
 BUTTONS = [
-    ('ASSISTANT', '^C^CAGLBASSISTANT', 'Assistant',
-     'Opens the palette of the Assistant: ask Claude about AutoCAD, AutoLISP or the drawing.', 'Assistant'),
+    ('ASSISTANT', '^C^CAGLBASSISTANT', 'Aggio Assistant',
+     'Opens the palette of Aggio Assistant: ask Claude about AutoCAD, AutoLISP or the drawing.', 'Assistant'),
     ('HELP', '^C^CAGLBHELP', 'Help',
-     'Opens the help of the Aggio Labs Assistant for AutoCAD.', 'Help'),
+     'Opens the help of Aggio Assistant for AutoCAD.', 'Help'),
 ]
 
 WARNING = '''<!--

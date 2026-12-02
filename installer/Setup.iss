@@ -81,8 +81,8 @@ en.CloseAcadAgain=Close AutoCAD, then run the setup again.
 fr.CloseAcadAgain=Fermez AutoCAD, puis relancez l'installation.
 en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall the Aggio Labs Assistant, then click OK.
 fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller l'Assistant Aggio Labs, puis cliquez sur OK.
-en.Finished=The Aggio Labs Assistant is installed. Start AutoCAD and click Assistant on the Add-ins tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
-fr.Finished=L'Assistant Aggio Labs est installé. Démarrez AutoCAD et cliquez sur Assistant dans l'onglet Add-ins, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
+en.Finished=The Aggio Labs Assistant is installed. Start AutoCAD and click Aggio Assistant on the Add-ins tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
+fr.Finished=L'Assistant Aggio Labs est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Add-ins, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
 [Messages]
 en.FinishedLabel=The Aggio Labs Assistant is installed.

@@ -9,7 +9,7 @@ How the Aggio Labs Assistant for AutoCAD is made: its files and how its code wor
 | `src/AggioLabs.Assistant.AutoCAD` | The plug-in (`AggioLabs.Assistant.AutoCAD.dll`): the Lisp functions and commands (`Plugin.cs`), the `IHost` and `IHostView` of AutoCAD (`AutoCadHost.cs`), its settings (`Settings.cs`), the palette (`Palette.cs`), the tools of the drawing (`Tools.cs` reads, `Writes.cs` changes, `View.cs` a picture of the view), the thread of AutoCAD (`Host.cs`), the calls to Lisp (`Lisp.cs`), the extensions (`Extensions.cs`), the help (`Help.cs`), the check for a new version (`Updates.cs`), the instructions of the Assistant (`Prompt.txt`, in the DLL) |
 | [AggioLabs.Assistant.Core](https://www.nuget.org/packages/AggioLabs.Assistant.Core) | The core, a package of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core): Claude Code (`Cli`), the conversation (`Chat`), the MCP server (`Server`), the approvals (`Approvals`), the view (`ChatView`), the contract (`IHost`, `IHostView`, `CoreHost`) |
 | `bundle/` | What is installed: `PackageContents.xml`, `Contents/Resources/AggioLabs.Assistant.lsp` (the Lisp side), `Contents/Help` (the help, English and French); built into it: `Contents/Win64/Net8` and `Net10` (the DLLs), `Contents/Resources/AggioLabsAssistant.cuix` |
-| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Aggio Labs Assistant* panel on the Add-ins tab |
+| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Aggio Assistant* panel on the Add-ins tab |
 | `installer/` | `Build.ps1` builds the bundle and the setup, `Setup.iss` (Inno Setup 6) is the setup |
 | `.github/workflows` | `ci.yml` builds the bundle and the setup on every push, `release.yml` publishes a release from a tag |
 

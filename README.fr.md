@@ -1,4 +1,4 @@
-# Assistant Aggio Labs pour AutoCAD
+# Aggio Assistant pour AutoCAD
 
 [English](README.md) · **Français**
 
@@ -59,7 +59,7 @@ python ribbon/BuildRibbon.py
 
 Les deux écrivent dans `bundle/`, qui est alors le plug-in tel qu'installé : copiez-le dans `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [docs/Developer.md](docs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md). `pwsh installer/Build.ps1` construit aussi le setup (Inno Setup 6).
 
-## La famille de l'Assistant Aggio Labs
+## La famille Aggio Assistant
 
 | Dépôt | Rôle |
 |---|---|
