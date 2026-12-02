@@ -1,4 +1,4 @@
-# Build.ps1 - build the setup of the Aggio Labs Assistant for AutoCAD:
+# Build.ps1 - build the setup of Aggio Assistant for AutoCAD:
 # Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #

@@ -63,6 +63,6 @@ jobs:
             gh release upload $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --clobber
             gh release edit $env:TAG --notes-file Releases/notes.md
           } else {
-            gh release create $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --title "Aggio Labs Assistant for AutoCAD $env:TAG" --notes-file Releases/notes.md
+            gh release create $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --title "Aggio Assistant for AutoCAD $env:TAG" --notes-file Releases/notes.md
           }
           if ($LASTEXITCODE -ne 0) { throw 'Publishing the release failed.' }

@@ -1,6 +1,6 @@
 # Assistant-forAutocad
 
-The Aggio Labs Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
+Aggio Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
 
 ## The plug-in
 
@@ -18,10 +18,10 @@ The Aggio Labs Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude
 
 - Every name is **new and its own**, never one of DynALisp or of a future plug-in of Anthropic: the bundle `AggioLabs.Assistant.AutoCAD.bundle`, its ProductCode and UpgradeCode, the DLL and namespace `AggioLabs.Assistant.AutoCAD`, the MCP server `aggiolabs-autocad`, the token variable `AGGIOLABS_ASSISTANT_TOKEN`, the working folder `%LOCALAPPDATA%\AggioLabs\Assistant\AutoCAD`, the GUID of the palette, the menu group `AGGIOLABSASSISTANT` of the CUIx.
 - Lisp functions take the prefix `AggioLabs:`, commands the prefix registered with Autodesk (`AGLB`, provisional until it is), settings `AggioLabs*`. The former names of DynALisp (`Dyl:ClaudeRun`, `Dyl:ClaudeInfo`, `Dyl:AssistantShow`) are kept one version, then removed.
-- The product is the **Aggio Labs Assistant for AutoCAD** (*Assistant Aggio Labs pour AutoCAD* in French), never *Claude Assistant*: in the setup, Windows *Apps*, `PackageContents.xml`, the panel of the ribbon, the help, the releases and the name of the setup (`AggioLabsAssistant-AutoCAD-Setup-<version>.exe`). Claude is named only for what it is: the AI it runs, through Claude Code and the user's Claude account. A feature is never named after Claude Code or Anthropic in AutoCAD (*Assistant*, `AGLBASSISTANT`).
+- The product is **Aggio Assistant for AutoCAD** (*Aggio Assistant pour AutoCAD* in French), never *Aggio Labs Assistant*, a bare *Assistant* nor *Claude Assistant*: in the setup, Windows *Apps*, `PackageContents.xml`, the panel and the button of the ribbon, the title and the tab of the palette, the help, the releases and the READMEs. The setup file keeps its name (`AggioLabsAssistant-AutoCAD-Setup-<version>.exe`), like the names of code below. Aggio Labs stays the name of the company: the publisher, the copyright, the organization of the repositories. Claude is named only for what it is: the AI it runs, through Claude Code and the user's Claude account. A feature is never named after Claude Code or Anthropic in AutoCAD (*Aggio Assistant*, `AGLBASSISTANT`).
 - A public type never takes the name of a namespace AutoCAD brings (`Json`): the core's are `JsonText` and `CoreHost`.
 
-*Why: a product named after Claude would read as one of Anthropic's (the repositories were renamed for it, `Assistant-forAutocad`). A .bundle folder is found by its name in ApplicationPlugins, shared by AutoCAD and Revit, and two CUIx of the same menu group never load together: a name shared with DynALisp, or with a plug-in of Anthropic, would overwrite it or pass for its update.*
+*Why: a product named after Claude would read as one of Anthropic's (the repositories were renamed for it, `Assistant-forAutocad`); *Aggio Assistant* is the name Samuel chose (2026-12-02), the same everywhere the user sees it. A .bundle folder is found by its name in ApplicationPlugins, shared by AutoCAD and Revit, and two CUIx of the same menu group never load together: a name shared with DynALisp, or with a plug-in of Anthropic, would overwrite it or pass for its update.*
 
 ## The bundle
 

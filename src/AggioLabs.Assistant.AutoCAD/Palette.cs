@@ -40,14 +40,14 @@ namespace AggioLabs.Assistant.AutoCAD
             if (_ps == null)
             {
                 _view = new ChatView();
-                _ps = new PaletteSet("Assistant", "AGLBASSISTANT", Id)
+                _ps = new PaletteSet("Aggio Assistant", "AGLBASSISTANT", Id)
                 {
                     Style = PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new System.Drawing.Size(300, 360),
                     DockEnabled = DockSides.Left | DockSides.Right | DockSides.None,
                     KeepFocus = true,
                 };
-                _ps.AddVisual("Assistant", _view);
+                _ps.AddVisual("Aggio Assistant", _view);
                 AcApp.SystemVariableChanged += (s, e) =>
                 {
                     if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) _view.SetTheme(Dark());
