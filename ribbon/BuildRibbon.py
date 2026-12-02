@@ -1,4 +1,4 @@
-# BuildRibbon.py - build the ribbon of the Claude Assistant for AutoCAD:
+# BuildRibbon.py - build the ribbon of the Aggio Labs Assistant for AutoCAD:
 # bundle\Contents\Resources\AggioLabsAssistant.cuix
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
@@ -7,7 +7,7 @@
 # A partial CUIx of its own menu group (AGGIOLABSASSISTANT: two CUIx of the same menu group
 # never load together, so it never crosses the DynALisp one), loaded by its component of
 # PackageContents.xml. Its file is named after its menu group (AggioLabsAssistant.cuix):
-# named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027). It holds one panel, Claude Assistant, put on the Add-ins tab of
+# named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027). It holds one panel, Aggio Labs Assistant, put on the Add-ins tab of
 # AutoCAD (the App Store asks a plug-in for a panel there, never a tab of its own): its tab
 # carries the alias ID_ADDINSTAB and WorkspaceBehavior MergeOrAddTab, so AutoCAD merges it
 # into its own Add-ins tab, or adds that tab where the workspace has none.
@@ -27,19 +27,19 @@ REPO = os.path.dirname(HERE)
 CUIX = os.path.join(REPO, 'bundle', 'Contents', 'Resources', 'AggioLabsAssistant.cuix')
 
 MENUGROUP = 'AGGIOLABSASSISTANT'
-PANEL = 'Claude Assistant'
+PANEL = 'Aggio Labs Assistant'
 REV = '<ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />'
 
 # (key, command of the macro, label, tooltip, icon of icons\)
 BUTTONS = [
     ('ASSISTANT', '^C^CAGLBASSISTANT', 'Assistant',
      'Opens the palette of the Assistant: ask Claude about AutoCAD, AutoLISP or the drawing.', 'Assistant'),
-    ('HELP', '^C^C_.BROWSER;https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad#readme;', 'Help',
-     'Opens the help of the Claude Assistant for AutoCAD.', 'Help'),
+    ('HELP', '^C^CAGLBHELP', 'Help',
+     'Opens the help of the Aggio Labs Assistant for AutoCAD.', 'Help'),
 ]
 
 WARNING = '''<!--
-Warning! This file is written by ribbon/BuildRibbon.py of ClaudeAssistant-forAutocad.
+Warning! This file is written by ribbon/BuildRibbon.py of Assistant-forAutocad.
 Do not edit it in the Customize User Interface dialog: change BuildRibbon.py and run it again.
 -->'''
 

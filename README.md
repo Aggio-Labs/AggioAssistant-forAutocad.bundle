@@ -1,4 +1,4 @@
-# Assistant for AutoCAD
+# Aggio Labs Assistant for AutoCAD
 
 **English** · [Français](README.fr.md)
 
@@ -44,7 +44,7 @@ The `AGLB` prefix is provisional until it is registered with Autodesk.
 
 ## Install
 
-The plug-in is installed by its setup (`AggioLabs.Assistant.AutoCAD.bundle` in `%ProgramData%\Autodesk\ApplicationPlugins`), later through the Autodesk App Store. The DLLs are not committed to this repository: they are built by CI.
+The plug-in is installed by its setup (`AggioLabs.Assistant.AutoCAD.bundle` in `%APPDATA%\Autodesk\ApplicationPlugins`, for the current user), later through the Autodesk App Store. The DLLs are not committed to this repository: they are built by CI.
 
 ## Build
 
@@ -55,9 +55,9 @@ dotnet build -c Release
 python ribbon/BuildRibbon.py
 ```
 
-Both write into `bundle/`, which is then the plug-in as installed: copy it to `%ProgramData%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` to try it. Each run of CI keeps the bundle as an artifact. The conventions of the repository are in [CLAUDE.md](CLAUDE.md).
+Both write into `bundle/`, which is then the plug-in as installed: copy it to `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` to try it. Each run of CI keeps the bundle as an artifact. The conventions of the repository are in [CLAUDE.md](CLAUDE.md), how the code works in [docs/Developer.md](docs/Developer.md), what each version brings in [What's New](CHANGELOG.md). `pwsh installer/Build.ps1` builds the setup as well (Inno Setup 6).
 
-## The Claude Assistant family
+## The Aggio Labs Assistant family
 
 | Repository | Role |
 |---|---|

@@ -1,4 +1,4 @@
-# Claude Assistant pour AutoCAD
+# Assistant Aggio Labs pour AutoCAD
 
 [English](README.md) · **Français**
 
@@ -44,7 +44,7 @@ Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Aut
 
 ## Installer
 
-Le plug-in s'installe par son setup (`AggioLabs.Assistant.AutoCAD.bundle` dans `%ProgramData%\Autodesk\ApplicationPlugins`), puis par l'Autodesk App Store. Les DLL ne sont pas commises dans ce dépôt : elles sont construites par la CI.
+Le plug-in s'installe par son setup (`AggioLabs.Assistant.AutoCAD.bundle` dans `%APPDATA%\Autodesk\ApplicationPlugins`, pour l'utilisateur courant), puis par l'Autodesk App Store. Les DLL ne sont pas commises dans ce dépôt : elles sont construites par la CI.
 
 ## Construire
 
@@ -57,16 +57,16 @@ dotnet build -c Release
 python ribbon/BuildRibbon.py
 ```
 
-Les deux écrivent dans `bundle/`, qui est alors le plug-in tel qu'installé : copiez-le dans `%ProgramData%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md).
+Les deux écrivent dans `bundle/`, qui est alors le plug-in tel qu'installé : copiez-le dans `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [docs/Developer.md](docs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md). `pwsh installer/Build.ps1` construit aussi le setup (Inno Setup 6).
 
-## La famille Claude Assistant
+## La famille de l'Assistant Aggio Labs
 
 | Dépôt | Rôle |
 |---|---|
-| [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
-| [ClaudeAssistant-forAutocad](https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad) | Le plug-in AutoCAD |
-| [ClaudeAssistant-forRevit](https://github.com/Aggio-Labs/ClaudeAssistant-forRevit) | Le plug-in Revit (plus tard) |
-| [Autodesk-forClaudeAssistant](https://github.com/Aggio-Labs/Autodesk-forClaudeAssistant) | Le plugin de l'annuaire de Claude |
+| [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
+| [Assistant-forAutocad](https://github.com/Aggio-Labs/Assistant-forAutocad) | Le plug-in AutoCAD |
+| [Assistant-forRevit](https://github.com/Aggio-Labs/Assistant-forRevit) | Le plug-in Revit (plus tard) |
+| [AutodeskConnector-forClaude](https://github.com/Aggio-Labs/AutodeskConnector-forClaude) | Le plugin de l'annuaire de Claude |
 
 ## Licence
 

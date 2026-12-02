@@ -43,7 +43,8 @@
 // (Dyl:ClaudeInfo) are kept for one version, for an older DynALisp.
 //
 // The commands: AGLBASSISTANT shows the palette, AGLBINFO says on the command line what
-// AggioLabs:Info gives. AGLB is the prefix registered with Autodesk for the plugin.
+// AggioLabs:Info gives and whether a new version is out (Updates.cs), AGLBHELP opens the
+// help (Help.cs). AGLB is the prefix registered with Autodesk for the plugin.
 //
 // The Lisp checks (if AggioLabs:Run ...) first: the plugin loads in AutoCAD 2025 and later.
 
@@ -102,7 +103,15 @@ namespace AggioLabs.Assistant.AutoCAD
                 + (V("apiKey") == "1" ? "\n  ANTHROPIC_API_KEY is set: Claude Code bills that key, not the subscription" : "")
                 + "\n  Allow Lisp: " + (V("lisp") == "1" ? "on" : "off")
                 + "\n  Extensions: " + (V("extensions") == "" ? "none" : V("extensions"))
-                + "\n  Server: " + (V("server") == "" ? "not started" : "127.0.0.1:" + V("server")) + "\n");
+                + "\n  Server: " + (V("server") == "" ? "not started" : "127.0.0.1:" + V("server"))
+                + "\n  Update: " + Updates.Line(typeof(Plugin).Assembly.GetName().Version) + "\n");
+        }
+
+        [CommandMethod("AGLBHELP")]
+        public void HelpCommand()
+        {
+            try { Help.Open(); }
+            catch (System.Exception e) { Say("\n--> Unable to open the help: " + e.Message); }
         }
 
         [LispFunction("AggioLabs:Show")]

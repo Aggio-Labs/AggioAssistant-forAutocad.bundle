@@ -3,16 +3,17 @@
     SchemaVersion="1.0"
     AutodeskProduct="AutoCAD"
     ProductType="Application"
-    Name="Claude Assistant for AutoCAD"
+    Name="Aggio Labs Assistant for AutoCAD"
     AppVersion="1.0.0"
     Description="Ask Claude about AutoCAD, AutoLISP and the drawing, in a palette: it reads the drawing, and changes it once you approve each change."
     Author="Aggio Labs"
+    HelpFile="./Contents/Help/en/index.html"
     ProductCode="{5FD285D6-498B-4802-9513-B7D9CFB1765B}"
     UpgradeCode="{27801081-D835-43F8-ADE2-DD696ACF177D}"
     SupportedLocales="Enu|Fra"
 >
 
-    <!-- The Claude Assistant for AutoCAD (AggioLabs.Assistant.AutoCAD.bundle): runs in AutoCAD
+    <!-- The Aggio Labs Assistant for AutoCAD (AggioLabs.Assistant.AutoCAD.bundle): runs in AutoCAD
          2025 and later, and in its verticals (Platform AutoCAD*). Its ProductCode and
          UpgradeCode are its own, never those of DynALisp, so that neither passes for an update
          of the other. The plug-in is one project built twice, a component each, with its core
@@ -38,7 +39,7 @@
             SeriesMax="R25.1"
         />
         <ComponentEntry
-            AppName="Claude Assistant"
+            AppName="Aggio Labs Assistant"
             ModuleName="./Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll"
             LoadOnAutoCADStartup="True"
         />
@@ -51,7 +52,7 @@
             SeriesMax="R26.0"
         />
         <ComponentEntry
-            AppName="Claude Assistant (.NET 10)"
+            AppName="Aggio Labs Assistant (.NET 10)"
             ModuleName="./Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll"
             LoadOnAutoCADStartup="True"
         />
@@ -67,7 +68,7 @@
             SeriesMax="R26.0"
         />
         <ComponentEntry
-            AppName="Claude Assistant (Lisp)"
+            AppName="Aggio Labs Assistant (Lisp)"
             ModuleName="./Contents/Resources/AggioLabs.Assistant.lsp"
             LoadOnAutoCADStartup="True"
             PerDocument="True"
@@ -87,7 +88,7 @@
             SupportPath="./Contents/Resources"
         />
         <ComponentEntry
-            AppName="Claude Assistant ribbon"
+            AppName="Aggio Labs Assistant ribbon"
             ModuleName="./Contents/Resources/AggioLabsAssistant.cuix"
         />
     </Components>

@@ -8,3 +8,4 @@ bundle/Contents/Resources/*.cuix
 *.user
 .vs/
 __pycache__/
+Releases/
