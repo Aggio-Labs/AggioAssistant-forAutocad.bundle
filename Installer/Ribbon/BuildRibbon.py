@@ -1,8 +1,8 @@
 # BuildRibbon.py - build the ribbon of Aggio Assistant for AutoCAD:
-# bundle\Contents\Resources\AggioLabsAssistant.cuix
+# Contents\Resources\AggioLabsAssistant.cuix
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
-#   python ribbon/BuildRibbon.py
+#   python Installer/Ribbon/BuildRibbon.py
 #
 # A partial CUIx of its own menu group (AGGIOLABSASSISTANT: two CUIx of the same menu group
 # never load together, so it never crosses the DynALisp one), loaded by its component of
@@ -12,9 +12,9 @@
 # carries the alias ID_ADDINSTAB and WorkspaceBehavior MergeOrAddTab, so AutoCAD merges it
 # into its own Add-ins tab, or adds that tab where the workspace has none.
 #
-# Its buttons are BUTTONS below: the command, its label, its tooltip and its icon (icons\,
+# Its buttons are BUTTONS below: the command, its label, its tooltip and its icon (Installer\Ribbon\icons,
 # 16 and 32 px, stored in the CUIx). The parts that hold nothing (Header.cui, the empty
-# roots) are copied from parts\. Never edit the CUIx in the CUI editor: change this script
+# roots) are copied from Installer\Ribbon\parts. Never edit the CUIx in the CUI editor: change this script
 # and run it again (it is run by the build of the bundle too). Needs Python 3 only.
 
 import datetime
@@ -23,8 +23,8 @@ import zipfile
 from xml.sax.saxutils import escape
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(HERE)
-CUIX = os.path.join(REPO, 'bundle', 'Contents', 'Resources', 'AggioLabsAssistant.cuix')
+REPO = os.path.dirname(os.path.dirname(HERE))
+CUIX = os.path.join(REPO, 'Contents', 'Resources', 'AggioLabsAssistant.cuix')
 
 MENUGROUP = 'AGGIOLABSASSISTANT'
 PANEL = 'Aggio Assistant'
@@ -39,7 +39,7 @@ BUTTONS = [
 ]
 
 WARNING = '''<!--
-Warning! This file is written by ribbon/BuildRibbon.py of Assistant-forAutocad.
+Warning! This file is written by Installer/Ribbon/BuildRibbon.py of Assistant-forAutocad.
 Do not edit it in the Customize User Interface dialog: change BuildRibbon.py and run it again.
 -->'''
 

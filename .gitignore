@@ -2,8 +2,8 @@
 # The DLLs (dotnet build -c Release) and the CUIx (python ribbon/BuildRibbon.py).
 bin/
 obj/
-bundle/Contents/Win64/
-bundle/Contents/Resources/*.cuix
+Contents/Win64/
+Contents/Resources/*.cuix
 *.tmp
 *.user
 .vs/

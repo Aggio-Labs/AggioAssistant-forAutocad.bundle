@@ -9,9 +9,9 @@
 
   Builds the same code twice, each with the core it needs, into the bundle that
   PackageContents.xml loads:
-    - net8.0-windows: bundle\Contents\Win64\Net8, AutoCAD 2025 and 2026 (.NET 8), with the
+    - net8.0-windows: Contents\Win64\Net8, AutoCAD 2025 and 2026 (.NET 8), with the
       references of AutoCAD 2025;
-    - net10.0-windows: bundle\Contents\Win64\Net10, AutoCAD 2027 and later (.NET 10), with the
+    - net10.0-windows: Contents\Win64\Net10, AutoCAD 2027 and later (.NET 10), with the
       references of AutoCAD 2027: AutoCAD 2027 is not binary compatible with 2025 and 2026.
   The DLLs are not committed: the plug-in is always installed by its setup, never run from a
   clone. Needs the .NET 10 SDK, which builds both (on Linux or macOS, the Windows builds need
@@ -67,8 +67,8 @@
   <!-- The plug-in and its core go where PackageContents.xml loads them: -->
   <Target Name="CopyToBundle" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(TargetFramework)' != ''">
     <PropertyGroup>
-      <BundleDir>$(MSBuildThisFileDirectory)..\..\bundle\Contents\Win64\Net8</BundleDir>
-      <BundleDir Condition="'$(TargetFramework)' == 'net10.0-windows'">$(MSBuildThisFileDirectory)..\..\bundle\Contents\Win64\Net10</BundleDir>
+      <BundleDir>$(MSBuildThisFileDirectory)..\..\Contents\Win64\Net8</BundleDir>
+      <BundleDir Condition="'$(TargetFramework)' == 'net10.0-windows'">$(MSBuildThisFileDirectory)..\..\Contents\Win64\Net10</BundleDir>
     </PropertyGroup>
     <ItemGroup>
       <BundleFiles Include="$(TargetPath);$(OutDir)AggioLabs.Assistant.Core.dll" />

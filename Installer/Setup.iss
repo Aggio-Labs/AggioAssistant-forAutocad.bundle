@@ -14,10 +14,10 @@
 ; You should have received a copy of the GNU General Public License
 ; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ;
-; Build it with installer/Build.ps1 (never ISCC on its own): the script builds the bundle
+; Build it with Installer/Build.ps1 (never ISCC on its own): the script builds the bundle
 ; and passes:
-;   /DAppVersion=1.0.0          the AppVersion of bundle/PackageContents.xml
-;   /DStageDir=...\bundle       the bundle to install
+;   /DAppVersion=1.0.0          the AppVersion of PackageContents.xml
+;   /DStageDir=...              the bundle to install (the root of the repository)
 ;   /DLicenseFile=...\LICENSE   the licence shown
 ;   /DOutDir=...\Releases       where the setup goes
 ;
@@ -33,7 +33,7 @@
 ; sign-in and its other projects are the user's: they stay.
 
 #ifndef AppVersion
-  #error Build the setup with installer/Build.ps1
+  #error Build the setup with Installer/Build.ps1
 #endif
 
 [Setup]

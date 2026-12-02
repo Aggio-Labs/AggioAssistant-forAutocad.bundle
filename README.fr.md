@@ -54,10 +54,10 @@ Le plug-in se construit sur le paquet [`AggioLabs.Assistant.Core`](https://www.n
 
 ```
 dotnet build -c Release
-python ribbon/BuildRibbon.py
+python Installer/Ribbon/BuildRibbon.py
 ```
 
-Les deux écrivent dans `bundle/`, qui est alors le plug-in tel qu'installé : copiez-le dans `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [docs/Developer.md](docs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md). `pwsh installer/Build.ps1` construit aussi le setup (Inno Setup 6).
+Les deux écrivent dans le bundle (la racine du dépôt : `PackageContents.xml` et `Contents`) : copiez-le dans `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [DevDocs/Developer.md](DevDocs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md). `pwsh Installer/Build.ps1` construit aussi le setup (Inno Setup 6).
 
 ## La famille Aggio Assistant
 

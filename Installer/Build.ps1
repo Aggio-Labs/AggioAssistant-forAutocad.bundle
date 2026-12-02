@@ -2,11 +2,11 @@
 # Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
-#   pwsh installer/Build.ps1 [-Iscc <path of ISCC.exe>]
+#   pwsh Installer/Build.ps1 [-Iscc <path of ISCC.exe>]
 #
 # Builds the bundle (the plug-in for .NET 8 and .NET 10 with its core: dotnet build; the CUIx
-# of its panel: ribbon/BuildRibbon.py), then the setup that installs it (Setup.iss). The
-# version is the AppVersion of bundle/PackageContents.xml, and CHANGELOG.md (What's New) must
+# of its panel: Installer/Ribbon/BuildRibbon.py), then the setup that installs it (Setup.iss). The
+# version is the AppVersion of PackageContents.xml, and CHANGELOG.md (What's New) must
 # have its "## <version>" section, written to Releases\notes.md for the notes of the GitHub
 # release. Needs the .NET 10 SDK, Python 3 and Inno Setup 6. Works in Windows PowerShell 5.1
 # and PowerShell 7 (the release workflow runs it).
@@ -15,13 +15,13 @@ param([string]$Iscc)
 
 $ErrorActionPreference = 'Stop'
 $repo   = Split-Path $PSScriptRoot -Parent
-$bundle = Join-Path $repo 'bundle'
+$bundle = $repo
 $out    = Join-Path $repo 'Releases'
 
 # The version, and what it brings (CHANGELOG.md):
 [xml]$pkg = Get-Content -Raw -LiteralPath (Join-Path $bundle 'PackageContents.xml')
 $version = $pkg.ApplicationPackage.AppVersion
-if (-not $version) { throw 'No AppVersion in bundle/PackageContents.xml.' }
+if (-not $version) { throw 'No AppVersion in PackageContents.xml.' }
 $notes = @()
 $in = $false
 foreach ($line in Get-Content -LiteralPath (Join-Path $repo 'CHANGELOG.md') -Encoding UTF8) {
@@ -31,12 +31,12 @@ foreach ($line in Get-Content -LiteralPath (Join-Path $repo 'CHANGELOG.md') -Enc
 if (-not ($notes -match '\S')) { throw "CHANGELOG.md has no notes for version $version (a '## $version' section)." }
 
 # The bundle:
-& dotnet build (Join-Path $repo 'src/AggioLabs.Assistant.AutoCAD') -c Release
+& dotnet build (Join-Path $repo 'Installer/Plugin') -c Release
 if ($LASTEXITCODE -ne 0) { throw 'dotnet build failed.' }
 $python = @('python', 'py', 'python3') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
-if (-not $python) { throw 'Python 3 not found: it writes the CUIx (ribbon/BuildRibbon.py).' }
-& $python (Join-Path $repo 'ribbon/BuildRibbon.py')
-if ($LASTEXITCODE -ne 0) { throw 'ribbon/BuildRibbon.py failed.' }
+if (-not $python) { throw 'Python 3 not found: it writes the CUIx (Installer/Ribbon/BuildRibbon.py).' }
+& $python (Join-Path $repo 'Installer/Ribbon/BuildRibbon.py')
+if ($LASTEXITCODE -ne 0) { throw 'Installer/Ribbon/BuildRibbon.py failed.' }
 foreach ($f in 'Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net8/AggioLabs.Assistant.Core.dll',
                'Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net10/AggioLabs.Assistant.Core.dll',
                'Contents/Resources/AggioLabs.Assistant.lsp', 'Contents/Resources/AggioLabsAssistant.cuix',
