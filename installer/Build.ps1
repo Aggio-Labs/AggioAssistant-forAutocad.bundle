@@ -1,5 +1,5 @@
-# Build.ps1 - build the setup of the Claude Assistant for AutoCAD:
-# Releases\ClaudeAssistant-AutoCAD-Setup-<version>.exe
+# Build.ps1 - build the setup of the Aggio Labs Assistant for AutoCAD:
+# Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 #   pwsh installer/Build.ps1 [-Iscc <path of ISCC.exe>]
@@ -60,4 +60,4 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 Set-Content -LiteralPath (Join-Path $out 'notes.md') -Value $notes -Encoding UTF8
 & $Iscc "/DAppVersion=$version" "/DStageDir=$bundle" "/DLicenseFile=$(Join-Path $repo 'LICENSE')" "/DOutDir=$out" (Join-Path $PSScriptRoot 'Setup.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed.' }
-Write-Host "Built $(Join-Path $out "ClaudeAssistant-AutoCAD-Setup-$version.exe")"
+Write-Host "Built $(Join-Path $out "AggioLabsAssistant-AutoCAD-Setup-$version.exe")"

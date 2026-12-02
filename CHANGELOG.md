@@ -2,11 +2,11 @@
 
 **English** · [Français](CHANGELOG.fr.md)
 
-What each version of the Claude Assistant for AutoCAD brings you. A version not released yet is under *Next*.
+What each version of the Aggio Labs Assistant for AutoCAD brings you. A version not released yet is under *Next*.
 
 ## 1.0.0
 
-### The Claude Assistant, on its own
+### The Aggio Labs Assistant, on its own
 
 The Assistant that started in DynALisp is now a plug-in of its own, installed by its setup, with or without DynALisp. Ask Claude about AutoCAD, AutoLISP and your drawing in a palette: it reads the drawing, and changes it once you approve each change, undone with one `U`.
 

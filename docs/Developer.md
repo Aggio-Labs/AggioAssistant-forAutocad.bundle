@@ -1,6 +1,6 @@
 # Developer docs
 
-How the Claude Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
+How the Aggio Labs Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
 
 ## Files
 
@@ -9,7 +9,7 @@ How the Claude Assistant for AutoCAD is made: its files and how its code works. 
 | `src/AggioLabs.Assistant.AutoCAD` | The plug-in (`AggioLabs.Assistant.AutoCAD.dll`): the Lisp functions and commands (`Plugin.cs`), the `IHost` and `IHostView` of AutoCAD (`AutoCadHost.cs`), its settings (`Settings.cs`), the palette (`Palette.cs`), the tools of the drawing (`Tools.cs` reads, `Writes.cs` changes, `View.cs` a picture of the view), the thread of AutoCAD (`Host.cs`), the calls to Lisp (`Lisp.cs`), the extensions (`Extensions.cs`), the help (`Help.cs`), the check for a new version (`Updates.cs`), the instructions of the Assistant (`Prompt.txt`, in the DLL) |
 | [AggioLabs.Assistant.Core](https://www.nuget.org/packages/AggioLabs.Assistant.Core) | The core, a package of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core): Claude Code (`Cli`), the conversation (`Chat`), the MCP server (`Server`), the approvals (`Approvals`), the view (`ChatView`), the contract (`IHost`, `IHostView`, `CoreHost`) |
 | `bundle/` | What is installed: `PackageContents.xml`, `Contents/Resources/AggioLabs.Assistant.lsp` (the Lisp side), `Contents/Help` (the help, English and French); built into it: `Contents/Win64/Net8` and `Net10` (the DLLs), `Contents/Resources/AggioLabsAssistant.cuix` |
-| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Claude Assistant* panel on the Add-ins tab |
+| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Aggio Labs Assistant* panel on the Add-ins tab |
 | `installer/` | `Build.ps1` builds the bundle and the setup, `Setup.iss` (Inno Setup 6) is the setup |
 | `.github/workflows` | `ci.yml` builds the bundle and the setup on every push, `release.yml` publishes a release from a tag |
 
@@ -82,7 +82,7 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Setup, release and uninstall
 
-`installer/Build.ps1` builds the DLLs and the CUIx into `bundle/`, checks it is whole, then the setup (`Releases\ClaudeAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
+`installer/Build.ps1` builds the DLLs and the CUIx into `bundle/`, checks it is whole, then the setup (`Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
 
 A release: raise `AppVersion` in `bundle/PackageContents.xml` with its section of `CHANGELOG.md` and `CHANGELOG.fr.md`, merge, then push the tag `v<version>`: `release.yml` builds the setup and publishes the release with it and What's New.
 
