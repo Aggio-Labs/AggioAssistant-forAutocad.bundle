@@ -1,0 +1,95 @@
+# Developer docs
+
+How the Claude Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
+
+## Files
+
+| Where | What |
+|---|---|
+| `src/AggioLabs.Assistant.AutoCAD` | The plug-in (`AggioLabs.Assistant.AutoCAD.dll`): the Lisp functions and commands (`Plugin.cs`), the `IHost` and `IHostView` of AutoCAD (`AutoCadHost.cs`), its settings (`Settings.cs`), the palette (`Palette.cs`), the tools of the drawing (`Tools.cs` reads, `Writes.cs` changes, `View.cs` a picture of the view), the thread of AutoCAD (`Host.cs`), the calls to Lisp (`Lisp.cs`), the extensions (`Extensions.cs`), the help (`Help.cs`), the check for a new version (`Updates.cs`), the instructions of the Assistant (`Prompt.txt`, in the DLL) |
+| [AggioLabs.Assistant.Core](https://www.nuget.org/packages/AggioLabs.Assistant.Core) | The core, a package of [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core): Claude Code (`Cli`), the conversation (`Chat`), the MCP server (`Server`), the approvals (`Approvals`), the view (`ChatView`), the contract (`IHost`, `IHostView`, `CoreHost`) |
+| `bundle/` | What is installed: `PackageContents.xml`, `Contents/Resources/AggioLabs.Assistant.lsp` (the Lisp side), `Contents/Help` (the help, English and French); built into it: `Contents/Win64/Net8` and `Net10` (the DLLs), `Contents/Resources/AggioLabsAssistant.cuix` |
+| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Claude Assistant* panel on the Add-ins tab |
+| `installer/` | `Build.ps1` builds the bundle and the setup, `Setup.iss` (Inno Setup 6) is the setup |
+| `.github/workflows` | `ci.yml` builds the bundle and the setup on every push, `release.yml` publishes a release from a tag |
+
+Data on the computer of the user: the working folder `%LOCALAPPDATA%\AggioLabs\Assistant\AutoCAD` (`Last.json`, the last conversation; `Instructions.txt`, written at each start), the conversations Claude Code keeps for it (`%USERPROFILE%\.claude\projects\*-AggioLabs-Assistant-AutoCAD`), the setting `AggioLabsAssistantLisp` (*Allow Lisp*) in the `FixedProfile\General` key of each AutoCAD.
+
+## Loading
+
+`PackageContents.xml` loads, in AutoCAD 2025 and later and its verticals: the DLL for .NET 8 (R25.0 to R25.1) or .NET 10 (R26.0), at startup; the Lisp side in each drawing; the CUIx. `Plugin.Initialize` gives the core its host (`CoreHost.Current = new AutoCadHost()`), takes once the settings and the last conversation of the Assistant of DynALisp (`Settings.Migrate`), keeps the `Dispatcher` of the main thread (`Host.Main`) and follows the selection of each drawing (`Selection.Watch`).
+
+The CUIx is named after its menu group (`AggioLabsAssistant.cuix` for `AGGIOLABSASSISTANT`): AutoCAD did not load it from the bundle under another name. Its tab has the alias `ID_ADDINSTAB` and `WorkspaceBehavior="MergeOrAddTab"`: AutoCAD merges it into its own Add-ins tab.
+
+## The palette and Claude Code
+
+`AGLBASSISTANT` (or `(AggioLabs:Show docs)`) shows the palette: a `PaletteSet` holding the `ChatView` of the core. It looks for Claude Code (`Cli.Find`: the PATH, `%USERPROFILE%\.local\bin`, the Links folder of WinGet), its version and whether it is signed in (`claude auth status --json`). Until both are there it shows a banner: *Install Claude Code* runs the installer of Anthropic in a console, *Sign in* runs `claude auth login --claudeai`.
+
+The first message starts one Claude Code for the conversation (`Chat` of the core): `claude -p --input-format stream-json --output-format stream-json`, isolated (`Cli.Isolated`: `--tools ""`, `--strict-mcp-config`, `--setting-sources project`, `--disable-slash-commands`, in the working folder, without the `CLAUDE_CODE_*` variables of a Claude app), with the instructions of the Assistant (`Prompt.txt`, then those of each extension) in `--append-system-prompt-file`. It also starts the MCP server and gives it by `--mcp-config`, its token in the variable `AGGIOLABS_ASSISTANT_TOKEN` of the process of Claude Code only, the tools that read in `--allowedTools`, and `--permission-prompt-tool mcp__aggiolabs-autocad__approve` for those that write. *Stop* ends the process, the next message resumes the session (`--resume`); *New chat* forgets it. At the end of each turn the conversation is written to `Last.json`, which *Resume last chat* takes up.
+
+The user signs in to the official Claude Code with their own Claude account: the plug-in never reads, copies or sends its credentials, never calls the API with them, never runs it with `--bare`. When `ANTHROPIC_API_KEY` is set, Claude Code bills that key, and the palette says so.
+
+## The tools of the drawing
+
+The MCP server of the core listens on `http://127.0.0.1:<free port>/mcp/`, a new token at each start (401 without it, 403 for a request from a web page). `Host.cs` runs each tool on the main thread of AutoCAD: a read in a transaction that changes nothing, at any time; a write in the command context (`ExecuteInCommandContextAsync`) between `_.UNDO _Begin` and `_End`, one U, refused while a command runs (`CMDACTIVE`) or when the active drawing is not the one approved.
+
+| Tool | What it does |
+|---|---|
+| `drawing_info` | Name, units, current layer and layout, extents, objects of the current space by type |
+| `get_selection` | The objects selected (kept for each drawing: the palette has the focus when Claude asks) |
+| `list_objects` | The objects of a space, filtered by type, layer and window, 200 a page |
+| `get_object` | 50 handles at most: properties, geometry, texts, attributes, hatches, extended data |
+| `list_layers`, `list_blocks` | The layers; the blocks, their attributes and how many times each is inserted |
+| `capture_view` | The view as a picture, with its centre and size in drawing units |
+| `create_entities` | Lines, polylines, circles, arcs, points, texts, inserts, hatches |
+| `modify_entities` | Layer, color, linetype, lineweight, move, rotate, scale, texts, attributes |
+| `erase_entities` | Erases objects by handle |
+| `set_layers` | Creates or changes layers, makes one current |
+| `run_command` | One command and its answers; the commands that leave the drawing are refused (`Tools.Refused`), and so is an answer that names a file (`Tools.NamesFile`) |
+| `run_lisp` | AutoLISP evaluated by `AggioLabs:Eval` of the Lisp side, only while *Allow Lisp* is on |
+
+A list gives 200 items a page at most, a write 500 objects at most; an item that fails stops the whole change.
+
+## Approval
+
+Before a tool that writes, Claude Code calls `approve`. `Approvals` of the core asks the host whether to refuse it before any card (`IHost.Refuse`: `run_lisp` while *Allow Lisp* is off), then for its card (`Tools.Summary`, or *Card* of an extension). `Palette.Ask` shows the card (the sentence, the drawing, the command line, the whole code of `run_lisp`; *Allow*, *Allow for this chat*, *Deny*) and highlights the objects it changes, 9 minutes at most. The tool then runs in that drawing only. *Allow for this chat* is never offered for `run_command` and `run_lisp`.
+
+## Extensions
+
+A Lisp program adds its tools while it is loaded, announced in each drawing with `(AggioLabs:Extension name fn tools prompt)`: `fn` the name of its function (made callable by `vl-acad-defun`), `tools` and `prompt` its answers to *Tools* and *Prompt* (left out, the plug-in asks `fn`). The plug-in calls `(fn op args)` through `(AggioLabs:Call fn op text)` of the Lisp side, the arguments as the text of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of `Application.Invoke`):
+
+| op | args | Answer |
+|---|---|---|
+| `"Tools"` | nil | `(("tools" tool ...))`, each `(("name" . n) ("description" . d) ("schema" . json) ("write" . T) ("activity" . a))` |
+| `"Prompt"` | nil | `(("prompt" . text))` or `(("file" . path))`, added to the instructions |
+| `"Card"` | `(tool input)` | `(("title" . sentence) ("handles" h ...) ("code" . text))` |
+| `"Call"` | `(tool input)` | A list of pairs, read as a JSON object |
+
+`(("error" . message))` is given to Claude as the error of the tool, or refuses the card. A tool of an extension follows the rules of every tool: a read is allowed, a write approved on a card and run in one undo group of the plug-in. DynALisp is the extension `dynalisp` (`Remote\Dyl-Assistant.lsp` of DynALisp).
+
+## Lisp functions
+
+- `(AggioLabs:Show docs)`: shows the palette, `docs` the page of its *Open Docs* button (nil: the help).
+- `(AggioLabs:Run input system model schema timeout)`: one request without the palette (`claude -p --output-format json`, isolated, `--no-session-persistence`, `--json-schema` when a schema is given). `(T text)` or `(nil error)`. Check `(if AggioLabs:Run ...)` first.
+- `(AggioLabs:Info)`: the state of the plug-in and of Claude Code, as `AGLBINFO` says it.
+- `(AggioLabs:Extension name fn tools prompt)`: an extension, above.
+- `(AggioLabs:Selection)`: the handles of the objects selected in the active drawing.
+- `Dyl:AssistantShow`, `Dyl:ClaudeRun`, `Dyl:ClaudeInfo`: the names of DynALisp before, kept for one version.
+
+## Commands
+
+`AGLBASSISTANT` shows the palette, `AGLBINFO` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `AGLBHELP` the help in the language of AutoCAD (`Help.cs`, `LOCALE`).
+
+## Setup, release and uninstall
+
+`installer/Build.ps1` builds the DLLs and the CUIx into `bundle/`, checks it is whole, then the setup (`Releases\ClaudeAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
+
+A release: raise `AppVersion` in `bundle/PackageContents.xml` with its section of `CHANGELOG.md` and `CHANGELOG.fr.md`, merge, then push the tag `v<version>`: `release.yml` builds the setup and publishes the release with it and What's New.
+
+## Limits
+
+- The palette is built in code and in English.
+- A command of `run_command` that does not get all its answers stays active for the user to finish.
+- `capture_view` shows the view as `CapturePreviewImage` renders it.
+- Claude Code installed with npm (`claude.cmd`) is not found: the native installer or WinGet is needed.
+- The plug-in may load after the first drawing opened: an extension announces itself again in the next drawing, or from its own command.
