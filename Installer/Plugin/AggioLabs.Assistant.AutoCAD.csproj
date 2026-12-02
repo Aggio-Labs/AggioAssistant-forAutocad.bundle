@@ -13,8 +13,9 @@
       references of AutoCAD 2025;
     - net10.0-windows: Contents\Win64\Net10, AutoCAD 2027 and later (.NET 10), with the
       references of AutoCAD 2027: AutoCAD 2027 is not binary compatible with 2025 and 2026.
-  The DLLs are not committed: the plug-in is always installed by its setup, never run from a
-  clone. Needs the .NET 10 SDK, which builds both (on Linux or macOS, the Windows builds need
+  The DLLs are committed, so that a git clone in ApplicationPlugins runs without building
+  anything: build them again and commit them with the change of the code (CI does it on a work
+  branch). Needs the .NET 10 SDK, which builds both (on Linux or macOS, the Windows builds need
   EnableWindowsTargeting, set below).
 
   What is here: the Lisp functions and the commands (Plugin.cs), the IHost and IHostView of

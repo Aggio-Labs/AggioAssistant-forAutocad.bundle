@@ -136,6 +136,20 @@ def write(generated, images):
     info += ['  <PartData PartData_Name="/VirtualMNRRoot" PartData_Modified="%s" />' % now,
              '  <PartData PartData_Name="/Menu_Package_Info.xml" PartData_Modified="%s" />' % now,
              '</MenuPackageParts>']
+    # Written only when a part or an image changed: the dates it holds would make another
+    # CUIx at each run, and CI commits the CUIx when it changes.
+    if os.path.exists(CUIX):
+        try:
+            with zipfile.ZipFile(CUIX) as z:
+                same = (sorted(n for n in z.namelist() if n.endswith(('.cui', '.png'))) ==
+                        sorted(n for n, _ in parts + imgs) and
+                        all(z.read(n) == data for n, data in parts + imgs) and
+                        z.read('_rels/.rels') == ''.join(rels).encode('utf-8'))
+        except (zipfile.BadZipFile, KeyError):
+            same = False
+        if same:
+            print('%s is up to date.' % CUIX)
+            return
     os.makedirs(os.path.dirname(CUIX), exist_ok=True)
     tmp = CUIX + '.tmp'
     with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as z:

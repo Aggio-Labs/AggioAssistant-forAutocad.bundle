@@ -1,12 +1,19 @@
 # The build of the plug-in on every push and pull request, on Windows: the plug-in for .NET 8
-# (AutoCAD 2025 and 2026) and .NET 10 (AutoCAD 2027) with its core, and the CUIx of its panel,
-# into the bundle, then its setup (Installer/Build.ps1), both kept as artifacts of the run
-# (AggioLabs.Assistant.AutoCAD.bundle, and the setup) to try in AutoCAD.
+# (AutoCAD 2025 and 2026) and .NET 10 (AutoCAD 2027) with its core, and the CUIx of its ribbon,
+# into the bundle (the root of the repository), then its setup (Installer/Build.ps1).
+#
+# The DLLs and the CUIx are committed, so that a git clone in ApplicationPlugins runs without
+# building anything: on a work branch, what this build changed in them is committed to the
+# branch (pull before pushing again); on main and for a pull request, they are only checked.
+# The bundle and the setup are kept as artifacts of the run, to try in AutoCAD.
 name: CI
 
 on:
   push:
   pull_request:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,6 +35,22 @@ jobs:
       - name: Build the bundle and the setup (checks the bundle is whole)
         shell: pwsh
         run: ./Installer/Build.ps1
+
+      - name: Commit the built files to the branch
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/')
+        shell: pwsh
+        run: |
+          git add -- 'Contents/Win64' 'Contents/Resources/*.cuix'
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { Write-Output 'The built files are up to date.'; exit 0 }
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Build the plug-in and the ribbon' -m 'Built by the CI workflow (Installer/Build.ps1).'
+          for ($i = 0; $i -lt 4; $i++) {
+            git push origin HEAD:${{ github.ref_name }}
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' pull --rebase origin ${{ github.ref_name }}
+          }
+          exit 1
+
       - uses: actions/upload-artifact@v4
         with:
           name: AggioLabs.Assistant.AutoCAD.bundle
