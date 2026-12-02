@@ -39,7 +39,7 @@ BUTTONS = [
 ]
 
 WARNING = '''<!--
-Warning! This file is written by ribbon/BuildRibbon.py of ClaudeAssistant-forAutocad.
+Warning! This file is written by ribbon/BuildRibbon.py of Assistant-forAutocad.
 Do not edit it in the Customize User Interface dialog: change BuildRibbon.py and run it again.
 -->'''
 

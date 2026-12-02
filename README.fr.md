@@ -63,8 +63,8 @@ Les deux écrivent dans `bundle/`, qui est alors le plug-in tel qu'installé : c
 
 | Dépôt | Rôle |
 |---|---|
-| [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
-| [ClaudeAssistant-forAutocad](https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad) | Le plug-in AutoCAD |
+| [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
+| [Assistant-forAutocad](https://github.com/Aggio-Labs/Assistant-forAutocad) | Le plug-in AutoCAD |
 | [ClaudeAssistant-forRevit](https://github.com/Aggio-Labs/ClaudeAssistant-forRevit) | Le plug-in Revit (plus tard) |
 | [Autodesk-forClaudeAssistant](https://github.com/Aggio-Labs/Autodesk-forClaudeAssistant) | Le plugin de l'annuaire de Claude |
 

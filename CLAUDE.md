@@ -1,6 +1,6 @@
-# ClaudeAssistant-forAutocad
+# Assistant-forAutocad
 
-The Claude Assistant plug-in of Aggio Labs for AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [ClaudeAssistant-Core](https://github.com/Aggio-Labs/ClaudeAssistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
+The Claude Assistant plug-in of Aggio Labs for AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
 
 ## The plug-in
 
@@ -39,4 +39,4 @@ The Claude Assistant plug-in of Aggio Labs for AutoCAD, on the core shared with 
 - Stage by path, never `git add -A`; one commit per step done, a rename in a commit of its own. The message: a summary line in the imperative (72 characters at most), a blank line, short lines on what changed and why, plain ASCII.
 - Never force push, rebase or amend a commit already pushed. Merging into `main` and tagging a release are the user's call.
 
-*Why: the same rules as DynALisp and ClaudeAssistant-Core, so their histories read the same.*
+*Why: the same rules as DynALisp and Assistant-Core, so their histories read the same.*

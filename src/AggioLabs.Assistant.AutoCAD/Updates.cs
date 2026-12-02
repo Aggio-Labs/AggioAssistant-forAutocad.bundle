@@ -29,8 +29,8 @@ namespace AggioLabs.Assistant.AutoCAD
 {
     static class Updates
     {
-        public const string Home = "https://github.com/Aggio-Labs/ClaudeAssistant-forAutocad";
-        const string Latest = "https://api.github.com/repos/Aggio-Labs/ClaudeAssistant-forAutocad/releases/latest";
+        public const string Home = "https://github.com/Aggio-Labs/Assistant-forAutocad";
+        const string Latest = "https://api.github.com/repos/Aggio-Labs/Assistant-forAutocad/releases/latest";
 
         // The line of AGLBINFO: the new version and its page, "up to date", or "unknown" when
         // GitHub could not be reached (offline, no release yet).
