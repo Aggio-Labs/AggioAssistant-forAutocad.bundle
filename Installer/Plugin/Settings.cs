@@ -44,6 +44,7 @@ namespace AggioLabs.Assistant.AutoCAD
     static class Settings
     {
         public const string Lisp = "AggioLabsAssistantLisp";
+        public const string Preview = "AggioLabsAssistantPreview";
         const string OldLisp = "DynalispAssistantLisp";
 
         public static bool AllowLisp
@@ -51,6 +52,10 @@ namespace AggioLabs.Assistant.AutoCAD
             get => Get(Lisp) == "1";
             set => Put(Lisp, value ? "1" : "0");
         }
+
+        // The models still being tried (GPT) offered in the palette: off unless set by hand,
+        // (setenv "AggioLabsAssistantPreview" "1"), until they are tried in AutoCAD.
+        public static bool ShowPreview => Get(Preview) == "1";
 
         // The settings of DynALisp taken once, when the Assistant has none of its own yet.
         public static void Migrate()
