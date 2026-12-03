@@ -70,6 +70,7 @@ namespace AggioLabs.Assistant.AutoCAD
         public void Initialize()
         {
             CoreHost.Current = new AutoCadHost();
+            ModelCatalog.ShowPreview = Settings.ShowPreview;
             Settings.Migrate();
             Host.Main = System.Windows.Threading.Dispatcher.CurrentDispatcher;
             try { Selection.Watch(); } catch { }

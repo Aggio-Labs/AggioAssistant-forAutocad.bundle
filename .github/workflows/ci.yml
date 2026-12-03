@@ -28,6 +28,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      # While the plug-in uses a local reference to the core (CoreProject in its .csproj), the
+      # core is cloned beside this repository at the branch it is built with; once the core is
+      # published, the .csproj takes its package and this step goes.
+      - name: Clone the core beside the plug-in
+        shell: pwsh
+        run: git clone --depth 1 --branch feature/local-and-openai-models https://github.com/Aggio-Labs/AggioAssistant-Core ../AggioAssistant-Core
       - name: Install Inno Setup
         shell: pwsh
         run: |

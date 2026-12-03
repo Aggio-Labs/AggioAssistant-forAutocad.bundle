@@ -183,6 +183,7 @@ namespace AggioLabs.Assistant.AutoCAD
         {
             Name = name, Description = description, Schema = schema,
             Writes = Writes.Contains(name), Activity = Activity.TryGetValue(name, out var a) ? a : null,
+            Image = name == "capture_view",
         };
 
         static Dictionary<string, object> Obj(Dictionary<string, object> props = null, params string[] required)

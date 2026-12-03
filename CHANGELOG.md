@@ -12,6 +12,10 @@ Aggio Assistant has its own **Aggio Assistant** tab on the ribbon, as DynALisp h
 
 The help is also on the web: [Aggio Assistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
 
+### Local models
+
+Besides Claude, the palette offers models that run on your own computer, through Ollama (free, no account): **Qwen3 8B**, **Qwen3 14B** and **Llama 3.1 8B**. Nothing you type or the drawing holds leaves your computer. Choose one in the list at the top of the palette: it helps you install Ollama and download the model. Every change is still shown on a card first. See [Local Models](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/en/index.html#local-models) in the help.
+
 ## 1.0.0
 
 ### Aggio Assistant, on its own

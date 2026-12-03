@@ -57,8 +57,14 @@
     <EmbeddedResource Include="Prompt.txt" LogicalName="AggioLabs.Assistant.AutoCAD.Prompt.txt" />
   </ItemGroup>
 
+  <!-- The core: its package by version once published; while both change together, the clone
+       of AggioAssistant-Core beside this one (CI clones the branch named in ci.yml), never
+       merged so. -->
+  <PropertyGroup>
+    <CoreProject>$(MSBuildThisFileDirectory)..\..\..\AggioAssistant-Core\src\AggioLabs.Assistant.Core\AggioLabs.Assistant.Core.csproj</CoreProject>
+  </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.1.1" />
+    <ProjectReference Include="$(CoreProject)" />
   </ItemGroup>
 
   <!-- Compile only: AutoCAD gives its own assemblies at run time. -->
