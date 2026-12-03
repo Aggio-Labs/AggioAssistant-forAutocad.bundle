@@ -40,7 +40,7 @@ jobs:
         if: github.event_name == 'push' && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/')
         shell: pwsh
         run: |
-          git add -- 'Contents/Win64' 'Contents/Resources/*.cuix'
+          git add -- 'Contents/Win64' 'Contents/Resources/*.cuix' 'Contents/Resources/*.csv'
           git diff --cached --quiet
           if ($LASTEXITCODE -eq 0) { Write-Output 'The built files are up to date.'; exit 0 }
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Build the plug-in and the ribbon' -m 'Built by the CI workflow (Installer/Build.ps1).'

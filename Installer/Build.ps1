@@ -40,6 +40,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Installer/Ribbon/BuildRibbon.py failed.' }
 foreach ($f in 'Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net8/AggioLabs.Assistant.Core.dll',
                'Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net10/AggioLabs.Assistant.Core.dll',
                'Contents/Resources/AggioLabs.Assistant.lsp', 'Contents/Resources/AggioLabsAssistant.cuix',
+               'Contents/Resources/AggioLabsAssistant.Ribbon.fr.csv',
                'Contents/Help/en/index.html', 'Contents/Help/fr/index.html') {
     if (-not (Test-Path -LiteralPath (Join-Path $bundle $f))) { throw "Missing from the bundle: $f" }
 }

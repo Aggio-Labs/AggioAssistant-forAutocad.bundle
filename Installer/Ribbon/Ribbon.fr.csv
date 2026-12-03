@@ -1,0 +1,7 @@
+﻿Key;Name;Description
+Tab;Aggio Assistant;
+Panel:Assistant;Assistant;
+Panel:Help;Aide;
+AGLBASSISTANT;Aggio Assistant;Ouvre la palette d'Aggio Assistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
+AGLBINFO;Infos;La version d'Aggio Assistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
+AGLBHELP;Aide;Ouvre l'aide d'Aggio Assistant pour AutoCAD.

@@ -83,8 +83,8 @@ en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall Aggio As
 fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller Aggio Assistant, puis cliquez sur OK.
 en.GitClone=This Aggio Assistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
 fr.GitClone=Ce dossier d'Aggio Assistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
-en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Add-ins tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
-fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Add-ins, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
+en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Aggio Assistant tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
+fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Aggio Assistant, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
 [Messages]
 en.FinishedLabel=Aggio Assistant is installed.

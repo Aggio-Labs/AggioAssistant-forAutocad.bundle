@@ -73,6 +73,7 @@ namespace AggioLabs.Assistant.AutoCAD
             Settings.Migrate();
             Host.Main = System.Windows.Threading.Dispatcher.CurrentDispatcher;
             try { Selection.Watch(); } catch { }
+            Ribbon.Start();
         }
 
         // AutoCAD closes: Claude Code and the server with it.

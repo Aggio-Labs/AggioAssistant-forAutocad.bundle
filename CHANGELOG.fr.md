@@ -4,6 +4,14 @@
 
 Ce que chaque version d'Aggio Assistant pour AutoCAD vous apporte. Une version pas encore publiée est sous *Prochaine*.
 
+## Prochaine
+
+### Un onglet à lui
+
+Aggio Assistant a son propre onglet **Aggio Assistant** dans le ruban, comme DynALisp : *Aggio Assistant* ouvre la palette, *Infos* dit quelle version vous avez et si Claude Code est prêt, *Aide* ouvre l'aide. Dans un AutoCAD en français, l'onglet est en français.
+
+L'aide est aussi sur le web : [Guide de l'utilisateur d'Aggio Assistant pour AutoCAD](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html).
+
 ## 1.0.0
 
 ### Aggio Assistant, à part entière

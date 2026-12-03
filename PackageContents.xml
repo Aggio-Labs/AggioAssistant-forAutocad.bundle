@@ -75,7 +75,7 @@
         />
     </Components>
 
-    <!-- Its panel on the Add-ins tab (Installer/Ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT.
+    <!-- Its tab, Aggio Assistant (Installer/Ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT.
          The CUIx is named after its menu group (AggioLabsAssistant.cuix): named otherwise
          (AggioLabs.Assistant.AutoCAD.cuix), AutoCAD Architecture 2027 never loaded it from
          the bundle, although it loaded by CUILOAD. -->
