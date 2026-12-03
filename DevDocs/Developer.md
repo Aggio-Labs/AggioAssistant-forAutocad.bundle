@@ -82,7 +82,7 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Setup, release and uninstall
 
-`Installer/Build.ps1` builds the DLLs and the CUIx into the bundle, checks it is whole, then the setup (`Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
+`Installer/Build.ps1` builds the DLLs and the CUIx into the bundle, checks it is whole, then the setup (`Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioAssistant-forAutocad.bundle` (the folder of the versions before, `AggioLabs.Assistant.AutoCAD.bundle`, removed; refused if it is a git clone), AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
 
 A release: raise `AppVersion` in `PackageContents.xml` with its section of `CHANGELOG.md` and `CHANGELOG.fr.md`, merge, then push the tag `v<version>`: `release.yml` builds the setup and publishes the release with it and What's New.
 

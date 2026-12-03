@@ -53,7 +53,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AggioLabs.Assistant.AutoCAD.bundle
+          name: AggioAssistant-forAutocad.bundle
           path: |
             PackageContents.xml
             Contents/

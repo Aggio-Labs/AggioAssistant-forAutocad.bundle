@@ -22,7 +22,8 @@
 ;   /DOutDir=...\Releases       where the setup goes
 ;
 ; Install: for the current user only (no admin rights), into the plug-ins folder of
-; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle, never over a git clone (updated with git pull). An update removes the Contents folder before
+; AutoCAD, as AggioAssistant-forAutocad.bundle (the name of its repository), never over a git clone (updated with git pull);
+; the folder of the versions before, AggioLabs.Assistant.AutoCAD.bundle, is removed. An update removes the Contents folder before
 ; copying the new one (a file removed from the plug-in is not loaded any more). It waits for
 ; AutoCAD to close: silent (/VERYSILENT), in the background; otherwise it asks.
 ;
@@ -48,7 +49,8 @@ AppPublisherURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad
 AppSupportURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/issues
 AppUpdatesURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/releases
 AppCopyright=Copyright (C) 2026 Samuel Martineau, GNU General Public License v3
-DefaultDirName={userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle
+DefaultDirName={userappdata}\Autodesk\ApplicationPlugins\AggioAssistant-forAutocad.bundle
+UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -93,6 +95,8 @@ fr.FinishedLabel=AggioAssistant est installé.
 [InstallDelete]
 ; The shipped folder, removed before the new one is copied (files removed from the plug-in):
 Type: filesandordirs; Name: "{app}\Contents"
+; The folder of the versions before 1.1 (never a git clone: PrepareToInstall refuses one):
+Type: filesandordirs; Name: "{userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
 
 [Files]
 Source: "{#StageDir}\PackageContents.xml"; DestDir: "{app}"; Flags: ignoreversion
@@ -105,6 +109,7 @@ Type: filesandordirs; Name: "{app}"
 const
   AcadKey = 'Software\Autodesk\AutoCAD';
   Workspace = '{localappdata}\AggioLabs\Assistant\AutoCAD';
+  OldDir = '{userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle';
 
 // T when an AutoCAD (acad.exe: AutoCAD and its verticals) is running:
 function AcadRunning(): Boolean;
@@ -153,6 +158,12 @@ begin
   if DirExists(ExpandConstant('{app}\.git')) then
   begin
     Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant('{app}')]);
+    Exit;
+  end;
+  // Nor over a clone made under the former name of the folder, removed by [InstallDelete]:
+  if DirExists(ExpandConstant(OldDir + '\.git')) then
+  begin
+    Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant(OldDir)]);
     Exit;
   end;
   while AcadRunning() do

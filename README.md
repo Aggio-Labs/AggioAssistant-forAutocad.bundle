@@ -19,10 +19,10 @@ As [DynALisp](https://github.com/samagior/DynALisp.bundle), the plug-in is split
 ## Run it from a git clone
 
 1. Close AutoCAD. If AggioAssistant was installed by its setup, uninstall it first (Windows **Settings > Apps**): the setup never installs over a clone, and a clone never goes over a setup.
-2. Clone the repository into the plug-ins folder of AutoCAD, as `AggioLabs.Assistant.AutoCAD.bundle`:
+2. Clone the repository into the plug-ins folder of AutoCAD, under the name of the repository:
 
    ```powershell
-   git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
+   git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioAssistant-forAutocad.bundle"
    ```
 
 3. Start AutoCAD and accept the security prompt if it asks to load AggioAssistant. The **AggioAssistant** tab is on the ribbon.

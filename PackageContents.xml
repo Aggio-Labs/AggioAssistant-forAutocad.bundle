@@ -13,7 +13,7 @@
     SupportedLocales="Enu|Fra"
 >
 
-    <!-- AggioAssistant for AutoCAD (AggioLabs.Assistant.AutoCAD.bundle): runs in AutoCAD
+    <!-- AggioAssistant for AutoCAD (AggioAssistant-forAutocad.bundle): runs in AutoCAD
          2025 and later, and in its verticals (Platform AutoCAD*). Its ProductCode and
          UpgradeCode are its own, never those of DynALisp, so that neither passes for an update
          of the other. The plug-in is one project built twice, a component each, with its core
