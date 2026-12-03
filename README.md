@@ -61,10 +61,10 @@ Both write into the bundle (the root of the repository: `PackageContents.xml` an
 
 | Repository | Role |
 |---|---|
-| [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core) | The shared core, independent of any Autodesk software |
-| [Assistant-forAutocad](https://github.com/Aggio-Labs/Assistant-forAutocad) | The AutoCAD plug-in |
-| [Assistant-forRevit](https://github.com/Aggio-Labs/Assistant-forRevit) | The Revit plug-in (later) |
-| [AutodeskConnector-forClaude](https://github.com/Aggio-Labs/AutodeskConnector-forClaude) | The Claude directory plugin |
+| [AggioAssistant-Core](https://github.com/Aggio-Labs/AggioAssistant-Core) | The shared core, independent of any Autodesk software |
+| [AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad) | The AutoCAD plug-in |
+| [AggioAssistant-forRevit.bundle](https://github.com/Aggio-Labs/AggioAssistant-forRevit.bundle) | The Revit plug-in (later) |
+| [AggioAssistant-Connector](https://github.com/Aggio-Labs/AggioAssistant-Connector) | The Claude directory plugin |
 
 ## License
 

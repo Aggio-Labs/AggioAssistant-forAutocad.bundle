@@ -1,6 +1,22 @@
-# Assistant-forAutocad
+# AggioAssistant-forAutocad.bundle
 
-Aggio Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
+Aggio Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoCAD, on the core shared with the other plug-ins (the package `AggioLabs.Assistant.Core` of [AggioAssistant-Core](https://github.com/Aggio-Labs/AggioAssistant-Core)). Read `README.md` first. When a new convention is agreed, add it here, in its section, with the reason for it, in the same change.
+
+## The repositories
+
+Split as DynALisp is (DynALisp.bundle, DynALisp, DynALisp.docs):
+
+| Repository | What it holds |
+|---|---|
+| `Aggio-Labs/AggioAssistant-forAutocad.bundle` (this one) | The source: the bundle at the root (`PackageContents.xml`, `Contents`, the DLLs and the CUIx built and committed), its sources under `Installer`, the Developer docs under `DevDocs`. Cloned as it is into ApplicationPlugins, updated by `git pull`. |
+| `Aggio-Labs/AggioAssistant-forAutocad` | For the users: the README (install, update, uninstall) and the **releases** (the setup), published by `release.yml` of this repository. `AGLBINFO` reads its latest release. Nothing is edited there but its README. |
+| `Aggio-Labs/AggioAssistant-forAutocad.docs` | The docs website (GitHub Pages), **generated** by `docs.yml` of this repository from `Contents/Help`, `DevDocs` and this file: never edited there. |
+| `Aggio-Labs/AggioAssistant-Core` | The core, a NuGet package shared with the other plug-ins. |
+
+- A user installs with the setup of the releases; a programmer or a tester clones this repository, never both in the same folder (the setup refuses a clone).
+- The links for the users (the setup, the help, `AGLBINFO`) point to `AggioAssistant-forAutocad`, those for the programmers to this repository.
+
+*Why: a clone that runs as it is lets a change be tried with a `git pull`, without uninstalling and installing a setup; the users get one plain page and its releases, without the sources; the docs are written once, with the code, and published as they change.*
 
 ## The plug-in
 
@@ -21,7 +37,7 @@ Aggio Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoC
 - The product is **Aggio Assistant for AutoCAD** (*Aggio Assistant pour AutoCAD* in French), never *Aggio Labs Assistant*, a bare *Assistant* nor *Claude Assistant*: in the setup, Windows *Apps*, `PackageContents.xml`, the panel and the button of the ribbon, the title and the tab of the palette, the help, the releases and the READMEs. The setup file keeps its name (`AggioLabsAssistant-AutoCAD-Setup-<version>.exe`), like the names of code below. Aggio Labs stays the name of the company: the publisher, the copyright, the organization of the repositories. Claude is named only for what it is: the AI it runs, through Claude Code and the user's Claude account. A feature is never named after Claude Code or Anthropic in AutoCAD (*Aggio Assistant*, `AGLBASSISTANT`).
 - A public type never takes the name of a namespace AutoCAD brings (`Json`): the core's are `JsonText` and `CoreHost`.
 
-*Why: a product named after Claude would read as one of Anthropic's (the repositories were renamed for it, `Assistant-forAutocad`); *Aggio Assistant* is the name Samuel chose (2026-12-02), the same everywhere the user sees it. A .bundle folder is found by its name in ApplicationPlugins, shared by AutoCAD and Revit, and two CUIx of the same menu group never load together: a name shared with DynALisp, or with a plug-in of Anthropic, would overwrite it or pass for its update.*
+*Why: a product named after Claude would read as one of Anthropic's (the repositories were renamed for it, `AggioAssistant-forAutocad`); *Aggio Assistant* is the name Samuel chose (2026-12-02), the same everywhere the user sees it. A .bundle folder is found by its name in ApplicationPlugins, shared by AutoCAD and Revit, and two CUIx of the same menu group never load together: a name shared with DynALisp, or with a plug-in of Anthropic, would overwrite it or pass for its update.*
 
 ## The bundle
 
@@ -40,4 +56,4 @@ Aggio Assistant for AutoCAD, the plug-in of Aggio Labs that runs Claude in AutoC
 - Stage by path, never `git add -A`; one commit per step done, a rename in a commit of its own. The message: a summary line in the imperative (72 characters at most), a blank line, short lines on what changed and why, plain ASCII.
 - Never force push, rebase or amend a commit already pushed. Merging into `main` and tagging a release are the user's call.
 
-*Why: the same rules as DynALisp and Assistant-Core, so their histories read the same.*
+*Why: the same rules as DynALisp and AggioAssistant-Core, so their histories read the same.*

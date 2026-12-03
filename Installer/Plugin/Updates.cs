@@ -31,8 +31,8 @@ namespace AggioLabs.Assistant.AutoCAD
 {
     static class Updates
     {
-        public const string Home = "https://github.com/Aggio-Labs/Assistant-forAutocad";
-        const string Latest = "https://api.github.com/repos/Aggio-Labs/Assistant-forAutocad/releases/latest";
+        public const string Home = "https://github.com/Aggio-Labs/AggioAssistant-forAutocad";
+        const string Latest = "https://api.github.com/repos/Aggio-Labs/AggioAssistant-forAutocad/releases/latest";
 
         // T when the bundle is a git clone (a .git folder beside PackageContents.xml): it is
         // updated with git pull, never by a release. The DLL is in Contents\Win64\Net8 or Net10.

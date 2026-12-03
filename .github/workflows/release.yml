@@ -1,11 +1,11 @@
 # Release: pushing a tag v<AppVersion> (git tag -a v1.0.0 -m "..." && git push origin v1.0.0)
 # builds the bundle and its setup (Installer/Build.ps1) and publishes the release to the public
-# releases repository (Aggio-Labs/Assistant-forAutocad, as DynALisp.bundle publishes to
+# releases repository (Aggio-Labs/AggioAssistant-forAutocad, as DynALisp.bundle publishes to
 # DynALisp), with the setup and What's New (CHANGELOG.md, CHANGELOG.fr.md) as assets and the
 # section of the version as notes. AGLBINFO reads the latest release there (Updates.cs).
 #
 # Publishing to the other repository needs the RELEASE_TOKEN secret: a fine-grained token of
-# the Aggio-Labs organization with Contents: Read and write on Assistant-forAutocad only. Run it
+# the Aggio-Labs organization with Contents: Read and write on AggioAssistant-forAutocad only. Run it
 # by hand (Actions > Release > Run workflow) to publish a tag again, e.g. after the token was
 # renewed.
 name: Release
@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 env:
-  RELEASE_REPO: Aggio-Labs/Assistant-forAutocad
+  RELEASE_REPO: Aggio-Labs/AggioAssistant-forAutocad
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
 
 jobs:

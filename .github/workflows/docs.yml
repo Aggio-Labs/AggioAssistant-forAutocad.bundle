@@ -4,13 +4,13 @@
 # On every push to main that changes the docs, builds the website (Installer/Docs/BuildSite.py)
 # from the User Guide (Contents/Help, English and French), the Developer docs (DevDocs) and the
 # conventions (CLAUDE.md), and pushes it to the public repository
-# Aggio-Labs/Assistant-forAutocad.docs, whose GitHub Pages publish it at
-# https://aggio-labs.github.io/Assistant-forAutocad.docs/, as DynALisp.bundle publishes
+# Aggio-Labs/AggioAssistant-forAutocad.docs, whose GitHub Pages publish it at
+# https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/, as DynALisp.bundle publishes
 # DynALisp.docs. The docs are edited only in this repository: the website is made again by
 # every run, the pages it already has kept.
 #
 # Needs the secret DOCS_DEPLOY_KEY: the private key of a deploy key of
-# Assistant-forAutocad.docs that can write. Run it by hand (Actions > Docs > Run workflow) to
+# AggioAssistant-forAutocad.docs that can write. Run it by hand (Actions > Docs > Run workflow) to
 # publish again, from any branch.
 
 name: Docs
@@ -34,7 +34,7 @@ permissions:
   contents: read
 
 env:
-  DOCS_REPO: Aggio-Labs/Assistant-forAutocad.docs
+  DOCS_REPO: Aggio-Labs/AggioAssistant-forAutocad.docs
 
 jobs:
   publish:
@@ -79,5 +79,5 @@ jobs:
             echo "The website is up to date."
             exit 0
           fi
-          git commit -q -m "Publish the docs (Assistant-forAutocad.bundle ${GITHUB_SHA::7}, ${GITHUB_REF_NAME})"
+          git commit -q -m "Publish the docs (AggioAssistant-forAutocad.bundle ${GITHUB_SHA::7}, ${GITHUB_REF_NAME})"
           git push origin HEAD:main

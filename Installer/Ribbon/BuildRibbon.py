@@ -39,7 +39,7 @@ BUTTONS = [
 ]
 
 WARNING = '''<!--
-Warning! This file is written by Installer/Ribbon/BuildRibbon.py of Assistant-forAutocad.
+Warning! This file is written by Installer/Ribbon/BuildRibbon.py of AggioAssistant-forAutocad.
 Do not edit it in the Customize User Interface dialog: change BuildRibbon.py and run it again.
 -->'''
 

@@ -4,7 +4,7 @@
 #   python Installer/Docs/BuildSite.py <folder of the website>
 #
 # Writes the website published by GitHub Pages from the public repository
-# Aggio-Labs/Assistant-forAutocad.docs (https://aggio-labs.github.io/Assistant-forAutocad.docs/),
+# Aggio-Labs/AggioAssistant-forAutocad.docs (https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/),
 # as Installer/Docs/BuildSite.py of DynALisp.bundle writes DynALisp.docs:
 #   - the User Guide: the help installed with the plug-in (Contents/Help, English and French),
 #     en/index.html and fr/index.html, with help.css; index.html opens the English one, or the
@@ -28,16 +28,16 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 HELP = os.path.join(REPO, 'Contents', 'Help')
 DEV = os.path.join(REPO, 'DevDocs')
-SOURCE = 'https://github.com/Aggio-Labs/Assistant-forAutocad.bundle'
+SOURCE = 'https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle'
 
 README = """# Aggio Assistant for AutoCAD - Docs
 
-The documentation of [Aggio Assistant for AutoCAD](https://github.com/Aggio-Labs/Assistant-forAutocad),
-published at https://aggio-labs.github.io/Assistant-forAutocad.docs/: the **User Guide** (English and
+The documentation of [Aggio Assistant for AutoCAD](https://github.com/Aggio-Labs/AggioAssistant-forAutocad),
+published at https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/: the **User Guide** (English and
 French, the help installed with the plug-in) and the **Developer docs** (`dev/`: how the code works).
 
 This repository is **generated**: every push to the source,
-[Assistant-forAutocad.bundle](%s), that changes the docs builds it again
+[AggioAssistant-forAutocad.bundle](%s), that changes the docs builds it again
 (`Installer/Docs/BuildSite.py`, `.github/workflows/docs.yml`). Do not edit it here: a change made here
 is overwritten by the next publication. A page the docs no longer have is kept.
 """ % SOURCE
