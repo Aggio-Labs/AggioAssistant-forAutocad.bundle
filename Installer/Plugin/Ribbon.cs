@@ -22,6 +22,10 @@
 // and looked at once every two seconds at most (AutoCAD makes the ribbon again when a
 // workspace or a CUIx is loaded); an item already translated is left as it is. Whatever it
 // does not find leaves the tab in English.
+//
+// The menu group of the versions before 2026-12-03 (AGGIOLABSASSISTANT, AggioLabsAssistant.cuix)
+// is unloaded once, when AutoCAD is first idle: AutoCAD may keep it loaded after the file was
+// renamed, and the tab would then show twice.
 
 using System;
 using System.Collections.Generic;
@@ -43,8 +47,11 @@ namespace AggioLabs.Assistant.AutoCAD
         static List<Entry> _entries;
         static int _next;
 
+        const string OldGroup = "AGGIOLABSASSISTANT";
+
         public static void Start()
         {
+            AcApp.Idle += OnFirstIdle;
             try
             {
                 string root = HostApplicationServices.Current.UserRegistryProductRootKey ?? "";
@@ -60,6 +67,23 @@ namespace AggioLabs.Assistant.AutoCAD
                 if (_entries.Count > 0) AcApp.Idle += OnIdle;
             }
             catch { _entries = null; }
+        }
+
+        static void OnFirstIdle(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Convert.ToInt32(AcApp.GetSystemVariable("CMDACTIVE")) != 0) return;
+                AcApp.Idle -= OnFirstIdle;
+                dynamic acad = AcApp.AcadApplication;
+                foreach (dynamic group in acad.MenuGroups)
+                    if (string.Equals((string)group.Name, OldGroup, StringComparison.OrdinalIgnoreCase))
+                    {
+                        group.Unload();
+                        break;
+                    }
+            }
+            catch { AcApp.Idle -= OnFirstIdle; }
         }
 
         static void OnIdle(object sender, EventArgs e)
