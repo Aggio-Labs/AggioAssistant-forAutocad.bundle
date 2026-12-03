@@ -1,0 +1,83 @@
+# docs.yml - publish the docs website of Aggio Assistant for AutoCAD
+# Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
+#
+# On every push to main that changes the docs, builds the website (Installer/Docs/BuildSite.py)
+# from the User Guide (Contents/Help, English and French), the Developer docs (DevDocs) and the
+# conventions (CLAUDE.md), and pushes it to the public repository
+# Aggio-Labs/AggioAssistant-forAutocad.docs, whose GitHub Pages publish it at
+# https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/, as DynALisp.bundle publishes
+# DynALisp.docs. The docs are edited only in this repository: the website is made again by
+# every run, the pages it already has kept.
+#
+# Needs the secret DOCS_DEPLOY_KEY: the private key of a deploy key of
+# AggioAssistant-forAutocad.docs that can write. Run it by hand (Actions > Docs > Run workflow) to
+# publish again, from any branch.
+
+name: Docs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Contents/Help/**'
+      - 'DevDocs/**'
+      - 'CLAUDE.md'
+      - 'Installer/Docs/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: docs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  DOCS_REPO: Aggio-Labs/AggioAssistant-forAutocad.docs
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install markdown
+        run: pip install markdown
+
+      - name: Check the deploy key
+        env:
+          DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::The DOCS_DEPLOY_KEY secret is missing (see the top of docs.yml)."
+            exit 1
+          fi
+
+      - name: Publish the website
+        env:
+          DEPLOY_KEY: ${{ secrets.DOCS_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/docs_key
+          chmod 600 ~/.ssh/docs_key
+          # The host key GitHub publishes (https://api.github.com/meta), never the one a scan
+          # gets while the job runs:
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" >> ~/.ssh/known_hosts
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/docs_key -o IdentitiesOnly=yes"
+          git clone --depth 1 "git@github.com:${DOCS_REPO}.git" "$RUNNER_TEMP/site"
+          python Installer/Docs/BuildSite.py "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "The website is up to date."
+            exit 0
+          fi
+          git commit -q -m "Publish the docs (AggioAssistant-forAutocad.bundle ${GITHUB_SHA::7}, ${GITHUB_REF_NAME})"
+          git push origin HEAD:main

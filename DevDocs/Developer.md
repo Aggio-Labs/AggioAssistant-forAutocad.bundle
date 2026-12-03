@@ -1,16 +1,16 @@
 # Developer docs
 
-How Aggio Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`bundle/Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
+How Aggio Assistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
 
 ## Files
 
 | Where | What |
 |---|---|
-| `src/AggioLabs.Assistant.AutoCAD` | The plug-in (`AggioLabs.Assistant.AutoCAD.dll`): the Lisp functions and commands (`Plugin.cs`), the `IHost` and `IHostView` of AutoCAD (`AutoCadHost.cs`), its settings (`Settings.cs`), the palette (`Palette.cs`), the tools of the drawing (`Tools.cs` reads, `Writes.cs` changes, `View.cs` a picture of the view), the thread of AutoCAD (`Host.cs`), the calls to Lisp (`Lisp.cs`), the extensions (`Extensions.cs`), the help (`Help.cs`), the check for a new version (`Updates.cs`), the instructions of the Assistant (`Prompt.txt`, in the DLL) |
-| [AggioLabs.Assistant.Core](https://www.nuget.org/packages/AggioLabs.Assistant.Core) | The core, a package of [Assistant-Core](https://github.com/Aggio-Labs/Assistant-Core): Claude Code (`Cli`), the conversation (`Chat`), the MCP server (`Server`), the approvals (`Approvals`), the view (`ChatView`), the contract (`IHost`, `IHostView`, `CoreHost`) |
-| `bundle/` | What is installed: `PackageContents.xml`, `Contents/Resources/AggioLabs.Assistant.lsp` (the Lisp side), `Contents/Help` (the help, English and French); built into it: `Contents/Win64/Net8` and `Net10` (the DLLs), `Contents/Resources/AggioLabsAssistant.cuix` |
-| `ribbon/BuildRibbon.py` | Writes the CUIx: the *Aggio Assistant* panel on the Add-ins tab |
-| `installer/` | `Build.ps1` builds the bundle and the setup, `Setup.iss` (Inno Setup 6) is the setup |
+| `Installer/Plugin` | The plug-in (`AggioLabs.Assistant.AutoCAD.dll`): the Lisp functions and commands (`Plugin.cs`), the tab in the language of AutoCAD (`Ribbon.cs`), the `IHost` and `IHostView` of AutoCAD (`AutoCadHost.cs`), its settings (`Settings.cs`), the palette (`Palette.cs`), the tools of the drawing (`Tools.cs` reads, `Writes.cs` changes, `View.cs` a picture of the view), the thread of AutoCAD (`Host.cs`), the calls to Lisp (`Lisp.cs`), the extensions (`Extensions.cs`), the help (`Help.cs`), the check for a new version (`Updates.cs`), the instructions of the Assistant (`Prompt.txt`, in the DLL) |
+| [AggioLabs.Assistant.Core](https://www.nuget.org/packages/AggioLabs.Assistant.Core) | The core, a package of [AggioAssistant-Core](https://github.com/Aggio-Labs/AggioAssistant-Core): Claude Code (`Cli`), the conversation (`Chat`), the MCP server (`Server`), the approvals (`Approvals`), the view (`ChatView`), the contract (`IHost`, `IHostView`, `CoreHost`) |
+| The root | The bundle, what is installed: `PackageContents.xml`, `Contents/Resources/AggioLabs.Assistant.lsp` (the Lisp side), `Contents/Help` (the help, English and French); built into it: `Contents/Win64/Net8` and `Net10` (the DLLs), `Contents/Resources/AggioLabsAssistant.cuix` |
+| `Installer/Ribbon/BuildRibbon.py` | Writes the CUIx from `Ribbon.csv`: the *Aggio Assistant* tab, and its translations (`Ribbon.<code>.csv`) |
+| `Installer` | `Build.ps1` builds the bundle and the setup, `Setup.iss` (Inno Setup 6) is the setup |
 | `.github/workflows` | `ci.yml` builds the bundle and the setup on every push, `release.yml` publishes a release from a tag |
 
 Data on the computer of the user: the working folder `%LOCALAPPDATA%\AggioLabs\Assistant\AutoCAD` (`Last.json`, the last conversation; `Instructions.txt`, written at each start), the conversations Claude Code keeps for it (`%USERPROFILE%\.claude\projects\*-AggioLabs-Assistant-AutoCAD`), the setting `AggioLabsAssistantLisp` (*Allow Lisp*) in the `FixedProfile\General` key of each AutoCAD.
@@ -19,7 +19,7 @@ Data on the computer of the user: the working folder `%LOCALAPPDATA%\AggioLabs\A
 
 `PackageContents.xml` loads, in AutoCAD 2025 and later and its verticals: the DLL for .NET 8 (R25.0 to R25.1) or .NET 10 (R26.0), at startup; the Lisp side in each drawing; the CUIx. `Plugin.Initialize` gives the core its host (`CoreHost.Current = new AutoCadHost()`), takes once the settings and the last conversation of the Assistant of DynALisp (`Settings.Migrate`), keeps the `Dispatcher` of the main thread (`Host.Main`) and follows the selection of each drawing (`Selection.Watch`).
 
-The CUIx is named after its menu group (`AggioLabsAssistant.cuix` for `AGGIOLABSASSISTANT`): AutoCAD did not load it from the bundle under another name. Its tab has the alias `ID_ADDINSTAB` and `WorkspaceBehavior="MergeOrAddTab"`: AutoCAD merges it into its own Add-ins tab.
+The CUIx is named after its menu group (`AggioLabsAssistant.cuix` for `AGGIOLABSASSISTANT`): AutoCAD did not load it from the bundle under another name. Its tab, *Aggio Assistant* (`RBN_AGLB_TAB`), has `WorkspaceBehavior="MergeOrAddTab"`, so AutoCAD adds it to the workspaces of its main CUIx; its panels and buttons are the rows of `Installer/Ribbon/Ribbon.csv`. In an AutoCAD of another language, `Ribbon.cs` puts the texts of `Contents/Resources/AggioLabsAssistant.Ribbon.<code>.csv` on it (found by UID, or by English text), when AutoCAD is idle with no command running. `BuildRibbon.py --addins` writes one panel on the Add-ins tab instead (alias `ID_ADDINSTAB`); with it, AutoCAD merges it into its own Add-ins tab.
 
 ## The palette and Claude Code
 
@@ -82,9 +82,9 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Setup, release and uninstall
 
-`installer/Build.ps1` builds the DLLs and the CUIx into `bundle/`, checks it is whole, then the setup (`Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
+`Installer/Build.ps1` builds the DLLs and the CUIx into the bundle, checks it is whole, then the setup (`Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe`): for the current user, into `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle`, AutoCAD 2025 or later required, AutoCAD waited for. Its uninstall removes the bundle, the working folder, the conversations Claude Code kept for it and the `AggioLabsAssistant*` settings of every AutoCAD; Claude Code and its sign-in stay.
 
-A release: raise `AppVersion` in `bundle/PackageContents.xml` with its section of `CHANGELOG.md` and `CHANGELOG.fr.md`, merge, then push the tag `v<version>`: `release.yml` builds the setup and publishes the release with it and What's New.
+A release: raise `AppVersion` in `PackageContents.xml` with its section of `CHANGELOG.md` and `CHANGELOG.fr.md`, merge, then push the tag `v<version>`: `release.yml` builds the setup and publishes the release with it and What's New.
 
 ## Limits
 

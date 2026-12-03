@@ -4,6 +4,14 @@
 
 What each version of Aggio Assistant for AutoCAD brings you. A version not released yet is under *Next*.
 
+## Next
+
+### A tab of its own
+
+Aggio Assistant has its own **Aggio Assistant** tab on the ribbon, as DynALisp has: *Aggio Assistant* opens the palette, *Info* says which version you have and whether Claude Code is ready, *Help* opens the help. In a French AutoCAD, the tab is in French.
+
+The help is also on the web: [Aggio Assistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
+
 ## 1.0.0
 
 ### Aggio Assistant, on its own

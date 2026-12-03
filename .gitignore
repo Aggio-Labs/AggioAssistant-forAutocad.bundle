@@ -1,9 +1,7 @@
-# Built, never committed: the plug-in is always installed by its setup, never run from a clone.
-# The DLLs (dotnet build -c Release) and the CUIx (python ribbon/BuildRibbon.py).
+# The intermediate files of the build. The DLLs of Contents/Win64 and the CUIx are committed:
+# a git clone in ApplicationPlugins runs without building anything.
 bin/
 obj/
-bundle/Contents/Win64/
-bundle/Contents/Resources/*.cuix
 *.tmp
 *.user
 .vs/

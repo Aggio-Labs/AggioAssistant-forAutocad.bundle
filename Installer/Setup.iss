@@ -14,15 +14,15 @@
 ; You should have received a copy of the GNU General Public License
 ; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ;
-; Build it with installer/Build.ps1 (never ISCC on its own): the script builds the bundle
+; Build it with Installer/Build.ps1 (never ISCC on its own): the script builds the bundle
 ; and passes:
-;   /DAppVersion=1.0.0          the AppVersion of bundle/PackageContents.xml
-;   /DStageDir=...\bundle       the bundle to install
+;   /DAppVersion=1.0.0          the AppVersion of PackageContents.xml
+;   /DStageDir=...              the bundle to install (the root of the repository)
 ;   /DLicenseFile=...\LICENSE   the licence shown
 ;   /DOutDir=...\Releases       where the setup goes
 ;
 ; Install: for the current user only (no admin rights), into the plug-ins folder of
-; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle. An update removes the Contents folder before
+; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle, never over a git clone (updated with git pull). An update removes the Contents folder before
 ; copying the new one (a file removed from the plug-in is not loaded any more). It waits for
 ; AutoCAD to close: silent (/VERYSILENT), in the background; otherwise it asks.
 ;
@@ -33,7 +33,7 @@
 ; sign-in and its other projects are the user's: they stay.
 
 #ifndef AppVersion
-  #error Build the setup with installer/Build.ps1
+  #error Build the setup with Installer/Build.ps1
 #endif
 
 [Setup]
@@ -44,9 +44,9 @@ AppName=Aggio Assistant for AutoCAD
 AppVersion={#AppVersion}
 AppVerName=Aggio Assistant for AutoCAD {#AppVersion}
 AppPublisher=Aggio Labs
-AppPublisherURL=https://github.com/Aggio-Labs/Assistant-forAutocad
-AppSupportURL=https://github.com/Aggio-Labs/Assistant-forAutocad/issues
-AppUpdatesURL=https://github.com/Aggio-Labs/Assistant-forAutocad/releases
+AppPublisherURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad
+AppSupportURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/issues
+AppUpdatesURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/releases
 AppCopyright=Copyright (C) 2026 Samuel Martineau, GNU General Public License v3
 DefaultDirName={userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle
 DisableDirPage=yes
@@ -81,8 +81,10 @@ en.CloseAcadAgain=Close AutoCAD, then run the setup again.
 fr.CloseAcadAgain=Fermez AutoCAD, puis relancez l'installation.
 en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall Aggio Assistant, then click OK.
 fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller Aggio Assistant, puis cliquez sur OK.
-en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Add-ins tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
-fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Add-ins, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
+en.GitClone=This Aggio Assistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
+fr.GitClone=Ce dossier d'Aggio Assistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
+en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Aggio Assistant tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
+fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Aggio Assistant, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
 [Messages]
 en.FinishedLabel=Aggio Assistant is installed.
@@ -144,6 +146,13 @@ begin
   if not HasAcad2025() then
   begin
     Result := CustomMessage('NeedsAcad');
+    Exit;
+  end;
+  // Never over a git clone: it is updated with git pull, and the files of a setup copied over
+  // it would leave the clone with changes git did not make.
+  if DirExists(ExpandConstant('{app}\.git')) then
+  begin
+    Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant('{app}')]);
     Exit;
   end;
   while AcadRunning() do

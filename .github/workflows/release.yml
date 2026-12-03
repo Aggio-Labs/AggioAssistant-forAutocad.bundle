@@ -1,8 +1,13 @@
 # Release: pushing a tag v<AppVersion> (git tag -a v1.0.0 -m "..." && git push origin v1.0.0)
-# builds the bundle and its setup (installer/Build.ps1) and publishes the release of this
-# repository, with the setup and What's New (CHANGELOG.md, CHANGELOG.fr.md) as assets and the
-# section of the version as notes. AGLBINFO reads the latest release (Updates.cs). Run it by
-# hand (Actions > Release > Run workflow) to publish a tag again.
+# builds the bundle and its setup (Installer/Build.ps1) and publishes the release to the public
+# releases repository (Aggio-Labs/AggioAssistant-forAutocad, as DynALisp.bundle publishes to
+# DynALisp), with the setup and What's New (CHANGELOG.md, CHANGELOG.fr.md) as assets and the
+# section of the version as notes. AGLBINFO reads the latest release there (Updates.cs).
+#
+# Publishing to the other repository needs the RELEASE_TOKEN secret: a fine-grained token of
+# the Aggio-Labs organization with Contents: Read and write on AggioAssistant-forAutocad only. Run it
+# by hand (Actions > Release > Run workflow) to publish a tag again, e.g. after the token was
+# renewed.
 name: Release
 
 on:
@@ -15,9 +20,10 @@ on:
         required: true
 
 permissions:
-  contents: write
+  contents: read
 
 env:
+  RELEASE_REPO: Aggio-Labs/AggioAssistant-forAutocad
   TAG: ${{ github.event.inputs.tag || github.ref_name }}
 
 jobs:
@@ -39,9 +45,18 @@ jobs:
       - name: Check the tag is the AppVersion of PackageContents.xml
         shell: pwsh
         run: |
-          [xml]$pkg = Get-Content -Raw bundle/PackageContents.xml
+          [xml]$pkg = Get-Content -Raw PackageContents.xml
           $version = $pkg.ApplicationPackage.AppVersion
           if ($env:TAG.TrimStart('v') -ne $version) { throw "Tag $env:TAG is not the AppVersion of PackageContents.xml ($version)." }
+
+      - name: Check the release token
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw 'The RELEASE_TOKEN secret is missing (see the top of release.yml).' }
+          gh repo view $env:RELEASE_REPO --json name | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "RELEASE_TOKEN cannot read $env:RELEASE_REPO (expired, or no access to it)." }
 
       - name: Install Inno Setup
         shell: pwsh
@@ -50,19 +65,19 @@ jobs:
 
       - name: Build the setup
         shell: pwsh
-        run: ./installer/Build.ps1
+        run: ./Installer/Build.ps1
 
       - name: Publish the release
         shell: pwsh
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
         run: |
           $exe = (Get-ChildItem Releases/AggioLabsAssistant-AutoCAD-Setup-*.exe).FullName
-          gh release view $env:TAG *> $null
+          gh release view $env:TAG --repo $env:RELEASE_REPO *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --clobber
-            gh release edit $env:TAG --notes-file Releases/notes.md
+            gh release upload $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --repo $env:RELEASE_REPO --clobber
+            gh release edit $env:TAG --repo $env:RELEASE_REPO --notes-file Releases/notes.md
           } else {
-            gh release create $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --title "Aggio Assistant for AutoCAD $env:TAG" --notes-file Releases/notes.md
+            gh release create $env:TAG $exe CHANGELOG.md CHANGELOG.fr.md --repo $env:RELEASE_REPO --title "Aggio Assistant for AutoCAD $env:TAG" --notes-file Releases/notes.md
           }
           if ($LASTEXITCODE -ne 0) { throw 'Publishing the release failed.' }
