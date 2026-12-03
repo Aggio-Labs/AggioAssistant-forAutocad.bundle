@@ -19,13 +19,13 @@
 ;;  Loaded in each drawing with the plugin of the Assistant (PackageContents.xml, the component
 ;;  Assistant (Lisp)), with or without DynALisp: what the plugin cannot do in .NET, made
 ;;  callable by vl-acad-defun for Application.Invoke (src\AggioLabs.Assistant.AutoCAD\Lisp.cs):
-;;  run_lisp (AggioLabs:Eval) and the calls of the extensions (AggioLabs:Call).
+;;  run_lisp (Agl:Eval) and the calls of the extensions (Agl:Call).
 
 ;;  The value of the AutoLISP code (a string of one or more expressions) of the tool run_lisp,
 ;;  run by the plugin in the command context of the drawing, once the user turned on Allow
 ;;  Lisp and approved this code on its card: (("value" . text)), the value as AutoLISP prints
 ;;  it, or (("error" . message)):
-(defun AggioLabs:Eval (code / r)
+(defun Agl:Eval (code / r)
   (cond
     ((not (= 'STR (type code))) (list (cons "error" "code: give the AutoLISP code.")))
     ((vl-catch-all-error-p (setq r (vl-catch-all-apply 'read (list (strcat "(progn " code "\n)")))))
@@ -37,14 +37,14 @@
     ((list (cons "value" (vl-prin1-to-string r))))
   )
 )
-(vl-acad-defun 'AggioLabs:Eval)
+(vl-acad-defun 'Agl:Eval)
 
 ;;  The call (fn op args) of an extension (src\AggioLabs.Assistant.AutoCAD\Extensions.cs): fn the
 ;;  name of its function (a string, "Remote>>Dyl:AssistantCall"), op the call, args the text
 ;;  of its arguments as AutoLISP reads them, a list of pairs for an object
 ;;  ((("kind" . "quick_draw"))): the plugin cannot give AutoLISP a dotted pair inside the
 ;;  arguments of Application.Invoke. The answer of fn, or (("error" . message)):
-(defun AggioLabs:Call (fn op args / f a r)
+(defun Agl:Call (fn op args / f a r)
   (cond
     ((not (and (= 'STR (type fn))
                (not (vl-catch-all-error-p (setq f (vl-catch-all-apply 'read (list fn)))))
@@ -63,6 +63,6 @@
     (r)
   )
 )
-(vl-acad-defun 'AggioLabs:Call)
+(vl-acad-defun 'Agl:Call)
 
 (princ)

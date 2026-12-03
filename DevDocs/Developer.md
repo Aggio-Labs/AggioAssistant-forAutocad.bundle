@@ -23,7 +23,7 @@ The CUIx is named after its menu group (`AggioAssistant.cuix` for `AGGIOASSISTAN
 
 ## The palette and Claude Code
 
-`AGLBASSISTANT` (or `(AggioLabs:Show docs)`) shows the palette: a `PaletteSet` holding the `ChatView` of the core. It looks for Claude Code (`Cli.Find`: the PATH, `%USERPROFILE%\.local\bin`, the Links folder of WinGet), its version and whether it is signed in (`claude auth status --json`). Until both are there it shows a banner: *Install Claude Code* runs the installer of Anthropic in a console, *Sign in* runs `claude auth login --claudeai`.
+`AGLBASSISTANT` (or `(Agl:Show docs)`) shows the palette: a `PaletteSet` holding the `ChatView` of the core. It looks for Claude Code (`Cli.Find`: the PATH, `%USERPROFILE%\.local\bin`, the Links folder of WinGet), its version and whether it is signed in (`claude auth status --json`). Until both are there it shows a banner: *Install Claude Code* runs the installer of Anthropic in a console, *Sign in* runs `claude auth login --claudeai`.
 
 The first message starts one Claude Code for the conversation (`Chat` of the core): `claude -p --input-format stream-json --output-format stream-json`, isolated (`Cli.Isolated`: `--tools ""`, `--strict-mcp-config`, `--setting-sources project`, `--disable-slash-commands`, in the working folder, without the `CLAUDE_CODE_*` variables of a Claude app), with the instructions of the Assistant (`Prompt.txt`, then those of each extension) in `--append-system-prompt-file`. It also starts the MCP server and gives it by `--mcp-config`, its token in the variable `AGGIOLABS_ASSISTANT_TOKEN` of the process of Claude Code only, the tools that read in `--allowedTools`, and `--permission-prompt-tool mcp__aggiolabs-autocad__approve` for those that write. *Stop* ends the process, the next message resumes the session (`--resume`); *New chat* forgets it. At the end of each turn the conversation is written to `Last.json`, which *Resume last chat* takes up.
 
@@ -46,7 +46,7 @@ The MCP server of the core listens on `http://127.0.0.1:<free port>/mcp/`, a new
 | `erase_entities` | Erases objects by handle |
 | `set_layers` | Creates or changes layers, makes one current |
 | `run_command` | One command and its answers; the commands that leave the drawing are refused (`Tools.Refused`), and so is an answer that names a file (`Tools.NamesFile`) |
-| `run_lisp` | AutoLISP evaluated by `AggioLabs:Eval` of the Lisp side, only while *Allow Lisp* is on |
+| `run_lisp` | AutoLISP evaluated by `Agl:Eval` of the Lisp side, only while *Allow Lisp* is on |
 
 A list gives 200 items a page at most, a write 500 objects at most; an item that fails stops the whole change.
 
@@ -56,7 +56,7 @@ Before a tool that writes, Claude Code calls `approve`. `Approvals` of the core 
 
 ## Extensions
 
-A Lisp program adds its tools while it is loaded, announced in each drawing with `(AggioLabs:Extension name fn tools prompt)`: `fn` the name of its function (made callable by `vl-acad-defun`), `tools` and `prompt` its answers to *Tools* and *Prompt* (left out, the plug-in asks `fn`). The plug-in calls `(fn op args)` through `(AggioLabs:Call fn op text)` of the Lisp side, the arguments as the text of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of `Application.Invoke`):
+A Lisp program adds its tools while it is loaded, announced in each drawing with `(Agl:Extension name fn tools prompt)`: `fn` the name of its function (made callable by `vl-acad-defun`), `tools` and `prompt` its answers to *Tools* and *Prompt* (left out, the plug-in asks `fn`). The plug-in calls `(fn op args)` through `(Agl:Call fn op text)` of the Lisp side, the arguments as the text of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of `Application.Invoke`):
 
 | op | args | Answer |
 |---|---|---|
@@ -69,11 +69,11 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Lisp functions
 
-- `(AggioLabs:Show docs)`: shows the palette, `docs` the page of its *Open Docs* button (nil: the help).
-- `(AggioLabs:Run input system model schema timeout)`: one request without the palette (`claude -p --output-format json`, isolated, `--no-session-persistence`, `--json-schema` when a schema is given). `(T text)` or `(nil error)`. Check `(if AggioLabs:Run ...)` first.
-- `(AggioLabs:Info)`: the state of the plug-in and of Claude Code, as `AGLBINFO` says it.
-- `(AggioLabs:Extension name fn tools prompt)`: an extension, above.
-- `(AggioLabs:Selection)`: the handles of the objects selected in the active drawing.
+- `(Agl:Show docs)`: shows the palette, `docs` the page of its *Open Docs* button (nil: the help).
+- `(Agl:Run input system model schema timeout)`: one request without the palette (`claude -p --output-format json`, isolated, `--no-session-persistence`, `--json-schema` when a schema is given). `(T text)` or `(nil error)`. Check `(if Agl:Run ...)` first.
+- `(Agl:Info)`: the state of the plug-in and of Claude Code, as `AGLBINFO` says it.
+- `(Agl:Extension name fn tools prompt)`: an extension, above.
+- `(Agl:Selection)`: the handles of the objects selected in the active drawing.
 - `Dyl:AssistantShow`, `Dyl:ClaudeRun`, `Dyl:ClaudeInfo`: the names of DynALisp before, kept for one version.
 
 ## Commands

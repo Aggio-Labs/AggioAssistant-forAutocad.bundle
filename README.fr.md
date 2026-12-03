@@ -35,8 +35,8 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 - **Des lectures libres** du dessin : informations du dessin, liste et détail des objets (avec les données étendues de toute application), sélection.
 - **Des écritures approuvées** : chaque changement passe par une carte d'approbation dans la palette et s'annule d'un seul `U`. Aucune écriture pendant une commande en cours.
 - **AutoLISP en option** : l'outil `run_lisp` attend le réglage *Allow Lisp*, éteint à l'installation, dans le menu de la palette.
-- **Une requête unique** en Lisp (`AggioLabs:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
-- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(AggioLabs:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
+- **Une requête unique** en Lisp (`Agl:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
+- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(Agl:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
 
 Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisateur, jamais avec une clé d'API ; il n'atteint le dessin que par le serveur MCP du plug-in sur `127.0.0.1`, avec un jeton propre à chaque session. Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
 

@@ -18,10 +18,10 @@
 // Application.Invoke on the main thread, in the command context of AutoCAD (Host.InCommand),
 // so never while a command runs:
 //   - the function of an extension (Extensions.cs), (fn op args), through
-//     (AggioLabs:Call fn op text) of AggioAssistant.lsp, the arguments given as the text
+//     (Agl:Call fn op text) of AggioAssistant.lsp, the arguments given as the text
 //     of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of Invoke):
 //     DynALisp gives Remote>>Dyl:AssistantCall of Modules\Dynalisp\Remote\Dyl-Assistant.lsp;
-//   - (AggioLabs:Eval code) of AggioAssistant.lsp, loaded in each drawing with the
+//   - (Agl:Eval code) of AggioAssistant.lsp, loaded in each drawing with the
 //     plugin, for run_lisp (Eval).
 //
 //   arguments  a string, a number, true / false (T / nil), null (nil), a list (a Lisp list),
@@ -45,11 +45,11 @@ namespace AggioLabs.Assistant.AutoCAD
 {
     static class Lisp
     {
-        const string EvalFunction = "AGGIOLABS:EVAL", CallFunction = "AGGIOLABS:CALL";
+        const string EvalFunction = "AGL:EVAL", CallFunction = "AGL:CALL";
 
         // (fn op args) of an extension, in the command context or a Lisp function only; who
         // names the extension in the error when it does not answer. The arguments go as the
-        // text of a Lisp expression, read by (AggioLabs:Call fn op text) of
+        // text of a Lisp expression, read by (Agl:Call fn op text) of
         // AggioAssistant.lsp: AutoLISP refuses a dotted pair inside the arguments of
         // Application.Invoke ("extra :LE element in reslist").
         public static object Call(string fn, string who, string op, object args)
@@ -72,7 +72,7 @@ namespace AggioLabs.Assistant.AutoCAD
             return Answer(res);
         }
 
-        // (AggioLabs:Eval code): the value of the AutoLISP code, as ("value" . text), in the
+        // (Agl:Eval code): the value of the AutoLISP code, as ("value" . text), in the
         // command context only.
         public static object Eval(string code)
         {
