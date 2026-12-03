@@ -1,10 +1,33 @@
-# Aggio Assistant pour AutoCAD
+# Aggio Assistant pour AutoCAD - source
 
 [English](README.md) · **Français**
 
-Une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur.
+La source d'**Aggio Assistant pour AutoCAD**, une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur. Cette page est pour les **programmeurs et les testeurs** : comment le plug-in est fait, comment le faire tourner depuis un clone git, le construire et y contribuer.
 
-> **État : en construction.** L'Assistant est en train de sortir de [DynALisp](https://github.com/samagior/DynALisp), où il est né. Ce dépôt se remplit au fil des étapes du plan de migration.
+Pour installer Aggio Assistant et s'en servir, allez sur **[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad)** (le setup et les versions) et le **[Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html)**.
+
+## Les dépôts
+
+Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est découpé en trois :
+
+| Dépôt | Ce qu'il contient |
+|---|---|
+| **AggioAssistant-forAutocad.bundle** (celui-ci) | La source, et le plug-in lui-même : le dépôt **est** le bundle, cloné tel quel dans le dossier des plug-ins d'AutoCAD |
+| [AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad) | Pour les utilisateurs : installer, mettre à jour, désinstaller, et les versions (le setup) |
+| [AggioAssistant-forAutocad.docs](https://github.com/Aggio-Labs/AggioAssistant-forAutocad.docs) | Le site de la documentation, généré depuis ce dépôt : [Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html) et [docs développeur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/dev/) (en anglais) |
+
+## Le faire tourner depuis un clone git
+
+1. Fermez AutoCAD. Si Aggio Assistant a été installé par son setup, désinstallez-le d'abord (**Paramètres > Applications** de Windows) : le setup ne s'installe jamais sur un clone, et un clone ne va jamais sur un setup.
+2. Clonez le dépôt dans le dossier des plug-ins d'AutoCAD, sous le nom `AggioLabs.Assistant.AutoCAD.bundle` :
+
+   ```powershell
+   git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
+   ```
+
+3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger Aggio Assistant. L'onglet **Aggio Assistant** est dans le ruban.
+
+**Mises à jour :** fermez AutoCAD (il garde les DLL ouvertes), `git pull`, puis redémarrez AutoCAD. Pour essayer une branche de travail : `git checkout <branche>`, puis `git pull`. Les DLL et le CUIx sont commis, donc un clone tourne sans rien construire ; `AGLBINFO` dit que le plug-in est un clone et ne cherche pas de nouvelle version.
 
 ## Ce qu'il fait
 
@@ -15,16 +38,7 @@ Une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : 
 - **Une requête unique** en Lisp (`AggioLabs:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
 - **Des extensions** : un programme Lisp ou .NET s'annonce avec `(AggioLabs:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
 
-## Ce qu'il faut
-
-- AutoCAD 2025 ou plus récent (et ses verticaux, comme AutoCAD Architecture), sous Windows.
-- [Claude Code](https://claude.com/claude-code), installé et connecté avec son propre compte Claude. Le plug-in peut l'installer pour l'utilisateur ; il n'utilise jamais de clé d'API.
-
-## Confidentialité et sécurité
-
-- Claude Code tourne isolé : sans ses outils, sans les réglages ni les serveurs MCP de l'utilisateur. Il n'atteint le dessin que par le serveur MCP du plug-in, sur `127.0.0.1`, avec un jeton propre à chaque session.
-- Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
-- Ce que l'utilisateur écrit et ce que Claude lit du dessin est envoyé à Claude par Claude Code, sous le compte et selon les conditions de l'utilisateur.
+Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisateur, jamais avec une clé d'API ; il n'atteint le dessin que par le serveur MCP du plug-in sur `127.0.0.1`, avec un jeton propre à chaque session. Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
 
 ## Commandes
 
@@ -32,43 +46,43 @@ Une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : 
 |---|---|
 | `AGLBASSISTANT` | Ouvre la palette |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
+| `AGLBHELP` | Ouvre l'aide |
 
 Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.
 
-## Versions d'AutoCAD
+## Organisation
 
-| AutoCAD | .NET | Composant |
-|---|---|---|
-| 2025, 2026 | .NET 8 | `Win64/Net8` |
-| 2027 | .NET 10 | `Win64/Net10` |
-
-## Installer
-
-Le plug-in s'installe par son setup (`AggioLabs.Assistant.AutoCAD.bundle` dans `%APPDATA%\Autodesk\ApplicationPlugins`, pour l'utilisateur courant), puis par l'Autodesk App Store. Les DLL ne sont pas commises dans ce dépôt : elles sont construites par la CI.
+| Où | Quoi |
+|---|---|
+| `PackageContents.xml`, `Contents` | Le bundle, tel qu'AutoCAD le charge : les DLL (`Contents/Win64/Net8` pour AutoCAD 2025 et 2026, `Net10` pour 2027), le côté Lisp, le CUIx de l'onglet et ses traductions, l'aide |
+| `Installer/Plugin` | Le plug-in (C#), sur le paquet [`AggioLabs.Assistant.Core`](https://www.nuget.org/packages/AggioLabs.Assistant.Core) d'[AggioAssistant-Core](https://github.com/Aggio-Labs/AggioAssistant-Core) |
+| `Installer/Ribbon` | L'onglet du ruban : `Ribbon.csv`, ses icônes et traductions, `BuildRibbon.py` |
+| `Installer/Docs` | `BuildSite.py`, le site de la documentation |
+| `Installer/Build.ps1`, `Setup.iss` | Le setup (Inno Setup 6) |
+| `DevDocs` | Les docs développeur |
 
 ## Construire
 
-Une fois le code importé :
-
-Le plug-in se construit sur le paquet [`AggioLabs.Assistant.Core`](https://www.nuget.org/packages/AggioLabs.Assistant.Core), pour .NET 8 et .NET 10, avec le SDK .NET 10 (aussi sous Linux ou macOS), et son panneau du ruban avec Python 3 :
+Avec le SDK .NET 10 (aussi sous Linux ou macOS) et Python 3 :
 
 ```
-dotnet build -c Release
+dotnet build Installer/Plugin -c Release
 python Installer/Ribbon/BuildRibbon.py
 ```
 
-Les deux écrivent dans le bundle (la racine du dépôt : `PackageContents.xml` et `Contents`) : copiez-le dans `%APPDATA%\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle` pour l'essayer. Chaque exécution de la CI garde le bundle comme artefact. Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [DevDocs/Developer.md](DevDocs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md). `pwsh Installer/Build.ps1` construit aussi le setup (Inno Setup 6).
+Les deux écrivent dans le bundle ; commettez ce qu'ils ont changé avec le changement du code. Sur une branche de travail, la CI les reconstruit sous Windows et commet ce qui a changé : faites un pull avant de pousser à nouveau. `pwsh Installer/Build.ps1` construit aussi le setup. Pousser une étiquette `v<version>` publie le setup dans les versions d'[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad/releases) ; un push sur `main` qui change la documentation publie le site.
+
+Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [DevDocs/Developer.md](DevDocs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md).
 
 ## La famille Aggio Assistant
 
 | Dépôt | Rôle |
 |---|---|
 | [AggioAssistant-Core](https://github.com/Aggio-Labs/AggioAssistant-Core) | Le cœur commun, sans dépendance à un logiciel d'Autodesk |
-| [AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad) | Le plug-in AutoCAD |
+| [AggioAssistant-forAutocad.bundle](https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle) | Le plug-in AutoCAD (ce dépôt) |
 | [AggioAssistant-forRevit.bundle](https://github.com/Aggio-Labs/AggioAssistant-forRevit.bundle) | Le plug-in Revit (plus tard) |
 | [AggioAssistant-Connector](https://github.com/Aggio-Labs/AggioAssistant-Connector) | Le plugin de l'annuaire de Claude |
 
 ## Licence
 
-Copyright © 2026 Aggio Labs. Distribué sous la licence publique générale GNU, version 3 ([GPL v3](LICENSE)) : chacun peut utiliser, modifier et redistribuer ce code, à condition que toute version distribuée reste sous GPL v3 avec son code source.
-
+Copyright © 2026 Aggio Labs. Publié sous la licence publique générale GNU, version 3 ([GPL v3](LICENSE)) : chacun peut utiliser, modifier et redistribuer ce code, à condition que toute version distribuée reste sous GPL v3 avec son code source.
