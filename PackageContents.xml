@@ -69,14 +69,14 @@
         />
         <ComponentEntry
             AppName="AggioAssistant (Lisp)"
-            ModuleName="./Contents/Resources/AggioLabs.Assistant.lsp"
+            ModuleName="./Contents/Resources/AggioAssistant.lsp"
             LoadOnAutoCADStartup="True"
             PerDocument="True"
         />
     </Components>
 
-    <!-- Its tab, AggioAssistant (Installer/Ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT.
-         The CUIx is named after its menu group (AggioLabsAssistant.cuix): named otherwise
+    <!-- Its tab, AggioAssistant (Installer/Ribbon/BuildRibbon.py), menu group AGGIOASSISTANT.
+         The CUIx is named after its menu group (AggioAssistant.cuix): named otherwise
          (AggioLabs.Assistant.AutoCAD.cuix), AutoCAD Architecture 2027 never loaded it from
          the bundle, although it loaded by CUILOAD. -->
     <Components>
@@ -89,7 +89,7 @@
         />
         <ComponentEntry
             AppName="AggioAssistant ribbon"
-            ModuleName="./Contents/Resources/AggioLabsAssistant.cuix"
+            ModuleName="./Contents/Resources/AggioAssistant.cuix"
         />
     </Components>
 

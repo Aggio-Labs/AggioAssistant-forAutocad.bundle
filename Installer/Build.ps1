@@ -1,5 +1,5 @@
 # Build.ps1 - build the setup of AggioAssistant for AutoCAD:
-# Releases\AggioLabsAssistant-AutoCAD-Setup-<version>.exe
+# Releases\AggioAssistant-forAutocad-Setup-<version>.exe
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 #   pwsh Installer/Build.ps1 [-Iscc <path of ISCC.exe>]
@@ -39,8 +39,8 @@ if (-not $python) { throw 'Python 3 not found: it writes the CUIx (Installer/Rib
 if ($LASTEXITCODE -ne 0) { throw 'Installer/Ribbon/BuildRibbon.py failed.' }
 foreach ($f in 'Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net8/AggioLabs.Assistant.Core.dll',
                'Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net10/AggioLabs.Assistant.Core.dll',
-               'Contents/Resources/AggioLabs.Assistant.lsp', 'Contents/Resources/AggioLabsAssistant.cuix',
-               'Contents/Resources/AggioLabsAssistant.Ribbon.fr.csv',
+               'Contents/Resources/AggioAssistant.lsp', 'Contents/Resources/AggioAssistant.cuix',
+               'Contents/Resources/AggioAssistant.Ribbon.fr.csv',
                'Contents/Help/en/index.html', 'Contents/Help/fr/index.html') {
     if (-not (Test-Path -LiteralPath (Join-Path $bundle $f))) { throw "Missing from the bundle: $f" }
 }
@@ -61,4 +61,4 @@ New-Item -ItemType Directory -Force -Path $out | Out-Null
 Set-Content -LiteralPath (Join-Path $out 'notes.md') -Value $notes -Encoding UTF8
 & $Iscc "/DAppVersion=$version" "/DStageDir=$bundle" "/DLicenseFile=$(Join-Path $repo 'LICENSE')" "/DOutDir=$out" (Join-Path $PSScriptRoot 'Setup.iss')
 if ($LASTEXITCODE -ne 0) { throw 'Inno Setup failed.' }
-Write-Host "Built $(Join-Path $out "AggioLabsAssistant-AutoCAD-Setup-$version.exe")"
+Write-Host "Built $(Join-Path $out "AggioAssistant-forAutocad-Setup-$version.exe")"

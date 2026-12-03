@@ -1,4 +1,4 @@
-;; AggioLabs.Assistant.lsp - the Lisp side of the Assistant itself
+;; AggioAssistant.lsp - the Lisp side of the Assistant itself
 ;; Copyright (C) 2026  Samuel Martineau
 ;;
 ;; This program is free software: you can redistribute it and/or modify

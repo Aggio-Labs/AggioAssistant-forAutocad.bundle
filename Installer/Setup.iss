@@ -56,7 +56,7 @@ DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 LicenseFile={#LicenseFile}
 OutputDir={#OutDir}
-OutputBaseFilename=AggioLabsAssistant-AutoCAD-Setup-{#AppVersion}
+OutputBaseFilename=AggioAssistant-forAutocad-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -66,7 +66,7 @@ UninstallDisplayName=AggioAssistant for AutoCAD {#AppVersion}
 ; drawings open) in a silent update.
 CloseApplications=no
 RestartApplications=no
-SetupMutex=AggioLabsAssistantAutoCADSetup
+SetupMutex=AggioAssistantforAutocadSetup
 SetupLogging=yes
 ShowLanguageDialog=auto
 

@@ -16,7 +16,7 @@
 //
 // The CUIx of the tab (Installer/Ribbon/BuildRibbon.py) is in English. In an AutoCAD of
 // another language (the lcid ending its product key: 40C is French), the texts of
-// Contents\Resources\AggioLabsAssistant.Ribbon.<code>.csv (Id;English;Text;Description) are put
+// Contents\Resources\AggioAssistant.Ribbon.<code>.csv (Id;English;Text;Description) are put
 // on the tab, its panels and its buttons, found by their UID or by their English text, as the
 // DynALisp tab does. The ribbon is changed only when AutoCAD is idle, never during a command,
 // and looked at once every two seconds at most (AutoCAD makes the ribbon again when a
@@ -50,7 +50,7 @@ namespace AggioLabs.Assistant.AutoCAD
                 string root = HostApplicationServices.Current.UserRegistryProductRootKey ?? "";
                 if (!Lcids.TryGetValue(root.Substring(root.LastIndexOf(':') + 1), out var code)) return;
                 var path = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(typeof(Ribbon).Assembly.Location) ?? "",
-                    "..", "..", "Resources", "AggioLabsAssistant.Ribbon." + code + ".csv"));
+                    "..", "..", "Resources", "AggioAssistant.Ribbon." + code + ".csv"));
                 if (!File.Exists(path)) return;
                 _entries = File.ReadAllLines(path).Skip(1)
                     .Select(l => l.Split(';'))

@@ -1,12 +1,12 @@
 # BuildRibbon.py - build the ribbon of AggioAssistant for AutoCAD:
-# Contents\Resources\AggioLabsAssistant.cuix and its translations
+# Contents\Resources\AggioAssistant.cuix and its translations
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 #   python Installer/Ribbon/BuildRibbon.py [--addins]
 #
-# A partial CUIx of its own menu group (AGGIOLABSASSISTANT: two CUIx of the same menu group
+# A partial CUIx of its own menu group (AGGIOASSISTANT: two CUIx of the same menu group
 # never load together, so it never crosses the DynALisp one), loaded by its component of
-# PackageContents.xml. Its file is named after its menu group (AggioLabsAssistant.cuix):
+# PackageContents.xml. Its file is named after its menu group (AggioAssistant.cuix):
 # named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027).
 #
 # As the DynALisp tab: an **AggioAssistant tab** of its own (RBN_AGLB_TAB, WorkspaceBehavior
@@ -18,7 +18,7 @@
 #
 # The CUIx is in English. The texts of another language are in Ribbon.<code>.csv (Key;Name;
 # Description: Tab, Panel:<panel>, or a command), written by the UID and English text of each item in
-# Contents\Resources\AggioLabsAssistant.Ribbon.<code>.csv, which the plug-in puts on the tab in
+# Contents\Resources\AggioAssistant.Ribbon.<code>.csv, which the plug-in puts on the tab in
 # the language of the AutoCAD installed (Ribbon.cs). A new button gets its row in each
 # Ribbon.<code>.csv in the same change; the script warns about a text missing.
 #
@@ -37,9 +37,9 @@ from xml.sax.saxutils import escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 RES = os.path.join(REPO, 'Contents', 'Resources')
-CUIX = os.path.join(RES, 'AggioLabsAssistant.cuix')
+CUIX = os.path.join(RES, 'AggioAssistant.cuix')
 
-MENUGROUP = 'AGGIOLABSASSISTANT'
+MENUGROUP = 'AGGIOASSISTANT'
 TAB = 'AggioAssistant'
 REV = '<ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />'
 ADDINS = '--addins' in sys.argv[1:]
@@ -137,7 +137,7 @@ def build():
     menugroup = '\n'.join(
         ['<MenuGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" '
          'Name="%s" DisplayName="%s">' % (MENUGROUP, MENUGROUP),
-         '  <MacroGroup Name="AggioLabsAssistant">'] + macros + ['  </MacroGroup>', '</MenuGroup>'])
+         '  <MacroGroup Name="AggioAssistant">'] + macros + ['  </MacroGroup>', '</MenuGroup>'])
     ribbon = '\n'.join(
         ['<RibbonRoot>',
          '  <RibbonPanelSourceCollection xmlns:xsd="http://www.w3.org/2001/XMLSchema" '
@@ -151,7 +151,7 @@ def build():
 
 
 def translations():
-    """Contents\\Resources\\AggioLabsAssistant.Ribbon.<code>.csv from each Ribbon.<code>.csv:
+    """Contents\\Resources\\AggioAssistant.Ribbon.<code>.csv from each Ribbon.<code>.csv:
     Id;English;Text;Description, by the UID of the tab, of each panel and of each button (the
     plug-in finds an item by its UID, or by its English text when AutoCAD gave it another id)."""
     for path in sorted(glob.glob(os.path.join(HERE, 'Ribbon.*.csv'))):
@@ -172,7 +172,7 @@ def translations():
                 add('RBN_AGLB_PANEL_' + key(name), 'Panel:' + name, name)
         for b in BUTTONS:
             add('RBN_AGLB_CMD_' + b['Command'].upper(), b['Command'], b['Name'])
-        target = os.path.join(RES, 'AggioLabsAssistant.Ribbon.%s.csv' % code)
+        target = os.path.join(RES, 'AggioAssistant.Ribbon.%s.csv' % code)
         text = '\ufeff' + '\n'.join(out) + '\n'
         old = None
         if os.path.exists(target):
