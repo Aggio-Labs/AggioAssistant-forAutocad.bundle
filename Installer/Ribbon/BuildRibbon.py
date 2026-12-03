@@ -1,4 +1,4 @@
-# BuildRibbon.py - build the ribbon of Aggio Assistant for AutoCAD:
+# BuildRibbon.py - build the ribbon of AggioAssistant for AutoCAD:
 # Contents\Resources\AggioLabsAssistant.cuix and its translations
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
@@ -9,11 +9,11 @@
 # PackageContents.xml. Its file is named after its menu group (AggioLabsAssistant.cuix):
 # named otherwise, AutoCAD never loaded it from the bundle (tried in AutoCAD Architecture 2027).
 #
-# As the DynALisp tab: an **Aggio Assistant tab** of its own (RBN_AGLB_TAB, WorkspaceBehavior
+# As the DynALisp tab: an **AggioAssistant tab** of its own (RBN_AGLB_TAB, WorkspaceBehavior
 # MergeOrAddTab, so AutoCAD adds it to the workspaces of its main CUIx), one panel per value of
 # the Panel column of Ribbon.csv, its buttons in their order: the command, its label, its
 # tooltip, its icon (Installer\Ribbon\icons\<Icon>_16.png and _32.png, stored in the CUIx) and its
-# size (Large or Small). With --addins, the same buttons go in one panel, Aggio Assistant, on the
+# size (Large or Small). With --addins, the same buttons go in one panel, AggioAssistant, on the
 # Add-ins tab of AutoCAD (alias ID_ADDINSTAB), as the Autodesk App Store may ask.
 #
 # The CUIx is in English. The texts of another language are in Ribbon.<code>.csv (Key;Name;
@@ -40,7 +40,7 @@ RES = os.path.join(REPO, 'Contents', 'Resources')
 CUIX = os.path.join(RES, 'AggioLabsAssistant.cuix')
 
 MENUGROUP = 'AGGIOLABSASSISTANT'
-TAB = 'Aggio Assistant'
+TAB = 'AggioAssistant'
 REV = '<ModifiedRev MajorVersion="24" MinorVersion="1" UserVersion="1" />'
 ADDINS = '--addins' in sys.argv[1:]
 

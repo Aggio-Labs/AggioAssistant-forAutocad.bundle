@@ -1,4 +1,4 @@
-// Ribbon.cs - AggioLabs.Assistant.AutoCAD: the Aggio Assistant tab in the language of AutoCAD
+// Ribbon.cs - AggioLabs.Assistant.AutoCAD: the AggioAssistant tab in the language of AutoCAD
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -88,9 +88,9 @@ namespace AggioLabs.Assistant.AutoCAD
             var ribbon = ComponentManager.Ribbon;
             if (ribbon == null) return;
             var tab = ribbon.Tabs.FirstOrDefault(t => Bare(t.Id) == "RBN_AGLB_TAB")
-                      ?? ribbon.Tabs.FirstOrDefault(t => t.Title == "Aggio Assistant" || t.Name == "Aggio Assistant");
+                      ?? ribbon.Tabs.FirstOrDefault(t => t.Title == "AggioAssistant" || t.Name == "AggioAssistant");
             if (tab == null) return;
-            var te = Find(tab.Id, "Aggio Assistant");
+            var te = Find(tab.Id, "AggioAssistant");
             if (te != null && tab.Title != te.Text) tab.Title = te.Text;
             foreach (var panel in tab.Panels)
             {

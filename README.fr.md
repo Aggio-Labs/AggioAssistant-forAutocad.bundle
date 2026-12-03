@@ -1,10 +1,10 @@
-# Aggio Assistant pour AutoCAD - source
+# AggioAssistant pour AutoCAD - source
 
 [English](README.md) · **Français**
 
-La source d'**Aggio Assistant pour AutoCAD**, une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur. Cette page est pour les **programmeurs et les testeurs** : comment le plug-in est fait, comment le faire tourner depuis un clone git, le construire et y contribuer.
+La source d'**AggioAssistant pour AutoCAD**, une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur. Cette page est pour les **programmeurs et les testeurs** : comment le plug-in est fait, comment le faire tourner depuis un clone git, le construire et y contribuer.
 
-Pour installer Aggio Assistant et s'en servir, allez sur **[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad)** (le setup et les versions) et le **[Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html)**.
+Pour installer AggioAssistant et s'en servir, allez sur **[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad)** (le setup et les versions) et le **[Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html)**.
 
 ## Les dépôts
 
@@ -18,14 +18,14 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 
 ## Le faire tourner depuis un clone git
 
-1. Fermez AutoCAD. Si Aggio Assistant a été installé par son setup, désinstallez-le d'abord (**Paramètres > Applications** de Windows) : le setup ne s'installe jamais sur un clone, et un clone ne va jamais sur un setup.
+1. Fermez AutoCAD. Si AggioAssistant a été installé par son setup, désinstallez-le d'abord (**Paramètres > Applications** de Windows) : le setup ne s'installe jamais sur un clone, et un clone ne va jamais sur un setup.
 2. Clonez le dépôt dans le dossier des plug-ins d'AutoCAD, sous le nom `AggioLabs.Assistant.AutoCAD.bundle` :
 
    ```powershell
    git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
    ```
 
-3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger Aggio Assistant. L'onglet **Aggio Assistant** est dans le ruban.
+3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger AggioAssistant. L'onglet **AggioAssistant** est dans le ruban.
 
 **Mises à jour :** fermez AutoCAD (il garde les DLL ouvertes), `git pull`, puis redémarrez AutoCAD. Pour essayer une branche de travail : `git checkout <branche>`, puis `git pull`. Les DLL et le CUIx sont commis, donc un clone tourne sans rien construire ; `AGLBINFO` dit que le plug-in est un clone et ne cherche pas de nouvelle version.
 
@@ -74,7 +74,7 @@ Les deux écrivent dans le bundle ; commettez ce qu'ils ont changé avec le chan
 
 Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [DevDocs/Developer.md](DevDocs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md).
 
-## La famille Aggio Assistant
+## La famille AggioAssistant
 
 | Dépôt | Rôle |
 |---|---|
