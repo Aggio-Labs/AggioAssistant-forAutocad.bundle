@@ -173,7 +173,7 @@ def translations():
         for b in BUTTONS:
             add('RBN_AGLB_CMD_' + b['Command'].upper(), b['Command'], b['Name'])
         target = os.path.join(RES, 'AggioLabsAssistant.Ribbon.%s.csv' % code)
-        text = '\ufeff' + '\r\n'.join(out) + '\r\n'
+        text = '\ufeff' + '\n'.join(out) + '\n'
         old = None
         if os.path.exists(target):
             with open(target, encoding='utf-8', newline='') as f:
