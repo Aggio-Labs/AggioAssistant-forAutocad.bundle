@@ -17,7 +17,7 @@
 // The Assistant knows AutoCAD only. A program of Lisp (DynALisp, or any other) adds what it
 // knows and does as tools of its own, while it is loaded: it says so in each drawing,
 //
-//   (AggioLabs:Extension name fn tools prompt)
+//   (Agl:Extension name fn tools prompt)
 //       name, a short name ("dynalisp"); fn, the name of its function, a string
 //       ("Remote>>Dyl:AssistantCall"), made callable by (vl-acad-defun 'fn) first; tools and
 //       prompt, its answers to "Tools" and "Prompt" below, given at once (when left out, the
@@ -88,7 +88,7 @@ namespace AggioLabs.Assistant.AutoCAD
 
         public static bool Has(string tool) => Of(tool) != null;
 
-        // (AggioLabs:Extension name fn tools prompt), its arguments read (Lisp.Args): the tools
+        // (Agl:Extension name fn tools prompt), its arguments read (Lisp.Args): the tools
         // and the instructions of the extension, asked of fn when they are not given. T, or
         // nil when it did not answer.
         public static bool Register(List<object> a)

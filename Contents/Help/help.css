@@ -1,4 +1,4 @@
-/* The offline help of Aggio Assistant for AutoCAD (Contents/Help/<lang>/index.html). */
+/* The offline help of AggioAssistant for AutoCAD (Contents/Help/<lang>/index.html). */
 :root { --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --line: #d1d9e0; --note: #fff8e5; --accent: #c15f3c; }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1e2329; --fg: #e6e8eb; --muted: #9aa4af; --line: #3a424c; --note: #3a3220; --accent: #e08a65; }

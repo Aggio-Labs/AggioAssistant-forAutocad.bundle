@@ -1,0 +1,7 @@
+﻿Id;English;Text;Description
+RBN_AGLB_TAB;AggioAssistant;AggioAssistant;
+RBN_AGLB_PANEL_ASSISTANT;Assistant;Assistant;
+RBN_AGLB_PANEL_HELP;Help;Aide;
+RBN_AGLB_CMD_AGLBASSISTANT;AggioAssistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
+RBN_AGLB_CMD_AGLBINFO;Info;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
+RBN_AGLB_CMD_AGLBHELP;Help;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.

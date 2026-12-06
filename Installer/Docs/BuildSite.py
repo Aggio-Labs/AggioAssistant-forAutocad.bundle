@@ -1,4 +1,4 @@
-# BuildSite.py - build the docs website of Aggio Assistant for AutoCAD
+# BuildSite.py - build the docs website of AggioAssistant for AutoCAD
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 #   python Installer/Docs/BuildSite.py <folder of the website>
@@ -30,9 +30,9 @@ HELP = os.path.join(REPO, 'Contents', 'Help')
 DEV = os.path.join(REPO, 'DevDocs')
 SOURCE = 'https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle'
 
-README = """# Aggio Assistant for AutoCAD - Docs
+README = """# AggioAssistant for AutoCAD - Docs
 
-The documentation of [Aggio Assistant for AutoCAD](https://github.com/Aggio-Labs/AggioAssistant-forAutocad),
+The documentation of [AggioAssistant for AutoCAD](https://github.com/Aggio-Labs/AggioAssistant-forAutocad),
 published at https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/: the **User Guide** (English and
 French, the help installed with the plug-in) and the **Developer docs** (`dev/`: how the code works).
 
@@ -47,12 +47,12 @@ INDEX = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aggio Assistant for AutoCAD</title>
+<title>AggioAssistant for AutoCAD</title>
 <script>location.replace(/^fr\\b/i.test(navigator.language || '') ? 'fr/index.html' : 'en/index.html');</script>
 <meta http-equiv="refresh" content="1; url=en/index.html">
 </head>
 <body>
-<p><a href="en/index.html">Aggio Assistant for AutoCAD - User Guide</a> &middot;
+<p><a href="en/index.html">AggioAssistant for AutoCAD - User Guide</a> &middot;
 <a href="fr/index.html" hreflang="fr" lang="fr">Guide de l'utilisateur</a></p>
 </body>
 </html>
@@ -63,12 +63,12 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title)s - Aggio Assistant for AutoCAD</title>
+<title>%(title)s - AggioAssistant for AutoCAD</title>
 <link rel="stylesheet" href="../help.css">
 </head>
 <body>
 <header>
-  <p>Aggio Assistant for AutoCAD - Developer docs</p>
+  <p>AggioAssistant for AutoCAD - Developer docs</p>
   <nav aria-label="Pages">%(nav)s</nav>
 </header>
 <main>
