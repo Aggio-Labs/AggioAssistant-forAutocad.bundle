@@ -46,6 +46,7 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 |---|---|
 | `AGLBASSISTANT` | Opens the palette |
 | `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
+| `AGLBBUBBLES` | Opens the bubble diagram of Aggio Labs in the browser |
 | `AGLBHELP` | Opens the help |
 
 The `AGLB` prefix is provisional until it is registered with Autodesk.

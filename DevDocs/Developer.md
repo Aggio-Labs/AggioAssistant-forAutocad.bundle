@@ -78,7 +78,7 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Commands
 
-`AGLBASSISTANT` shows the palette, `AGLBINFO` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `AGLBHELP` the help in the language of AutoCAD (`Help.cs`, `LOCALE`).
+`AGLBASSISTANT` shows the palette, `AGLBINFO` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `AGLBHELP` the help in the language of AutoCAD (`Help.cs`, `LOCALE`). `AGLBBUBBLES` opens the bubble diagram (`Bubbles.cs`), a web tool of its own in `Aggio-Labs/AggioBubbles`, published at its GitHub Pages address: the plug-in only opens its page in the default browser.
 
 ## Setup, release and uninstall
 
