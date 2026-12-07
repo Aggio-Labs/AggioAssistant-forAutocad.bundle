@@ -45,7 +45,8 @@
 //
 // The commands: AGLBASSISTANT shows the palette, AGLBINFO says on the command line what
 // Agl:Info gives and whether a new version is out (Updates.cs), AGLBHELP opens the
-// help (Help.cs). AGLB is the prefix registered with Autodesk for the plugin.
+// help (Help.cs), AGLBBUBBLES opens the bubble diagram, a web tool of its own (Bubbles.cs).
+// AGLB is the prefix registered with Autodesk for the plugin.
 //
 // The Lisp checks (if Agl:Run ...) first: the plugin loads in AutoCAD 2025 and later.
 
@@ -114,6 +115,13 @@ namespace AggioLabs.Assistant.AutoCAD
         {
             try { Help.Open(); }
             catch (System.Exception e) { Say("\n--> Unable to open the help: " + e.Message); }
+        }
+
+        [CommandMethod("AGLBBUBBLES")]
+        public void BubblesCommand()
+        {
+            try { Bubbles.Open(); }
+            catch (System.Exception e) { Say("\n--> Unable to open the bubble diagram: " + e.Message); }
         }
 
         [LispFunction("Agl:Show")]

@@ -60,6 +60,7 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 | `AGLBCHECKDRAWING` | Demande de vérifier les problèmes courants du dessin |
 | `AGLBSETTINGS` | Montre tous les réglages de l'Assistant dans une fenêtre |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
+| `AGLBBUBBLES` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |
 | `AGLBHELP` | Ouvre l'aide |
 
 Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.

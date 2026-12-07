@@ -13,4 +13,5 @@ Selection;AGLBDIMENSION;Dimension;Asks the Assistant to add the main dimensions 
 Drawing;AGLBCOUNTBLOCKS;Count Blocks;Asks the Assistant to count the blocks of the selection, or of the drawing, by name.;CountBlocks;Large
 Drawing;AGLBCLEANLAYERS;Clean Layers;Asks the Assistant to find the unused layers and the objects on the wrong layer, and clean them up.;CleanLayers;Large
 Drawing;AGLBCHECKDRAWING;Check Drawing;Asks the Assistant to check the drawing for common problems and how to fix each one.;CheckDrawing;Large
+Design;AGLBBUBBLES;Bubble Diagram;Opens the bubble diagram of Aggio Labs in the browser: the programme of a building, its rooms and their links, and the schematic plan made from them.;Bubbles;Large
 Help;AGLBHELP;Help;Opens the help of AggioAssistant for AutoCAD.;Help;Large

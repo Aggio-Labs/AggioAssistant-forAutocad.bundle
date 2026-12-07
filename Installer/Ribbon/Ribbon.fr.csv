@@ -3,6 +3,7 @@ Tab;AggioAssistant;
 Panel:Assistant;Assistant;
 Panel:Selection;Sélection;
 Panel:Drawing;Dessin;
+Panel:Design;Conception;
 Panel:Help;Aide;
 AGLBASSISTANT;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
 AGLBINFO;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
@@ -19,3 +20,4 @@ AGLBDIMENSION;Coter;Demande à l'Assistant d'ajouter les cotes principales des o
 AGLBCOUNTBLOCKS;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
 AGLBCLEANLAYERS;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
 AGLBCHECKDRAWING;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
+AGLBBUBBLES;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.

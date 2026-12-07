@@ -18,6 +18,10 @@ Tired of clicking *Allow*? Turn on *Auto Mode* on the ribbon: the Assistant's ch
 
 AggioAssistant has its own **AggioAssistant** tab on the ribbon, as DynALisp has: *AggioAssistant* opens the palette, *Info* says which version you have and whether Claude Code is ready, *Help* opens the help. In a French AutoCAD, the tab is in French.
 
+### New: the bubble diagram
+
+*Bubble Diagram*, in the *Design* panel of the tab (or `AGLBBUBBLES`), opens the bubble diagram of Aggio Labs in your browser: draw the programme of a building, its rooms and their links, and see the schematic plan of each floor on its lot.
+
 The help is also on the web: [AggioAssistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
 
 ## 1.0.0
