@@ -34,6 +34,7 @@ namespace AggioLabs.Assistant.AutoCAD
         static PaletteSet _ps;
         static ChatView _view;
         static ModeBar _bar;
+        static System.Windows.Controls.DockPanel _root;
         static readonly Guid Id = new Guid("d7fce523-5001-486b-8ff1-d92dc0d3bc3b");
 
         public static void Show(string docs)
@@ -50,7 +51,9 @@ namespace AggioLabs.Assistant.AutoCAD
                 };
                 // the mode on top (SettingsWindow.cs), then the conversation of the core
                 _bar = new ModeBar();
-                var root = new System.Windows.Controls.DockPanel();
+                // the colours on the root, so that the strip around the mode bar has them too (it
+                // was black, the colour of the palette, when only the bar had them)
+                var root = _root = new System.Windows.Controls.DockPanel();
                 System.Windows.Controls.DockPanel.SetDock(_bar, System.Windows.Controls.Dock.Top);
                 root.Children.Add(_bar);
                 root.Children.Add(_view);
@@ -60,12 +63,12 @@ namespace AggioLabs.Assistant.AutoCAD
                 _view.Chat.TurnEnd += (err, login) => Auto.Disarm();
                 AcApp.SystemVariableChanged += (s, e) =>
                 {
-                    if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) { _view.SetTheme(Dark()); Look.Apply(_bar, Dark()); }
+                    if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) { _view.SetTheme(Dark()); Look.Apply(_root, Dark()); }
                 };
             }
             if (!string.IsNullOrEmpty(docs)) AutoCadHost.Docs = docs;
             _view.SetTheme(Dark());
-            Look.Apply(_bar, Dark());
+            Look.Apply(_root, Dark());
             _ps.Visible = true;
             _view.Check(false);
         }
