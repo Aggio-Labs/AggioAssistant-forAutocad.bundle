@@ -49,13 +49,25 @@ namespace AggioLabs.Assistant.AutoCAD
 
         const string OldGroup = "AGGIOLABSASSISTANT";
 
+        // The code of the language of the AutoCAD installed when the Assistant has it (fr), else
+        // null (English).
+        public static string Language()
+        {
+            try
+            {
+                string root = HostApplicationServices.Current.UserRegistryProductRootKey ?? "";
+                return Lcids.TryGetValue(root.Substring(root.LastIndexOf(':') + 1), out var code) ? code : null;
+            }
+            catch { return null; }
+        }
+
         public static void Start()
         {
             AcApp.Idle += OnFirstIdle;
             try
             {
-                string root = HostApplicationServices.Current.UserRegistryProductRootKey ?? "";
-                if (!Lcids.TryGetValue(root.Substring(root.LastIndexOf(':') + 1), out var code)) return;
+                var code = Language();
+                if (code == null) return;
                 var path = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(typeof(Ribbon).Assembly.Location) ?? "",
                     "..", "..", "Resources", "AggioAssistant.Ribbon." + code + ".csv"));
                 if (!File.Exists(path)) return;

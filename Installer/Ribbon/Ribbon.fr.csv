@@ -1,7 +1,20 @@
 ﻿Key;Name;Description
 Tab;AggioAssistant;
 Panel:Assistant;Assistant;
+Panel:Selection;Sélection;
+Panel:Drawing;Dessin;
 Panel:Help;Aide;
 AGLBASSISTANT;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
 AGLBINFO;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
 AGLBHELP;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.
+AGLBAUTO;Mode auto;Active ou désactive le mode automatique : les changements et les commandes AutoCAD de l'Assistant passent sans demander, chacun dit sur la ligne de commande et annulé d'un U.
+AGLBAUTOPLAN;Auto avec plan;Active ou désactive le mode automatique avec plan : l'Assistant montre d'abord son plan, puis, une fois approuvé, ses changements passent sans demander jusqu'à la fin de sa réponse.
+AGLBFIXSELECTION;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
+AGLBDESCRIBE;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
+AGLBFIXTEXT;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.
+AGLBTRANSLATE;Traduire;Demande à l'Assistant de traduire les textes sélectionnés entre le français et l'anglais.
+AGLBALIGN;Aligner;Demande à l'Assistant de redresser et d'aligner les objets sélectionnés.
+AGLBDIMENSION;Coter;Demande à l'Assistant d'ajouter les cotes principales des objets sélectionnés.
+AGLBCOUNTBLOCKS;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
+AGLBCLEANLAYERS;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
+AGLBCHECKDRAWING;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.

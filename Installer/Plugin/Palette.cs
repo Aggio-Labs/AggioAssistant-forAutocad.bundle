@@ -48,6 +48,8 @@ namespace AggioLabs.Assistant.AutoCAD
                     KeepFocus = true,
                 };
                 _ps.AddVisual("AggioAssistant", _view);
+                Title();
+                _view.Chat.TurnEnd += (err, login) => Auto.Disarm();
                 AcApp.SystemVariableChanged += (s, e) =>
                 {
                     if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) _view.SetTheme(Dark());
@@ -57,6 +59,28 @@ namespace AggioLabs.Assistant.AutoCAD
             _view.SetTheme(Dark());
             _ps.Visible = true;
             _view.Check(false);
+        }
+
+        // A question sent as if the user had typed it (a quick action, QuickActions.cs), once
+        // the palette is shown: ChatView.Ask of the core from 0.1.2 on; with an older core, the
+        // text is put in its box and sent the same way.
+        public static void Send(string text)
+        {
+            var v = _view;
+            if (v == null) return;
+            var ask = typeof(ChatView).GetMethod("Ask", new[] { typeof(string) });
+            if (ask != null) { ask.Invoke(v, new object[] { text }); return; }
+            const System.Reflection.BindingFlags F = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            if (typeof(ChatView).GetField("_input", F)?.GetValue(v) is System.Windows.Controls.TextBox box) box.Text = text;
+            if (!v.Chat.Busy) typeof(ChatView).GetMethod("Send", F, null, Type.EmptyTypes, null)?.Invoke(v, null);
+        }
+
+        // The title of the palette: AggioAssistant, and Auto while the Auto mode is on, so that
+        // it is always seen.
+        public static void Title()
+        {
+            try { if (_ps != null) _ps.Name = Settings.AutoMode == 1 ? "AggioAssistant - Auto" : Settings.AutoMode == 2 ? "AggioAssistant - Auto with plan" : "AggioAssistant"; }
+            catch { }
         }
 
         public static void Close()
