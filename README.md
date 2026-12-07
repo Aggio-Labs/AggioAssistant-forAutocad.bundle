@@ -34,6 +34,8 @@ As [DynALisp](https://github.com/samagior/DynALisp.bundle), the plug-in is split
 - **A chat palette** docked in AutoCAD, with *Resume last chat*.
 - **Free reads** of the drawing: drawing information, the list and details of objects (with the extended data of every application), the selection.
 - **Approved writes**: every change goes through an approval card in the palette and is undone with a single `U`. No write while a command is running.
+- **Quick actions**: ribbon buttons that ask the Assistant a question that comes back often about the selection or the drawing (fix, describe, correct or translate texts, align, dimension, count blocks, clean layers, check the drawing).
+- **Auto mode**, opt-in: the changes and AutoCAD commands go through without a card, each one said on the command line and undone by one `U`; *Auto with plan* asks the plan of the request first, on one card. AutoLISP stays asked unless *Auto Lisp* is on too.
 - **Optional AutoLISP**: the `run_lisp` tool waits for the *Allow Lisp* setting, off on installation, in the palette menu.
 - **A single request** in Lisp (`Agl:Run`), used by other programs such as DynALisp's Text Fix.
 - **Extensions**: a Lisp or .NET program registers with `(Agl:Extension ...)` and adds its tools and instructions to the conversation. [DynALisp](https://github.com/samagior/DynALisp) is the first extension (materials, assemblies, presets, Quick Draw).
@@ -45,6 +47,17 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 | Command | Role |
 |---|---|
 | `AGLBASSISTANT` | Opens the palette |
+| `AGLBAUTO` | Turns the Auto mode on or off |
+| `AGLBAUTOPLAN` | Turns the Auto mode with plan on or off |
+| `AGLBFIXSELECTION` | Asks to fix the drafting errors of the selection |
+| `AGLBDESCRIBE` | Asks what the selected objects are |
+| `AGLBFIXTEXT` | Asks to correct the spelling of the selected texts |
+| `AGLBTRANSLATE` | Asks to translate the selected texts between English and French |
+| `AGLBALIGN` | Asks to straighten and line up the selection |
+| `AGLBDIMENSION` | Asks to dimension the selection |
+| `AGLBCOUNTBLOCKS` | Asks to count the blocks of the selection or of the drawing |
+| `AGLBCLEANLAYERS` | Asks to clean up the layers |
+| `AGLBCHECKDRAWING` | Asks to check the drawing for common problems |
 | `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
 | `AGLBHELP` | Opens the help |
 

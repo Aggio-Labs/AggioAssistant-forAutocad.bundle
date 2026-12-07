@@ -6,6 +6,14 @@ Ce que chaque version d'AggioAssistant pour AutoCAD vous apporte. Une version pa
 
 ## Prochaine
 
+### Nouveau : des actions rapides dans le ruban
+
+Sélectionnez des objets et cliquez sur un bouton : *Corriger la sélection*, *Décrire*, *Corriger les textes*, *Traduire*, *Aligner*, *Coter*, *Compter les blocs*, *Nettoyer les calques* ou *Vérifier le dessin* pose la question à l'Assistant pour vous, sans la taper. Ils sont dans les groupes *Sélection* et *Dessin* de l'onglet *AggioAssistant*.
+
+### Nouveau : le mode auto
+
+Fatigué de cliquer sur *Allow* ? Activez *Mode auto* dans le ruban : les changements de l'Assistant passent sans demander, chacun écrit sur la ligne de commande et toujours annulé d'un `U`. *Auto avec plan* vous montre d'abord tout le plan, sur une carte, puis l'exécute. L'AutoLISP est toujours demandé, sauf si vous activez aussi *Auto Lisp* dans le menu de la palette.
+
 ### Un onglet à lui
 
 AggioAssistant a son propre onglet **AggioAssistant** dans le ruban, comme DynALisp : *AggioAssistant* ouvre la palette, *Infos* dit quelle version vous avez et si Claude Code est prêt, *Aide* ouvre l'aide. Dans un AutoCAD en français, l'onglet est en français.

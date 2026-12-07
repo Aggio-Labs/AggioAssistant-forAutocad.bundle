@@ -34,6 +34,8 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 - **Une palette de conversation** ancrée dans AutoCAD, avec *Reprendre la dernière conversation*.
 - **Des lectures libres** du dessin : informations du dessin, liste et détail des objets (avec les données étendues de toute application), sélection.
 - **Des écritures approuvées** : chaque changement passe par une carte d'approbation dans la palette et s'annule d'un seul `U`. Aucune écriture pendant une commande en cours.
+- **Actions rapides** : des boutons du ruban qui posent à l'Assistant une question récurrente sur la sélection ou le dessin (corriger, décrire, corriger ou traduire des textes, aligner, coter, compter les blocs, nettoyer les calques, vérifier le dessin).
+- **Mode auto**, sur demande : les changements et les commandes AutoCAD passent sans carte, chacun dit sur la ligne de commande et annulé d'un `U` ; *Auto avec plan* demande d'abord le plan de la requête, sur une carte. L'AutoLISP reste demandé sauf si *Auto Lisp* est aussi activé.
 - **AutoLISP en option** : l'outil `run_lisp` attend le réglage *Allow Lisp*, éteint à l'installation, dans le menu de la palette.
 - **Une requête unique** en Lisp (`Agl:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
 - **Des extensions** : un programme Lisp ou .NET s'annonce avec `(Agl:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
@@ -45,6 +47,17 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 | Commande | Rôle |
 |---|---|
 | `AGLBASSISTANT` | Ouvre la palette |
+| `AGLBAUTO` | Active ou désactive le mode auto |
+| `AGLBAUTOPLAN` | Active ou désactive le mode auto avec plan |
+| `AGLBFIXSELECTION` | Demande de corriger les erreurs de dessin de la sélection |
+| `AGLBDESCRIBE` | Demande ce que sont les objets sélectionnés |
+| `AGLBFIXTEXT` | Demande de corriger l'orthographe des textes sélectionnés |
+| `AGLBTRANSLATE` | Demande de traduire les textes sélectionnés entre le français et l'anglais |
+| `AGLBALIGN` | Demande de redresser et d'aligner la sélection |
+| `AGLBDIMENSION` | Demande de coter la sélection |
+| `AGLBCOUNTBLOCKS` | Demande de compter les blocs de la sélection ou du dessin |
+| `AGLBCLEANLAYERS` | Demande de nettoyer les calques |
+| `AGLBCHECKDRAWING` | Demande de vérifier les problèmes courants du dessin |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
 | `AGLBHELP` | Ouvre l'aide |
 
