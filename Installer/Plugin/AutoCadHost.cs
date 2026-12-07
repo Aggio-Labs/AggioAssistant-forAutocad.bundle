@@ -143,6 +143,7 @@ namespace AggioLabs.Assistant.AutoCAD
                 Set = on =>
                 {
                     Settings.AllowLisp = on;
+                    SettingsWindow.RefreshOpen();
                     Say(on ? "\nAllow Lisp on: the Assistant may run AutoLISP, each code approved in its palette." : "\nAllow Lisp off.");
                 },
             },
@@ -168,6 +169,7 @@ namespace AggioLabs.Assistant.AutoCAD
                 Set = on =>
                 {
                     Settings.AutoLisp = on;
+                    SettingsWindow.RefreshOpen();
                     Say(on ? "\nAuto Lisp on: in the Auto mode, AutoLISP runs without asking (with Allow Lisp on)." : "\nAuto Lisp off: AutoLISP is asked each time.");
                 },
             },

@@ -58,6 +58,7 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 | `AGLBCOUNTBLOCKS` | Asks to count the blocks of the selection or of the drawing |
 | `AGLBCLEANLAYERS` | Asks to clean up the layers |
 | `AGLBCHECKDRAWING` | Asks to check the drawing for common problems |
+| `AGLBSETTINGS` | Shows every setting of the Assistant in one window |
 | `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
 | `AGLBHELP` | Opens the help |
 

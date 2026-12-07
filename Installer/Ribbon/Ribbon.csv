@@ -2,6 +2,7 @@ Panel;Command;Name;Description;Icon;Size
 Assistant;AGLBASSISTANT;AggioAssistant;Opens the palette of AggioAssistant: ask Claude about AutoCAD, AutoLISP or the drawing.;Assistant;Large
 Assistant;AGLBAUTO;Auto Mode;Turns the Auto mode on or off: the changes and the AutoCAD commands of the Assistant go through without asking, each one said on the command line and undone by one U.;Auto;Large
 Assistant;AGLBAUTOPLAN;Auto with Plan;Turns the Auto mode with plan on or off: the Assistant shows its plan first, and once you approve it, its changes go through without asking until its answer ends.;AutoPlan;Large
+Assistant;AGLBSETTINGS;Settings;Every setting of AggioAssistant in one window: the Auto mode, Auto Lisp and Allow Lisp.;Settings;Large
 Assistant;AGLBINFO;Info;The version of AggioAssistant, Claude Code and whether you are signed in, and whether a new version is out.;Info;Large
 Selection;AGLBFIXSELECTION;Fix Selection;Asks the Assistant to check the selected objects for drafting errors and fix them.;FixSelection;Large
 Selection;AGLBDESCRIBE;Describe;Asks the Assistant what the selected objects are, their layers, sizes and anything unusual.;Describe;Large

@@ -34,7 +34,9 @@
 //               Claude first gives its plan to propose_plan, approved on one card; the changes
 //               of that request then go through, until its answer ends (Auto.Armed). AutoLISP
 //               goes through too only when Auto Lisp is on as well (Settings.AutoLisp, in the
-//               menu of the palette, with Allow Lisp).
+//               menu of the palette, with Allow Lisp). The mode is also chosen on top of
+//               the palette, and AGLBSETTINGS shows every setting in one window
+//               (SettingsWindow.cs).
 //
 // A new quick action is a row of Actions, a command below, a row of Installer/Ribbon/Ribbon.csv
 // and of each Ribbon.<code>.csv, and its icon.
@@ -135,6 +137,13 @@ namespace AggioLabs.Assistant.AutoCAD
         [CommandMethod("AGLBAUTO")]
         public void AutoCommand() => Auto.Set(Settings.AutoMode == 1 ? 0 : 1);
 
+        [CommandMethod("AGLBSETTINGS")]
+        public void SettingsCommand()
+        {
+            try { SettingsWindow.Open(); }
+            catch (System.Exception e) { Bridge.Say("\n--> Unable to show the settings: " + e.Message); }
+        }
+
         [CommandMethod("AGLBAUTOPLAN")]
         public void AutoPlanCommand() => Auto.Set(Settings.AutoMode == 2 ? 0 : 2);
 
@@ -199,7 +208,7 @@ namespace AggioLabs.Assistant.AutoCAD
         {
             Settings.AutoMode = mode;
             _armed = false;
-            Palette.Title();
+            Palette.Refresh();
             string lisp = Settings.AutoLisp ? "." : " (AutoLISP is still asked).";
             Bridge.Say(mode == 1
                 ? "\nAggioAssistant Auto mode on: its changes go through without asking, each one said here and undone by one U" + lisp

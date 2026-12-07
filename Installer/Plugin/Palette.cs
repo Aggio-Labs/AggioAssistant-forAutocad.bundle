@@ -33,6 +33,7 @@ namespace AggioLabs.Assistant.AutoCAD
     {
         static PaletteSet _ps;
         static ChatView _view;
+        static ModeBar _bar;
         static readonly Guid Id = new Guid("d7fce523-5001-486b-8ff1-d92dc0d3bc3b");
 
         public static void Show(string docs)
@@ -47,16 +48,24 @@ namespace AggioLabs.Assistant.AutoCAD
                     DockEnabled = DockSides.Left | DockSides.Right | DockSides.None,
                     KeepFocus = true,
                 };
-                _ps.AddVisual("AggioAssistant", _view);
-                Title();
+                // the mode on top (SettingsWindow.cs), then the conversation of the core
+                _bar = new ModeBar();
+                var root = new System.Windows.Controls.DockPanel();
+                System.Windows.Controls.DockPanel.SetDock(_bar, System.Windows.Controls.Dock.Top);
+                root.Children.Add(_bar);
+                root.Children.Add(_view);
+                root.SetResourceReference(System.Windows.Controls.Panel.BackgroundProperty, "Dyl.Back");
+                _ps.AddVisual("AggioAssistant", root);
+                Refresh();
                 _view.Chat.TurnEnd += (err, login) => Auto.Disarm();
                 AcApp.SystemVariableChanged += (s, e) =>
                 {
-                    if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) _view.SetTheme(Dark());
+                    if (string.Equals(e.Name, "COLORTHEME", StringComparison.OrdinalIgnoreCase)) { _view.SetTheme(Dark()); Look.Apply(_bar, Dark()); }
                 };
             }
             if (!string.IsNullOrEmpty(docs)) AutoCadHost.Docs = docs;
             _view.SetTheme(Dark());
+            Look.Apply(_bar, Dark());
             _ps.Visible = true;
             _view.Check(false);
         }
@@ -75,10 +84,13 @@ namespace AggioLabs.Assistant.AutoCAD
             if (!v.Chat.Busy) typeof(ChatView).GetMethod("Send", F, null, Type.EmptyTypes, null)?.Invoke(v, null);
         }
 
-        // The title of the palette: AggioAssistant, and Auto while the Auto mode is on, so that
-        // it is always seen.
-        public static void Title()
+        // The mode shown again where it is seen: the title of the palette (AggioAssistant, and
+        // Auto while the Auto mode is on, so that it is always seen), its mode bar, the
+        // Settings window.
+        public static void Refresh()
         {
+            try { _bar?.Refresh(); } catch { }
+            SettingsWindow.RefreshOpen();
             try { if (_ps != null) _ps.Name = Settings.AutoMode == 1 ? "AggioAssistant - Auto" : Settings.AutoMode == 2 ? "AggioAssistant - Auto with plan" : "AggioAssistant"; }
             catch { }
         }

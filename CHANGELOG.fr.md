@@ -12,7 +12,7 @@ Sélectionnez des objets et cliquez sur un bouton : *Corriger la sélection*, *D
 
 ### Nouveau : le mode auto
 
-Fatigué de cliquer sur *Allow* ? Activez *Mode auto* dans le ruban : les changements de l'Assistant passent sans demander, chacun écrit sur la ligne de commande et toujours annulé d'un `U`. *Auto avec plan* vous montre d'abord tout le plan, sur une carte, puis l'exécute. L'AutoLISP est toujours demandé, sauf si vous activez aussi *Auto Lisp* dans le menu de la palette.
+Fatigué de cliquer sur *Allow* ? Activez *Mode auto* dans le ruban : les changements de l'Assistant passent sans demander, chacun écrit sur la ligne de commande et toujours annulé d'un `U`. *Auto avec plan* vous montre d'abord tout le plan, sur une carte, puis l'exécute. L'AutoLISP est toujours demandé, sauf si vous activez aussi *Auto Lisp*. Choisissez le mode en haut de la palette, ou dans la nouvelle fenêtre *Réglages* (un bouton du ruban), qui réunit tous les réglages de l'Assistant.
 
 ### Un onglet à lui
 

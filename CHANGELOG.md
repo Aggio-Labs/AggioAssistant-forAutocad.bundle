@@ -12,7 +12,7 @@ Select objects and click one button: *Fix Selection*, *Describe*, *Fix Texts*, *
 
 ### New: Auto mode
 
-Tired of clicking *Allow*? Turn on *Auto Mode* on the ribbon: the Assistant's changes go through without asking, each one written on the command line and still undone with one `U`. *Auto with Plan* shows you the whole plan first, on one card, then does it. AutoLISP is still asked unless you also turn on *Auto Lisp* in the palette menu.
+Tired of clicking *Allow*? Turn on *Auto Mode* on the ribbon: the Assistant's changes go through without asking, each one written on the command line and still undone with one `U`. *Auto with Plan* shows you the whole plan first, on one card, then does it. AutoLISP is still asked unless you also turn on *Auto Lisp*. Choose the mode on top of the palette, or in the new *Settings* window (a button of the ribbon), which holds every setting of the Assistant.
 
 ### A tab of its own
 

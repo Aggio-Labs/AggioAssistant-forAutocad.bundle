@@ -58,6 +58,7 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 | `AGLBCOUNTBLOCKS` | Demande de compter les blocs de la sélection ou du dessin |
 | `AGLBCLEANLAYERS` | Demande de nettoyer les calques |
 | `AGLBCHECKDRAWING` | Demande de vérifier les problèmes courants du dessin |
+| `AGLBSETTINGS` | Montre tous les réglages de l'Assistant dans une fenêtre |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
 | `AGLBHELP` | Ouvre l'aide |
 
