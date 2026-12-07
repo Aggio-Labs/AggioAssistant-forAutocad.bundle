@@ -46,6 +46,7 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 |---|---|
 | `AGLBASSISTANT` | Ouvre la palette |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
+| `AGLBBUBBLES` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |
 | `AGLBHELP` | Ouvre l'aide |
 
 Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.

@@ -10,6 +10,10 @@ Ce que chaque version d'AggioAssistant pour AutoCAD vous apporte. Une version pa
 
 AggioAssistant a son propre onglet **AggioAssistant** dans le ruban, comme DynALisp : *AggioAssistant* ouvre la palette, *Infos* dit quelle version vous avez et si Claude Code est prêt, *Aide* ouvre l'aide. Dans un AutoCAD en français, l'onglet est en français.
 
+### Nouveau : l'organigramme à bulles
+
+*Organigramme à bulles*, dans le groupe *Conception* de l'onglet (ou `AGLBBUBBLES`), ouvre l'organigramme à bulles d'Aggio Labs dans votre navigateur : dessinez le programme d'un bâtiment, ses pièces et leurs liens, et voyez le plan schématique de chaque étage sur son terrain.
+
 L'aide est aussi sur le web : [Guide de l'utilisateur d'AggioAssistant pour AutoCAD](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html).
 
 ## 1.0.0

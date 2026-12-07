@@ -1,4 +1,5 @@
 Panel;Command;Name;Description;Icon;Size
 Assistant;AGLBASSISTANT;AggioAssistant;Opens the palette of AggioAssistant: ask Claude about AutoCAD, AutoLISP or the drawing.;Assistant;Large
 Assistant;AGLBINFO;Info;The version of AggioAssistant, Claude Code and whether you are signed in, and whether a new version is out.;Info;Large
+Design;AGLBBUBBLES;Bubble Diagram;Opens the bubble diagram of Aggio Labs in the browser: the programme of a building, its rooms and their links, and the schematic plan made from them.;Bubbles;Large
 Help;AGLBHELP;Help;Opens the help of AggioAssistant for AutoCAD.;Help;Large
