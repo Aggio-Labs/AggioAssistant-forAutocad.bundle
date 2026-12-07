@@ -55,6 +55,9 @@
   <ItemGroup>
     <None Remove="Prompt.txt" />
     <EmbeddedResource Include="Prompt.txt" LogicalName="AggioLabs.Assistant.AutoCAD.Prompt.txt" />
+    <!-- The icons of the Run button that the plug-in puts on the ribbon (MyRibbon.cs): -->
+    <EmbeddedResource Include="..\Ribbon\icons\Run_16.png" LogicalName="AggioLabs.Assistant.AutoCAD.Run_16.png" />
+    <EmbeddedResource Include="..\Ribbon\icons\Run_32.png" LogicalName="AggioLabs.Assistant.AutoCAD.Run_32.png" />
   </ItemGroup>
 
   <ItemGroup>

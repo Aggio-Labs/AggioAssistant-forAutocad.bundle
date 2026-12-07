@@ -4,11 +4,13 @@ Panel:Assistant;Assistant;
 Panel:Selection;Sélection;
 Panel:Drawing;Dessin;
 Panel:Design;Conception;
+Panel:My Commands;Mes commandes;
 Panel:Help;Aide;
 AGLBASSISTANT;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
 AGLBINFO;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
 AGLBHELP;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.
 AGLBSETTINGS;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
+AGLBMYCOMMANDS;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
 AGLBFIXSELECTION;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
 AGLBDESCRIBE;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
 AGLBFIXTEXT;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.

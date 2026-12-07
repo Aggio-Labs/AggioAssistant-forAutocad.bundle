@@ -4,6 +4,7 @@ RBN_AGLB_PANEL_ASSISTANT;Assistant;Assistant;
 RBN_AGLB_PANEL_SELECTION;Selection;Sélection;
 RBN_AGLB_PANEL_DRAWING;Drawing;Dessin;
 RBN_AGLB_PANEL_DESIGN;Design;Conception;
+RBN_AGLB_PANEL_MYCOMMANDS;My Commands;Mes commandes;
 RBN_AGLB_PANEL_HELP;Help;Aide;
 RBN_AGLB_CMD_AGLBASSISTANT;AggioAssistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
 RBN_AGLB_CMD_AGLBSETTINGS;Settings;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
@@ -18,4 +19,5 @@ RBN_AGLB_CMD_AGLBCOUNTBLOCKS;Count Blocks;Compter les blocs;Demande à l'Assista
 RBN_AGLB_CMD_AGLBCLEANLAYERS;Clean Layers;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
 RBN_AGLB_CMD_AGLBCHECKDRAWING;Check Drawing;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
 RBN_AGLB_CMD_AGLBBUBBLES;Bubble Diagram;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.
+RBN_AGLB_CMD_AGLBMYCOMMANDS;Edit;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
 RBN_AGLB_CMD_AGLBHELP;Help;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.

@@ -61,11 +61,13 @@ namespace AggioLabs.Assistant.AutoCAD
             var l = new List<ToolSpec>(AggioLabs.Assistant.AutoCAD.Tools.List());
             l.AddRange(Extensions.Tools());
             l.Add(Auto.Spec());
+            l.Add(Project.Spec());
             return l;
         }
 
         public object Call(string name, Dictionary<string, object> args, string useId) =>
             name == Auto.PlanTool ? Auto.Run(useId) :
+            name == Project.Tool ? Project.Info() :
             Extensions.Has(name) ? Extensions.Call(name, args, useId) : AggioLabs.Assistant.AutoCAD.Tools.Call(name, args, useId);
 
         public string Refuse(string tool) =>

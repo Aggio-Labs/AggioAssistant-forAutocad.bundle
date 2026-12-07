@@ -10,6 +10,10 @@ Ce que chaque version d'AggioAssistant pour AutoCAD vous apporte. Une version pa
 
 Sélectionnez des objets et cliquez sur un bouton : *Corriger la sélection*, *Décrire*, *Corriger les textes*, *Traduire*, *Aligner*, *Coter*, *Compter les blocs*, *Nettoyer les calques* ou *Vérifier le dessin* pose la question à l'Assistant pour vous, sans la taper. Ils sont dans les groupes *Sélection* et *Dessin* de l'onglet *AggioAssistant*.
 
+### Nouveau : Mes commandes
+
+Écrivez vos propres demandes une fois et exécutez-les en un clic. *Modifier* dans le groupe *Mes commandes* les enregistre sous un nom ; choisissez-en une dans la liste à côté, puis *Exécuter* sur la sélection, ou par sa flèche sur l'espace courant, tout le dessin ou le projet (le jeu de feuilles et les dessins ouverts).
+
 ### Nouveau : le mode auto
 
 Fatigué de cliquer sur *Allow* ? Choisissez *Auto* dans la liste *Mode* en haut de la palette : les changements de l'Assistant passent sans demander, chacun écrit sur la ligne de commande et toujours annulé d'un `U`. *Auto avec plan* vous montre d'abord tout le plan, sur une carte, puis l'exécute. L'AutoLISP est toujours demandé, sauf si vous activez aussi *Auto Lisp*. Choisissez le mode en haut de la palette, ou dans la nouvelle fenêtre *Réglages* (un bouton du ruban), qui réunit tous les réglages de l'Assistant.

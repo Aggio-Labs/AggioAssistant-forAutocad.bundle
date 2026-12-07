@@ -35,6 +35,7 @@ As [DynALisp](https://github.com/samagior/DynALisp.bundle), the plug-in is split
 - **Free reads** of the drawing: drawing information, the list and details of objects (with the extended data of every application), the selection.
 - **Approved writes**: every change goes through an approval card in the palette and is undone with a single `U`. No write while a command is running.
 - **Quick actions**: ribbon buttons that ask the Assistant a question that comes back often about the selection or the drawing (fix, describe, correct or translate texts, align, dimension, count blocks, clean layers, check the drawing).
+- **My Commands**: the user writes and saves their own requests, picks one in a list of the ribbon and runs it on the selection, the current space, the drawing or the project (sheet set and open drawings, read by `project_info`).
 - **Auto mode**, opt-in: the changes and AutoCAD commands go through without a card, each one said on the command line and undone by one `U`; *Auto with plan* asks the plan of the request first, on one card. AutoLISP stays asked unless *Auto Lisp* is on too.
 - **Optional AutoLISP**: the `run_lisp` tool waits for the *Allow Lisp* setting, off on installation, in the palette menu.
 - **A single request** in Lisp (`Agl:Run`), used by other programs such as DynALisp's Text Fix.
@@ -59,6 +60,7 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 | `AGLBCLEANLAYERS` | Asks to clean up the layers |
 | `AGLBCHECKDRAWING` | Asks to check the drawing for common problems |
 | `AGLBSETTINGS` | Shows every setting of the Assistant in one window |
+| `AGLBMYCOMMANDS` | Writes, saves and runs your own requests |
 | `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
 | `AGLBBUBBLES` | Opens the bubble diagram of Aggio Labs in the browser |
 | `AGLBHELP` | Opens the help |

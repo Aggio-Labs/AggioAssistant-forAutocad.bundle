@@ -156,7 +156,7 @@ namespace AggioLabs.Assistant.AutoCAD
             {
                 if (a.Needs != Needs.Nothing)
                 {
-                    var ids = Picked(doc.Editor, a);
+                    var ids = Picked(doc.Editor, a.Select, a.Needs == Needs.Selection);
                     if (ids == null && a.Needs == Needs.Selection) return;
                     Selection.Set(doc, ids);
                 }
@@ -168,12 +168,12 @@ namespace AggioLabs.Assistant.AutoCAD
 
         // The objects selected before the command, else those the user selects now (nothing
         // asked for an action that can take the whole drawing); null when none.
-        static ObjectId[] Picked(Editor ed, Action a)
+        internal static ObjectId[] Picked(Editor ed, string select, bool required)
         {
             var r = ed.SelectImplied();
             if (r.Status == PromptStatus.OK && r.Value != null && r.Value.Count > 0) return r.Value.GetObjectIds();
-            if (a.Needs != Needs.Selection) return null;
-            var o = new PromptSelectionOptions { MessageForAdding = "\n" + a.Select + ": " };
+            if (!required) return null;
+            var o = new PromptSelectionOptions { MessageForAdding = "\n" + select + ": " };
             r = ed.GetSelection(o);
             if (r.Status != PromptStatus.OK || r.Value == null || r.Value.Count == 0) return null;
             var ids = r.Value.GetObjectIds();
