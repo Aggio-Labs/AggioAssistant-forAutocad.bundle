@@ -7,6 +7,7 @@ RBN_AGLB_PANEL_HELP;Help;Aide;
 RBN_AGLB_CMD_AGLBASSISTANT;AggioAssistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
 RBN_AGLB_CMD_AGLBAUTO;Auto Mode;Mode auto;Active ou désactive le mode automatique : les changements et les commandes AutoCAD de l'Assistant passent sans demander, chacun dit sur la ligne de commande et annulé d'un U.
 RBN_AGLB_CMD_AGLBAUTOPLAN;Auto with Plan;Auto avec plan;Active ou désactive le mode automatique avec plan : l'Assistant montre d'abord son plan, puis, une fois approuvé, ses changements passent sans demander jusqu'à la fin de sa réponse.
+RBN_AGLB_CMD_AGLBSETTINGS;Settings;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
 RBN_AGLB_CMD_AGLBINFO;Info;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
 RBN_AGLB_CMD_AGLBFIXSELECTION;Fix Selection;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
 RBN_AGLB_CMD_AGLBDESCRIBE;Describe;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
