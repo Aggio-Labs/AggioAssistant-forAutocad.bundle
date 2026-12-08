@@ -60,25 +60,38 @@ namespace AggioLabs.Assistant.AutoCAD
         {
             var l = new List<ToolSpec>(AggioLabs.Assistant.AutoCAD.Tools.List());
             l.AddRange(Extensions.Tools());
+            l.Add(Auto.Spec());
+            l.Add(Project.Spec());
             return l;
         }
 
         public object Call(string name, Dictionary<string, object> args, string useId) =>
+            name == Auto.PlanTool ? Auto.Run(useId) :
+            name == Project.Tool ? Project.Info() :
             Extensions.Has(name) ? Extensions.Call(name, args, useId) : AggioLabs.Assistant.AutoCAD.Tools.Call(name, args, useId);
 
         public string Refuse(string tool) =>
+            tool == Auto.PlanTool ? Auto.Refuse() :
             tool == "run_lisp" && !Settings.AllowLisp
                 ? "Allow Lisp is off in the menu of the Assistant palette: the Assistant does not run AutoLISP. Tell the user, who can turn it on; do not try another way."
                 : null;
 
         public Card Summary(string tool, Dictionary<string, object> input) =>
+            tool == Auto.PlanTool ? Auto.Summary(input) :
             Extensions.Has(tool)
                 ? Extensions.Summary(tool, input)
                 : Host.Read((doc, tr) => AggioLabs.Assistant.AutoCAD.Tools.Summary(tool, input, doc, tr));
 
         public object Target() => Host.OnMain(() => Host.Doc());
 
-        public string Ask(Card c) => Palette.Ask(c);
+        // The card of a change, or nothing in the Auto mode (QuickActions.cs): the change is
+        // only said on the command line.
+        public string Ask(Card c)
+        {
+            if (c.Tool == Auto.PlanTool || !Auto.Allows(c.Tool)) return Palette.Ask(c);
+            Say("\nAggioAssistant (Auto): " + (string.IsNullOrEmpty(c.Title) ? c.Tool : c.Title) + (string.IsNullOrEmpty(c.Where) ? "" : " - " + c.Where));
+            return "allow";
+        }
 
         // The instructions of the Assistant in AutoCAD, then those of the extensions.
         public string Prompt()
@@ -132,7 +145,34 @@ namespace AggioLabs.Assistant.AutoCAD
                 Set = on =>
                 {
                     Settings.AllowLisp = on;
+                    SettingsWindow.RefreshOpen();
                     Say(on ? "\nAllow Lisp on: the Assistant may run AutoLISP, each code approved in its palette." : "\nAllow Lisp off.");
+                },
+            },
+            new Toggle
+            {
+                Label = "Auto mode",
+                Note = "The changes and the AutoCAD commands go through without asking, each one said on the command line and undone by one U.",
+                Get = () => Settings.AutoMode == 1,
+                Set = on => Auto.Set(on ? 1 : 0),
+            },
+            new Toggle
+            {
+                Label = "Auto mode with plan",
+                Note = "The Assistant shows its plan first; once you approve it, its changes go through without asking until its answer ends.",
+                Get = () => Settings.AutoMode == 2,
+                Set = on => Auto.Set(on ? 2 : 0),
+            },
+            new Toggle
+            {
+                Label = "Auto Lisp",
+                Note = "In the Auto mode, AutoLISP goes through without asking too (with Allow Lisp on).",
+                Get = () => Settings.AutoLisp,
+                Set = on =>
+                {
+                    Settings.AutoLisp = on;
+                    SettingsWindow.RefreshOpen();
+                    Say(on ? "\nAuto Lisp on: in the Auto mode, AutoLISP runs without asking (with Allow Lisp on)." : "\nAuto Lisp off: AutoLISP is asked each time.");
                 },
             },
         };

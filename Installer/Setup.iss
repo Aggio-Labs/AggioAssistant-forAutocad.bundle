@@ -1,4 +1,4 @@
-﻿; Setup.iss - the setup of Aggio Assistant for AutoCAD (Inno Setup 6)
+﻿; Setup.iss - the setup of AggioAssistant for AutoCAD (Inno Setup 6)
 ; Copyright (C) 2026  Samuel Martineau
 ;
 ; This program is free software: you can redistribute it and/or modify
@@ -22,7 +22,8 @@
 ;   /DOutDir=...\Releases       where the setup goes
 ;
 ; Install: for the current user only (no admin rights), into the plug-ins folder of
-; AutoCAD, as AggioLabs.Assistant.AutoCAD.bundle, never over a git clone (updated with git pull). An update removes the Contents folder before
+; AutoCAD, as AggioAssistant-forAutocad.bundle (the name of its repository), never over a git clone (updated with git pull);
+; the folder of the versions before, AggioLabs.Assistant.AutoCAD.bundle, is removed. An update removes the Contents folder before
 ; copying the new one (a file removed from the plug-in is not loaded any more). It waits for
 ; AutoCAD to close: silent (/VERYSILENT), in the background; otherwise it asks.
 ;
@@ -40,31 +41,32 @@
 ; Its own AppId, never the ProductCode of DynALisp nor of its PackageContents.xml: Windows
 ; tells the versions of this setup apart by it, and an update of one never replaces the other.
 AppId={{7015460A-5832-45E7-B6CE-96A7C140671A}
-AppName=Aggio Assistant for AutoCAD
+AppName=AggioAssistant for AutoCAD
 AppVersion={#AppVersion}
-AppVerName=Aggio Assistant for AutoCAD {#AppVersion}
+AppVerName=AggioAssistant for AutoCAD {#AppVersion}
 AppPublisher=Aggio Labs
 AppPublisherURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad
 AppSupportURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/issues
 AppUpdatesURL=https://github.com/Aggio-Labs/AggioAssistant-forAutocad/releases
 AppCopyright=Copyright (C) 2026 Samuel Martineau, GNU General Public License v3
-DefaultDirName={userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle
+DefaultDirName={userappdata}\Autodesk\ApplicationPlugins\AggioAssistant-forAutocad.bundle
+UsePreviousAppDir=no
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 LicenseFile={#LicenseFile}
 OutputDir={#OutDir}
-OutputBaseFilename=AggioLabsAssistant-AutoCAD-Setup-{#AppVersion}
+OutputBaseFilename=AggioAssistant-forAutocad-Setup-{#AppVersion}
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallFilesDir={app}\Uninstall
-UninstallDisplayName=Aggio Assistant for AutoCAD {#AppVersion}
+UninstallDisplayName=AggioAssistant for AutoCAD {#AppVersion}
 ; AutoCAD is waited for by the code below: the Restart Manager would close it (and the
 ; drawings open) in a silent update.
 CloseApplications=no
 RestartApplications=no
-SetupMutex=AggioLabsAssistantAutoCADSetup
+SetupMutex=AggioAssistantforAutocadSetup
 SetupLogging=yes
 ShowLanguageDialog=auto
 
@@ -73,26 +75,28 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 
 [CustomMessages]
-en.NeedsAcad=Aggio Assistant for AutoCAD needs AutoCAD 2025 or later, and none was found on this computer.
-fr.NeedsAcad=Aggio Assistant pour AutoCAD demande AutoCAD 2025 ou plus récent, et aucun n'a été trouvé sur cet ordinateur.
-en.CloseAcad=Close AutoCAD (every AutoCAD window) to install Aggio Assistant, then click OK.
-fr.CloseAcad=Fermez AutoCAD (toutes ses fenêtres) pour installer Aggio Assistant, puis cliquez sur OK.
+en.NeedsAcad=AggioAssistant for AutoCAD needs AutoCAD 2025 or later, and none was found on this computer.
+fr.NeedsAcad=AggioAssistant pour AutoCAD demande AutoCAD 2025 ou plus récent, et aucun n'a été trouvé sur cet ordinateur.
+en.CloseAcad=Close AutoCAD (every AutoCAD window) to install AggioAssistant, then click OK.
+fr.CloseAcad=Fermez AutoCAD (toutes ses fenêtres) pour installer AggioAssistant, puis cliquez sur OK.
 en.CloseAcadAgain=Close AutoCAD, then run the setup again.
 fr.CloseAcadAgain=Fermez AutoCAD, puis relancez l'installation.
-en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall Aggio Assistant, then click OK.
-fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller Aggio Assistant, puis cliquez sur OK.
-en.GitClone=This Aggio Assistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
-fr.GitClone=Ce dossier d'Aggio Assistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
-en.Finished=Aggio Assistant is installed. Start AutoCAD and click Aggio Assistant on the Aggio Assistant tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
-fr.Finished=Aggio Assistant est installé. Démarrez AutoCAD et cliquez sur Aggio Assistant dans l'onglet Aggio Assistant, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
+en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall AggioAssistant, then click OK.
+fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller AggioAssistant, puis cliquez sur OK.
+en.GitClone=This AggioAssistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
+fr.GitClone=Ce dossier d'AggioAssistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
+en.Finished=AggioAssistant is installed. Start AutoCAD and click AggioAssistant on the AggioAssistant tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
+fr.Finished=AggioAssistant est installé. Démarrez AutoCAD et cliquez sur AggioAssistant dans l'onglet AggioAssistant, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
 [Messages]
-en.FinishedLabel=Aggio Assistant is installed.
-fr.FinishedLabel=Aggio Assistant est installé.
+en.FinishedLabel=AggioAssistant is installed.
+fr.FinishedLabel=AggioAssistant est installé.
 
 [InstallDelete]
 ; The shipped folder, removed before the new one is copied (files removed from the plug-in):
 Type: filesandordirs; Name: "{app}\Contents"
+; The folder of the versions before 1.1 (never a git clone: PrepareToInstall refuses one):
+Type: filesandordirs; Name: "{userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
 
 [Files]
 Source: "{#StageDir}\PackageContents.xml"; DestDir: "{app}"; Flags: ignoreversion
@@ -105,6 +109,7 @@ Type: filesandordirs; Name: "{app}"
 const
   AcadKey = 'Software\Autodesk\AutoCAD';
   Workspace = '{localappdata}\AggioLabs\Assistant\AutoCAD';
+  OldDir = '{userappdata}\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle';
 
 // T when an AutoCAD (acad.exe: AutoCAD and its verticals) is running:
 function AcadRunning(): Boolean;
@@ -153,6 +158,12 @@ begin
   if DirExists(ExpandConstant('{app}\.git')) then
   begin
     Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant('{app}')]);
+    Exit;
+  end;
+  // Nor over a clone made under the former name of the folder, removed by [InstallDelete]:
+  if DirExists(ExpandConstant(OldDir + '\.git')) then
+  begin
+    Result := FmtMessage(CustomMessage('GitClone'), [ExpandConstant(OldDir)]);
     Exit;
   end;
   while AcadRunning() do

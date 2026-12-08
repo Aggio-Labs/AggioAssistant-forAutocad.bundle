@@ -1,10 +1,11 @@
 # The sources the DLLs and the CUIx are built from keep LF on every computer, so that CI on
-# Windows and a build on Linux or macOS make the same files (Prompt.txt is in the DLL, the parts
-# of the ribbon in the CUIx).
+# Windows and a build on Linux or macOS make the same files (Prompt.txt is in the DLL). The parts
+# of the ribbon (*.cui, CRLF as AutoCAD writes them) are kept byte for byte, never converted:
+# converted, they showed as changed in every clone on Windows and blocked git checkout.
 *.cs text eol=lf
 *.csproj text eol=lf
 *.txt text eol=lf
-*.cui text eol=lf
+*.cui -text
 *.csv text eol=lf
 *.py text eol=lf
 *.lsp text eol=lf

@@ -1,4 +1,16 @@
 Panel;Command;Name;Description;Icon;Size
-Assistant;AGLBASSISTANT;Aggio Assistant;Opens the palette of Aggio Assistant: ask Claude about AutoCAD, AutoLISP or the drawing.;Assistant;Large
-Assistant;AGLBINFO;Info;The version of Aggio Assistant, Claude Code and whether you are signed in, and whether a new version is out.;Info;Large
-Help;AGLBHELP;Help;Opens the help of Aggio Assistant for AutoCAD.;Help;Large
+Assistant;AGLBASSISTANT;AggioAssistant;Opens the palette of AggioAssistant: ask Claude about AutoCAD, AutoLISP or the drawing.;Assistant;Large
+Assistant;AGLBSETTINGS;Settings;Every setting of AggioAssistant in one window: the Auto mode, Auto Lisp and Allow Lisp.;Settings;Large
+Assistant;AGLBINFO;Info;The version of AggioAssistant, Claude Code and whether you are signed in, and whether a new version is out.;Info;Large
+Selection;AGLBFIXSELECTION;Fix Selection;Asks the Assistant to check the selected objects for drafting errors and fix them.;FixSelection;Large
+Selection;AGLBDESCRIBE;Describe;Asks the Assistant what the selected objects are, their layers, sizes and anything unusual.;Describe;Large
+Selection;AGLBFIXTEXT;Fix Texts;Asks the Assistant to correct the spelling and grammar of the selected texts.;FixText;Large
+Selection;AGLBTRANSLATE;Translate;Asks the Assistant to translate the selected texts between English and French.;Translate;Large
+Selection;AGLBALIGN;Align;Asks the Assistant to straighten and line up the selected objects.;Align;Large
+Selection;AGLBDIMENSION;Dimension;Asks the Assistant to add the main dimensions of the selected objects.;Dimension;Large
+Drawing;AGLBCOUNTBLOCKS;Count Blocks;Asks the Assistant to count the blocks of the selection, or of the drawing, by name.;CountBlocks;Large
+Drawing;AGLBCLEANLAYERS;Clean Layers;Asks the Assistant to find the unused layers and the objects on the wrong layer, and clean them up.;CleanLayers;Large
+Drawing;AGLBCHECKDRAWING;Check Drawing;Asks the Assistant to check the drawing for common problems and how to fix each one.;CheckDrawing;Large
+Design;AGLBBUBBLES;Bubble Diagram;Opens the bubble diagram of Aggio Labs in the browser: the programme of a building, its rooms and their links, and the schematic plan made from them.;Bubbles;Large
+My Commands;AGLBMYCOMMANDS;Edit;Write and save your own requests to the Assistant, then choose one in the list beside it and run it on the selection, the current space, the drawing or the project.;MyCommands;Large
+Help;AGLBHELP;Help;Opens the help of AggioAssistant for AutoCAD.;Help;Large

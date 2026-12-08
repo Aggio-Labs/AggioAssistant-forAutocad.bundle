@@ -1,4 +1,4 @@
-# docs.yml - publish the docs website of Aggio Assistant for AutoCAD
+# docs.yml - publish the docs website of AggioAssistant for AutoCAD
 # Copyright (C) 2026  Samuel Martineau, GNU General Public License v3
 #
 # On every push to main that changes the docs, builds the website (Installer/Docs/BuildSite.py)

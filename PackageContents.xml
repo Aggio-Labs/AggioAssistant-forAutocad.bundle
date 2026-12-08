@@ -3,7 +3,7 @@
     SchemaVersion="1.0"
     AutodeskProduct="AutoCAD"
     ProductType="Application"
-    Name="Aggio Assistant for AutoCAD"
+    Name="AggioAssistant for AutoCAD"
     AppVersion="1.0.0"
     Description="Ask Claude about AutoCAD, AutoLISP and the drawing, in a palette: it reads the drawing, and changes it once you approve each change."
     Author="Aggio Labs"
@@ -13,7 +13,7 @@
     SupportedLocales="Enu|Fra"
 >
 
-    <!-- Aggio Assistant for AutoCAD (AggioLabs.Assistant.AutoCAD.bundle): runs in AutoCAD
+    <!-- AggioAssistant for AutoCAD (AggioAssistant-forAutocad.bundle): runs in AutoCAD
          2025 and later, and in its verticals (Platform AutoCAD*). Its ProductCode and
          UpgradeCode are its own, never those of DynALisp, so that neither passes for an update
          of the other. The plug-in is one project built twice, a component each, with its core
@@ -28,7 +28,7 @@
     />
 
     <!-- The plug-in: its palette (AGLBASSISTANT), the requests of other programs
-         ((AggioLabs:Run ...)) and the tools of the drawing. Loaded at startup: its Lisp
+         ((Agl:Run ...)) and the tools of the drawing. Loaded at startup: its Lisp
          functions and the follow of the selection must exist before the first command, and
          its Initialize is light. -->
     <Components Description="Assistant">
@@ -39,7 +39,7 @@
             SeriesMax="R25.1"
         />
         <ComponentEntry
-            AppName="Aggio Assistant"
+            AppName="AggioAssistant"
             ModuleName="./Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll"
             LoadOnAutoCADStartup="True"
         />
@@ -52,13 +52,13 @@
             SeriesMax="R26.0"
         />
         <ComponentEntry
-            AppName="Aggio Assistant (.NET 10)"
+            AppName="AggioAssistant (.NET 10)"
             ModuleName="./Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll"
             LoadOnAutoCADStartup="True"
         />
     </Components>
 
-    <!-- Its Lisp side in each drawing (run_lisp, AggioLabs:Call): what the plug-in cannot do
+    <!-- Its Lisp side in each drawing (run_lisp, Agl:Call): what the plug-in cannot do
          in .NET. -->
     <Components Description="Assistant (Lisp)">
         <RuntimeRequirements
@@ -68,15 +68,15 @@
             SeriesMax="R26.0"
         />
         <ComponentEntry
-            AppName="Aggio Assistant (Lisp)"
-            ModuleName="./Contents/Resources/AggioLabs.Assistant.lsp"
+            AppName="AggioAssistant (Lisp)"
+            ModuleName="./Contents/Resources/AggioAssistant.lsp"
             LoadOnAutoCADStartup="True"
             PerDocument="True"
         />
     </Components>
 
-    <!-- Its tab, Aggio Assistant (Installer/Ribbon/BuildRibbon.py), menu group AGGIOLABSASSISTANT.
-         The CUIx is named after its menu group (AggioLabsAssistant.cuix): named otherwise
+    <!-- Its tab, AggioAssistant (Installer/Ribbon/BuildRibbon.py), menu group AGGIOASSISTANT.
+         The CUIx is named after its menu group (AggioAssistant.cuix): named otherwise
          (AggioLabs.Assistant.AutoCAD.cuix), AutoCAD Architecture 2027 never loaded it from
          the bundle, although it loaded by CUILOAD. -->
     <Components>
@@ -88,8 +88,8 @@
             SupportPath="./Contents/Resources"
         />
         <ComponentEntry
-            AppName="Aggio Assistant ribbon"
-            ModuleName="./Contents/Resources/AggioLabsAssistant.cuix"
+            AppName="AggioAssistant ribbon"
+            ModuleName="./Contents/Resources/AggioAssistant.cuix"
         />
     </Components>
 

@@ -2,15 +2,31 @@
 
 **English** · [Français](CHANGELOG.fr.md)
 
-What each version of Aggio Assistant for AutoCAD brings you. A version not released yet is under *Next*.
+What each version of AggioAssistant for AutoCAD brings you. A version not released yet is under *Next*.
 
 ## Next
 
+### New: Quick actions on the ribbon
+
+Select objects and click one button: *Fix Selection*, *Describe*, *Fix Texts*, *Translate*, *Align*, *Dimension*, *Count Blocks*, *Clean Layers* or *Check Drawing* asks the Assistant for you, without typing the question. They are on the *Selection* and *Drawing* panels of the *AggioAssistant* tab.
+
+### New: My Commands
+
+Write your own requests once and run them in one click. *Edit* on the *My Commands* panel saves them under a name; choose one in the list beside it, then *Run* it on the selection, or from its arrow on the current space, the whole drawing or the project (the sheet set and the drawings open).
+
+### New: Auto mode
+
+Tired of clicking *Allow*? Choose *Auto* in the *Mode* list on top of the palette: the Assistant's changes go through without asking, each one written on the command line and still undone with one `U`. *Auto with Plan* shows you the whole plan first, on one card, then does it. AutoLISP is still asked unless you also turn on *Auto Lisp*. Choose the mode on top of the palette, or in the new *Settings* window (a button of the ribbon), which holds every setting of the Assistant.
+
 ### A tab of its own
 
-Aggio Assistant has its own **Aggio Assistant** tab on the ribbon, as DynALisp has: *Aggio Assistant* opens the palette, *Info* says which version you have and whether Claude Code is ready, *Help* opens the help. In a French AutoCAD, the tab is in French.
+AggioAssistant has its own **AggioAssistant** tab on the ribbon, as DynALisp has: *AggioAssistant* opens the palette, *Info* says which version you have and whether Claude Code is ready, *Help* opens the help. In a French AutoCAD, the tab is in French.
 
-The help is also on the web: [Aggio Assistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
+### New: the bubble diagram
+
+*Bubble Diagram*, in the *Design* panel of the tab (or `AGLBBUBBLES`), opens the bubble diagram of Aggio Labs in your browser: draw the programme of a building, its rooms and their links, and see the schematic plan of each floor on its lot.
+
+The help is also on the web: [AggioAssistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
 
 ### Local models
 
@@ -18,11 +34,11 @@ Besides Claude, the palette offers models that run on your own computer, through
 
 ## 1.0.0
 
-### Aggio Assistant, on its own
+### AggioAssistant, on its own
 
 The Assistant that started in DynALisp is now a plug-in of its own, installed by its setup, with or without DynALisp. Ask Claude about AutoCAD, AutoLISP and your drawing in a palette: it reads the drawing, and changes it once you approve each change, undone with one `U`.
 
-- Its panel is on the **Add-ins** tab: *Aggio Assistant* opens the palette, *Help* its help, in English or French.
+- Its panel is on the **Add-ins** tab: *AggioAssistant* opens the palette, *Help* its help, in English or French.
 - `AGLBINFO` says whether a new version is out.
 - Your last conversation in the Assistant of DynALisp is taken up: click *Resume last chat*.
 - With DynALisp, the Assistant still knows its materials, assemblies and presets.

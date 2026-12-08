@@ -33,7 +33,7 @@ jobs:
       # published, the .csproj takes its package and this step goes.
       - name: Clone the core beside the plug-in
         shell: pwsh
-        run: git clone --depth 1 --branch feature/local-and-openai-models https://github.com/Aggio-Labs/AggioAssistant-Core ../AggioAssistant-Core
+        run: git clone --depth 1 --branch main https://github.com/Aggio-Labs/AggioAssistant-Core ../AggioAssistant-Core
       - name: Install Inno Setup
         shell: pwsh
         run: |
@@ -59,11 +59,11 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AggioLabs.Assistant.AutoCAD.bundle
+          name: AggioAssistant-forAutocad.bundle
           path: |
             PackageContents.xml
             Contents/
       - uses: actions/upload-artifact@v4
         with:
-          name: AggioLabsAssistant-AutoCAD-Setup
+          name: AggioAssistant-forAutocad-Setup
           path: Releases/*.exe

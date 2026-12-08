@@ -1,10 +1,10 @@
-# Aggio Assistant pour AutoCAD - source
+# AggioAssistant pour AutoCAD - source
 
 [English](README.md) · **Français**
 
-La source d'**Aggio Assistant pour AutoCAD**, une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur. Cette page est pour les **programmeurs et les testeurs** : comment le plug-in est fait, comment le faire tourner depuis un clone git, le construire et y contribuer.
+La source d'**AggioAssistant pour AutoCAD**, une palette d'AutoCAD qui converse avec **Claude** à propos du dessin ouvert : Claude lit le dessin, propose des changements, et chaque changement n'est appliqué qu'une fois approuvé par l'utilisateur. Cette page est pour les **programmeurs et les testeurs** : comment le plug-in est fait, comment le faire tourner depuis un clone git, le construire et y contribuer.
 
-Pour installer Aggio Assistant et s'en servir, allez sur **[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad)** (le setup et les versions) et le **[Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html)**.
+Pour installer AggioAssistant et s'en servir, allez sur **[AggioAssistant-forAutocad](https://github.com/Aggio-Labs/AggioAssistant-forAutocad)** (le setup et les versions) et le **[Guide de l'utilisateur](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html)**.
 
 ## Les dépôts
 
@@ -18,14 +18,14 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 
 ## Le faire tourner depuis un clone git
 
-1. Fermez AutoCAD. Si Aggio Assistant a été installé par son setup, désinstallez-le d'abord (**Paramètres > Applications** de Windows) : le setup ne s'installe jamais sur un clone, et un clone ne va jamais sur un setup.
-2. Clonez le dépôt dans le dossier des plug-ins d'AutoCAD, sous le nom `AggioLabs.Assistant.AutoCAD.bundle` :
+1. Fermez AutoCAD. Si AggioAssistant a été installé par son setup, désinstallez-le d'abord (**Paramètres > Applications** de Windows) : le setup ne s'installe jamais sur un clone, et un clone ne va jamais sur un setup.
+2. Clonez le dépôt dans le dossier des plug-ins d'AutoCAD, sous le nom du dépôt :
 
    ```powershell
-   git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioLabs.Assistant.AutoCAD.bundle"
+   git clone https://github.com/Aggio-Labs/AggioAssistant-forAutocad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioAssistant-forAutocad.bundle"
    ```
 
-3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger Aggio Assistant. L'onglet **Aggio Assistant** est dans le ruban.
+3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger AggioAssistant. L'onglet **AggioAssistant** est dans le ruban.
 
 **Mises à jour :** fermez AutoCAD (il garde les DLL ouvertes), `git pull`, puis redémarrez AutoCAD. Pour essayer une branche de travail : `git checkout <branche>`, puis `git pull`. Les DLL et le CUIx sont commis, donc un clone tourne sans rien construire ; `AGLBINFO` dit que le plug-in est un clone et ne cherche pas de nouvelle version.
 
@@ -34,9 +34,12 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 - **Une palette de conversation** ancrée dans AutoCAD, avec *Reprendre la dernière conversation*.
 - **Des lectures libres** du dessin : informations du dessin, liste et détail des objets (avec les données étendues de toute application), sélection.
 - **Des écritures approuvées** : chaque changement passe par une carte d'approbation dans la palette et s'annule d'un seul `U`. Aucune écriture pendant une commande en cours.
+- **Actions rapides** : des boutons du ruban qui posent à l'Assistant une question récurrente sur la sélection ou le dessin (corriger, décrire, corriger ou traduire des textes, aligner, coter, compter les blocs, nettoyer les calques, vérifier le dessin).
+- **Mes commandes** : l'utilisateur écrit et enregistre ses propres demandes, en choisit une dans une liste du ruban et l'exécute sur la sélection, l'espace courant, le dessin ou le projet (jeu de feuilles et dessins ouverts, lus par `project_info`).
+- **Mode auto**, sur demande : les changements et les commandes AutoCAD passent sans carte, chacun dit sur la ligne de commande et annulé d'un `U` ; *Auto avec plan* demande d'abord le plan de la requête, sur une carte. L'AutoLISP reste demandé sauf si *Auto Lisp* est aussi activé.
 - **AutoLISP en option** : l'outil `run_lisp` attend le réglage *Allow Lisp*, éteint à l'installation, dans le menu de la palette.
-- **Une requête unique** en Lisp (`AggioLabs:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
-- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(AggioLabs:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
+- **Une requête unique** en Lisp (`Agl:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
+- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(Agl:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
 
 Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisateur, jamais avec une clé d'API ; il n'atteint le dessin que par le serveur MCP du plug-in sur `127.0.0.1`, avec un jeton propre à chaque session. Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
 
@@ -45,7 +48,21 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 | Commande | Rôle |
 |---|---|
 | `AGLBASSISTANT` | Ouvre la palette |
+| `AGLBAUTO` | Active ou désactive le mode auto |
+| `AGLBAUTOPLAN` | Active ou désactive le mode auto avec plan |
+| `AGLBFIXSELECTION` | Demande de corriger les erreurs de dessin de la sélection |
+| `AGLBDESCRIBE` | Demande ce que sont les objets sélectionnés |
+| `AGLBFIXTEXT` | Demande de corriger l'orthographe des textes sélectionnés |
+| `AGLBTRANSLATE` | Demande de traduire les textes sélectionnés entre le français et l'anglais |
+| `AGLBALIGN` | Demande de redresser et d'aligner la sélection |
+| `AGLBDIMENSION` | Demande de coter la sélection |
+| `AGLBCOUNTBLOCKS` | Demande de compter les blocs de la sélection ou du dessin |
+| `AGLBCLEANLAYERS` | Demande de nettoyer les calques |
+| `AGLBCHECKDRAWING` | Demande de vérifier les problèmes courants du dessin |
+| `AGLBSETTINGS` | Montre tous les réglages de l'Assistant dans une fenêtre |
+| `AGLBMYCOMMANDS` | Écrit, enregistre et exécute vos propres demandes |
 | `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
+| `AGLBBUBBLES` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |
 | `AGLBHELP` | Ouvre l'aide |
 
 Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.
@@ -74,7 +91,7 @@ Les deux écrivent dans le bundle ; commettez ce qu'ils ont changé avec le chan
 
 Les conventions du dépôt sont dans [CLAUDE.md](CLAUDE.md), le fonctionnement du code dans [DevDocs/Developer.md](DevDocs/Developer.md) (en anglais), ce qu'apporte chaque version dans [Quoi de neuf](CHANGELOG.fr.md).
 
-## La famille Aggio Assistant
+## La famille AggioAssistant
 
 | Dépôt | Rôle |
 |---|---|

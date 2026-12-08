@@ -15,38 +15,40 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 // The Lisp functions of the Assistant (the prefix of the plugin of its own, AggioLabs):
-// (AggioLabs:Show docs)             shows the Assistant palette: docs, what its Open Docs
+// (Agl:Show docs)             shows the Assistant palette: docs, what its Open Docs
 //                                   button opens (nil: the docs of the Assistant). T, or nil
 //                                   when it could not be shown.
-// (AggioLabs:Run input system model schema timeout)
+// (Agl:Run input system model schema timeout)
 //                                   one request, without the palette: input, the text sent;
 //                                   system, the instructions (a text, or nil); model
 //                                   ("haiku", "sonnet"...); schema, a JSON Schema the answer
 //                                   follows (a text, or nil); timeout in seconds (nil: 120).
 //                                   (T text) or (nil error): the text of the answer, or the
 //                                   JSON of the answer that follows the schema.
-// (AggioLabs:Info)                  what the Diagnostics report: (("path" . p) ("version" . v)
+// (Agl:Info)                  what the Diagnostics report: (("path" . p) ("version" . v)
 //                                   ("loggedIn" . "1"|"0") ("authMethod" . m) ("apiKey" .
 //                                   "1"|"0") ("server" . port) ("lisp" . "1"|"0")
 //                                   ("extensions" . "dynalisp,...") ("plugin" . version)), only
 //                                   path, apiKey, server, lisp, extensions and plugin when
 //                                   Claude Code is not found; server, the port of the server of
 //                                   the tools, empty until the palette starts a conversation.
-// (AggioLabs:Extension name fn tools prompt)
+// (Agl:Extension name fn tools prompt)
 //                                   a program adds its tools to the Assistant (Extensions.cs):
 //                                   T, or nil when it did not answer.
-// (AggioLabs:Selection)             the handles of the objects selected in the active drawing,
+// (Agl:Selection)             the handles of the objects selected in the active drawing,
 //                                   as the Assistant keeps them (the palette has the focus when
 //                                   a tool asks), nil when none.
 //
 // The names of DynALisp before (Dyl:AssistantShow docs prompt), (Dyl:ClaudeRun ...) and
-// (Dyl:ClaudeInfo) are kept for one version, for an older DynALisp.
+// (Dyl:ClaudeInfo), and the names AggioLabs:Show, Run, Info, Extension and Selection before
+// Agl:, are kept for one version, for an older DynALisp.
 //
 // The commands: AGLBASSISTANT shows the palette, AGLBINFO says on the command line what
-// AggioLabs:Info gives and whether a new version is out (Updates.cs), AGLBHELP opens the
-// help (Help.cs). AGLB is the prefix registered with Autodesk for the plugin.
+// Agl:Info gives and whether a new version is out (Updates.cs), AGLBHELP opens the
+// help (Help.cs), AGLBBUBBLES opens the bubble diagram, a web tool of its own (Bubbles.cs).
+// AGLB is the prefix registered with Autodesk for the plugin.
 //
-// The Lisp checks (if AggioLabs:Run ...) first: the plugin loads in AutoCAD 2025 and later.
+// The Lisp checks (if Agl:Run ...) first: the plugin loads in AutoCAD 2025 and later.
 
 using System;
 using System.Collections.Generic;
@@ -75,6 +77,7 @@ namespace AggioLabs.Assistant.AutoCAD
             Host.Main = System.Windows.Threading.Dispatcher.CurrentDispatcher;
             try { Selection.Watch(); } catch { }
             Ribbon.Start();
+            MyRibbon.Start();
         }
 
         // AutoCAD closes: Claude Code and the server with it.
@@ -116,7 +119,14 @@ namespace AggioLabs.Assistant.AutoCAD
             catch (System.Exception e) { Say("\n--> Unable to open the help: " + e.Message); }
         }
 
-        [LispFunction("AggioLabs:Show")]
+        [CommandMethod("AGLBBUBBLES")]
+        public void BubblesCommand()
+        {
+            try { Bubbles.Open(); }
+            catch (System.Exception e) { Say("\n--> Unable to open the bubble diagram: " + e.Message); }
+        }
+
+        [LispFunction("Agl:Show")]
         public object Show(ResultBuffer args)
         {
             try
@@ -153,7 +163,7 @@ namespace AggioLabs.Assistant.AutoCAD
         [LispFunction("Dyl:ClaudeRun")]
         public object ClaudeRun(ResultBuffer args) => Run(args);
 
-        [LispFunction("AggioLabs:Run")]
+        [LispFunction("Agl:Run")]
         public object Run(ResultBuffer args)
         {
             string tmp = null;
@@ -208,7 +218,19 @@ namespace AggioLabs.Assistant.AutoCAD
         [LispFunction("Dyl:ClaudeInfo")]
         public object ClaudeInfo(ResultBuffer args) => Info(args);
 
+        // The names before Agl: (2026-12-03), kept for one version, for a DynALisp that calls them:
+        [LispFunction("AggioLabs:Show")]
+        public object OldShow(ResultBuffer args) => Show(args);
+        [LispFunction("AggioLabs:Run")]
+        public object OldRun(ResultBuffer args) => Run(args);
         [LispFunction("AggioLabs:Info")]
+        public object OldInfo(ResultBuffer args) => Info(args);
+        [LispFunction("AggioLabs:Extension")]
+        public object OldExtension(ResultBuffer args) => Extension(args);
+        [LispFunction("AggioLabs:Selection")]
+        public object OldSelection(ResultBuffer args) => SelectionOf(args);
+
+        [LispFunction("Agl:Info")]
         public object Info(ResultBuffer args)
         {
             var rb = new ResultBuffer();
@@ -224,7 +246,7 @@ namespace AggioLabs.Assistant.AutoCAD
             return rb;
         }
 
-        [LispFunction("AggioLabs:Extension")]
+        [LispFunction("Agl:Extension")]
         public object Extension(ResultBuffer args)
         {
             try
@@ -238,7 +260,7 @@ namespace AggioLabs.Assistant.AutoCAD
             }
         }
 
-        [LispFunction("AggioLabs:Selection")]
+        [LispFunction("Agl:Selection")]
         public object SelectionOf(ResultBuffer args)
         {
             var doc = AcApp.DocumentManager.MdiActiveDocument;

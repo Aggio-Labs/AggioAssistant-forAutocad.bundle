@@ -1,4 +1,4 @@
-// Ribbon.cs - AggioLabs.Assistant.AutoCAD: the Aggio Assistant tab in the language of AutoCAD
+// Ribbon.cs - AggioLabs.Assistant.AutoCAD: the AggioAssistant tab in the language of AutoCAD
 // Copyright (C) 2026  Samuel Martineau
 //
 // This program is free software: you can redistribute it and/or modify
@@ -16,12 +16,16 @@
 //
 // The CUIx of the tab (Installer/Ribbon/BuildRibbon.py) is in English. In an AutoCAD of
 // another language (the lcid ending its product key: 40C is French), the texts of
-// Contents\Resources\AggioLabsAssistant.Ribbon.<code>.csv (Id;English;Text;Description) are put
+// Contents\Resources\AggioAssistant.Ribbon.<code>.csv (Id;English;Text;Description) are put
 // on the tab, its panels and its buttons, found by their UID or by their English text, as the
 // DynALisp tab does. The ribbon is changed only when AutoCAD is idle, never during a command,
 // and looked at once every two seconds at most (AutoCAD makes the ribbon again when a
 // workspace or a CUIx is loaded); an item already translated is left as it is. Whatever it
 // does not find leaves the tab in English.
+//
+// The menu group of the versions before 2026-12-03 (AGGIOLABSASSISTANT, AggioLabsAssistant.cuix)
+// is unloaded once, when AutoCAD is first idle: AutoCAD may keep it loaded after the file was
+// renamed, and the tab would then show twice.
 
 using System;
 using System.Collections.Generic;
@@ -43,14 +47,29 @@ namespace AggioLabs.Assistant.AutoCAD
         static List<Entry> _entries;
         static int _next;
 
-        public static void Start()
+        const string OldGroup = "AGGIOLABSASSISTANT";
+
+        // The code of the language of the AutoCAD installed when the Assistant has it (fr), else
+        // null (English).
+        public static string Language()
         {
             try
             {
                 string root = HostApplicationServices.Current.UserRegistryProductRootKey ?? "";
-                if (!Lcids.TryGetValue(root.Substring(root.LastIndexOf(':') + 1), out var code)) return;
+                return Lcids.TryGetValue(root.Substring(root.LastIndexOf(':') + 1), out var code) ? code : null;
+            }
+            catch { return null; }
+        }
+
+        public static void Start()
+        {
+            AcApp.Idle += OnFirstIdle;
+            try
+            {
+                var code = Language();
+                if (code == null) return;
                 var path = Path.GetFullPath(Path.Combine(Path.GetDirectoryName(typeof(Ribbon).Assembly.Location) ?? "",
-                    "..", "..", "Resources", "AggioLabsAssistant.Ribbon." + code + ".csv"));
+                    "..", "..", "Resources", "AggioAssistant.Ribbon." + code + ".csv"));
                 if (!File.Exists(path)) return;
                 _entries = File.ReadAllLines(path).Skip(1)
                     .Select(l => l.Split(';'))
@@ -60,6 +79,23 @@ namespace AggioLabs.Assistant.AutoCAD
                 if (_entries.Count > 0) AcApp.Idle += OnIdle;
             }
             catch { _entries = null; }
+        }
+
+        static void OnFirstIdle(object sender, EventArgs e)
+        {
+            try
+            {
+                if (Convert.ToInt32(AcApp.GetSystemVariable("CMDACTIVE")) != 0) return;
+                AcApp.Idle -= OnFirstIdle;
+                dynamic acad = AcApp.AcadApplication;
+                foreach (dynamic group in acad.MenuGroups)
+                    if (string.Equals((string)group.Name, OldGroup, StringComparison.OrdinalIgnoreCase))
+                    {
+                        group.Unload();
+                        break;
+                    }
+            }
+            catch { AcApp.Idle -= OnFirstIdle; }
         }
 
         static void OnIdle(object sender, EventArgs e)
@@ -88,9 +124,9 @@ namespace AggioLabs.Assistant.AutoCAD
             var ribbon = ComponentManager.Ribbon;
             if (ribbon == null) return;
             var tab = ribbon.Tabs.FirstOrDefault(t => Bare(t.Id) == "RBN_AGLB_TAB")
-                      ?? ribbon.Tabs.FirstOrDefault(t => t.Title == "Aggio Assistant" || t.Name == "Aggio Assistant");
+                      ?? ribbon.Tabs.FirstOrDefault(t => t.Title == "AggioAssistant" || t.Name == "AggioAssistant");
             if (tab == null) return;
-            var te = Find(tab.Id, "Aggio Assistant");
+            var te = Find(tab.Id, "AggioAssistant");
             if (te != null && tab.Title != te.Text) tab.Title = te.Text;
             foreach (var panel in tab.Panels)
             {

@@ -254,6 +254,7 @@ namespace AggioLabs.Assistant.AutoCAD
                 ["path"] = doc.Name,
                 ["modified"] = Sys("DBMOD") is short m && m != 0,
                 ["insunits"] = UnitName(db.Insunits),
+                ["auto_mode"] = Settings.AutoMode == 1 ? "on: changes go through without a card" : Settings.AutoMode == 2 ? "with plan: call propose_plan before the first change" : "off: each change asked on its card",
                 ["measurement"] = db.Measurement == MeasurementValue.Metric ? "Metric" : "Imperial",
                 ["lunits"] = db.Lunits,
                 ["annotation_scale"] = db.Cannoscale?.Name,
@@ -726,6 +727,14 @@ namespace AggioLabs.Assistant.AutoCAD
                 catch { }
                 lock (_sel) _sel[d] = ids;
             };
+        }
+
+        // The objects a quick action took (QuickActions.cs): selected after the command started,
+        // they are kept at once, before AutoCAD selects them again.
+        public static void Set(Document d, ObjectId[] ids)
+        {
+            if (d == null || ids == null) return;
+            lock (_sel) _sel[d] = ids;
         }
 
         public static ObjectId[] Of(Document d)

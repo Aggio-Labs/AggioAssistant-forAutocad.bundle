@@ -22,6 +22,13 @@
 //                            on its card; off on a new installation. It takes once the value
 //                            of DynalispAssistantLisp, the setting of Dyl-Settings before the
 //                            Assistant had its own (Migrate).
+//   AggioLabsAssistantAuto   Auto mode: "1" lets the changes of the drawing and the AutoCAD
+//                            commands go through without their card (QuickActions.cs, Auto);
+//                            "2", Auto with plan, once the user approved the plan of the
+//                            request on one card; "0" or none (a new installation), each change
+//                            asked.
+//   AggioLabsAssistantAutoLisp  Auto Lisp: "1" lets AutoLISP go through too in the Auto mode,
+//                            while Allow Lisp is on; off on a new installation.
 //
 // The last conversation of the Assistant that shipped with DynALisp is taken once too, so that
 // Resume last chat goes on with it: Last.json of its working folder
@@ -56,6 +63,19 @@ namespace AggioLabs.Assistant.AutoCAD
         // The models still being tried (GPT) offered in the palette: off unless set by hand,
         // (setenv "AggioLabsAssistantPreview" "1"), until they are tried in AutoCAD.
         public static bool ShowPreview => Get(Preview) == "1";
+
+        // 0 off, 1 Auto, 2 Auto with plan.
+        public static int AutoMode
+        {
+            get { var v = Get("AggioLabsAssistantAuto"); return v == "1" ? 1 : v == "2" ? 2 : 0; }
+            set => Put("AggioLabsAssistantAuto", value == 1 ? "1" : value == 2 ? "2" : "0");
+        }
+
+        public static bool AutoLisp
+        {
+            get => Get("AggioLabsAssistantAutoLisp") == "1";
+            set => Put("AggioLabsAssistantAutoLisp", value ? "1" : "0");
+        }
 
         // The settings of DynALisp taken once, when the Assistant has none of its own yet.
         public static void Migrate()
