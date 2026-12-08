@@ -27,6 +27,8 @@
 <li><strong>Une fois</strong> : cliquez sur <em>AggioAssistant</em> dans l'onglet <em>AggioAssistant</em> du ruban, ou tapez <code>AGLBASSISTANT</code>. Si la palette le demande, cliquez sur <em>Install Claude Code</em>, puis sur <em>Sign in</em>.</li>
 <li>Tapez votre question et appuyez sur <strong>Entrée</strong>. Sélectionnez d'abord des objets pour poser une question sur eux.</li>
 <li>Pour changer le dessin, il montre une carte : cliquez sur <em>Allow</em> ou <em>Deny</em>. Un <code>U</code> annule chaque carte.</li>
+<li><strong>Actions rapides</strong> : sélectionnez des objets, puis cliquez sur un bouton du groupe <em>Sélection</em> ou <em>Dessin</em> (<em>Corriger la sélection</em>, <em>Décrire</em>, <em>Corriger les textes</em>, <em>Traduire</em>, <em>Aligner</em>, <em>Coter</em>, <em>Compter les blocs</em>, <em>Nettoyer les calques</em>, <em>Vérifier le dessin</em>). Il pose la question à l'Assistant pour vous, dans la palette. Sans sélection, il vous demande de sélectionner.</li>
+<li><strong>Mes commandes</strong> : cliquez sur <em>Modifier</em> dans le groupe <em>Mes commandes</em> pour écrire une demande à vous, lui donner un nom et l'enregistrer. Choisissez-la ensuite dans la liste du groupe et cliquez sur <em>Exécuter</em> : sur la sélection, ou, par sa flèche, sur l'espace courant, tout le dessin ou le projet (le jeu de feuilles et les dessins ouverts ; l'Assistant ne change que le dessin où vous êtes, et dit quoi faire dans les autres).</li>
 <li><em>New chat</em> recommence ; <em>Resume last chat</em> reprend la dernière conversation.</li>
 </ol>
 
@@ -36,6 +38,10 @@
 <li>Il lit le dessin librement, mais ne change rien sans votre clic. Il n'enregistre, ne trace et n'ouvre jamais de fichiers.</li>
 <li>Il répond dans la langue où vous écrivez.</li>
 <li>Le bouton <em>&hellip;</em> de la palette contient <em>Allow Lisp</em> : activé, l'Assistant peut exécuter de l'AutoLISP dans votre dessin. Vous lisez et approuvez chaque code avant, et <code>U</code> l'annule. Il est désactivé à l'installation.</li>
+<li><strong>Mode auto</strong> (la liste <em>Mode</em> en haut de la palette, ou <em>Réglages</em>) : ses changements et commandes AutoCAD passent sans carte, chacun écrit sur la ligne de commande, et un <code>U</code> annule toujours chacun. Le titre de la palette dit <em>Auto</em> tant qu'il est activé. Il est désactivé à l'installation.</li>
+<li><strong>Auto avec plan</strong> : l'Assistant montre d'abord son plan sur une carte ; une fois que vous cliquez sur <em>Allow</em>, les changements de cette question passent sans demander.</li>
+<li>En mode auto, l'AutoLISP est toujours demandé, sauf si vous activez aussi <em>Auto Lisp</em> dans le bouton <em>&hellip;</em>.</li>
+<li><em>Réglages</em>, dans le ruban ou en haut de la palette, montre tous les réglages de l'Assistant dans une fenêtre.</li>
 <li>D'autres programmes peuvent ajouter ce qu'ils savent : avec DynALisp, l'Assistant connaît aussi ses matériaux, assemblages et presets.</li>
 </ul>
 
@@ -43,6 +49,19 @@
 <table>
 <tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
 <tr><td><code>AGLBASSISTANT</code></td><td>Ouvre la palette</td></tr>
+<tr><td><code>AGLBAUTO</code></td><td>Active ou désactive le mode auto</td></tr>
+<tr><td><code>AGLBAUTOPLAN</code></td><td>Active ou désactive le mode auto avec plan</td></tr>
+<tr><td><code>AGLBFIXSELECTION</code></td><td>Demande de corriger les erreurs de dessin de la sélection</td></tr>
+<tr><td><code>AGLBDESCRIBE</code></td><td>Demande ce que sont les objets sélectionnés</td></tr>
+<tr><td><code>AGLBFIXTEXT</code></td><td>Demande de corriger l'orthographe des textes sélectionnés</td></tr>
+<tr><td><code>AGLBTRANSLATE</code></td><td>Demande de traduire les textes sélectionnés entre le français et l'anglais</td></tr>
+<tr><td><code>AGLBALIGN</code></td><td>Demande de redresser et d'aligner la sélection</td></tr>
+<tr><td><code>AGLBDIMENSION</code></td><td>Demande de coter la sélection</td></tr>
+<tr><td><code>AGLBCOUNTBLOCKS</code></td><td>Demande de compter les blocs de la sélection ou du dessin</td></tr>
+<tr><td><code>AGLBCLEANLAYERS</code></td><td>Demande de nettoyer les calques</td></tr>
+<tr><td><code>AGLBCHECKDRAWING</code></td><td>Demande de vérifier les problèmes courants du dessin</td></tr>
+<tr><td><code>AGLBSETTINGS</code></td><td>Montre tous les réglages de l'Assistant dans une fenêtre</td></tr>
+<tr><td><code>AGLBMYCOMMANDS</code></td><td>Écrit, enregistre et exécute vos propres demandes à l'Assistant</td></tr>
 <tr><td><code>AGLBINFO</code></td><td>Montre l'état de l'Assistant et de Claude Code, et si une nouvelle version est sortie</td></tr>
 <tr><td><code>AGLBBUBBLES</code></td><td>Ouvre l'organigramme à bulles d'Aggio Labs dans votre navigateur</td></tr>
 <tr><td><code>AGLBHELP</code></td><td>Ouvre cette aide</td></tr>

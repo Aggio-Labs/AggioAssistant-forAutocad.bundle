@@ -27,6 +27,8 @@
 <li><strong>Once</strong>: click <em>AggioAssistant</em> on the <em>AggioAssistant</em> tab of the ribbon, or type <code>AGLBASSISTANT</code>. If the palette asks, click <em>Install Claude Code</em>, then <em>Sign in</em>.</li>
 <li>Type your question and press <strong>Enter</strong>. Select objects first to ask about them.</li>
 <li>To change the drawing, it shows a card: click <em>Allow</em> or <em>Deny</em>. One <code>U</code> undoes each card.</li>
+<li><strong>Quick actions</strong>: select objects, then click a button of the <em>Selection</em> or <em>Drawing</em> panel (<em>Fix Selection</em>, <em>Describe</em>, <em>Fix Texts</em>, <em>Translate</em>, <em>Align</em>, <em>Dimension</em>, <em>Count Blocks</em>, <em>Clean Layers</em>, <em>Check Drawing</em>). It asks the Assistant for you, in the palette. With nothing selected, it asks you to select.</li>
+<li><strong>My Commands</strong>: click <em>Edit</em> on the <em>My Commands</em> panel to write a request of your own, give it a name and save it. Then choose it in the list of the panel and click <em>Run</em>: on the selection, or, from its arrow, on the current space, the whole drawing or the project (the sheet set and the drawings open; the Assistant changes only the drawing you are in, and says what to do in the others).</li>
 <li><em>New chat</em> starts over; <em>Resume last chat</em> takes up the last one.</li>
 </ol>
 
@@ -36,6 +38,10 @@
 <li>It reads the drawing freely, but changes nothing without your click. It never saves, plots or opens files.</li>
 <li>It answers in the language you write in.</li>
 <li>The <em>&hellip;</em> button of the palette has <em>Allow Lisp</em>: on, the Assistant can run AutoLISP in your drawing. You read and approve each code first, and <code>U</code> undoes it. It is off when installed.</li>
+<li><strong>Auto mode</strong> (the <em>Mode</em> list on top of the palette, or <em>Settings</em>): its changes and AutoCAD commands go through without a card, each one written on the command line, and one <code>U</code> still undoes each. The palette title says <em>Auto</em> while it is on. It is off when installed.</li>
+<li><strong>Auto with plan</strong>: the Assistant first shows its plan on one card; once you click <em>Allow</em>, the changes of that question go through without asking.</li>
+<li>In the Auto mode, AutoLISP is still asked, unless you also turn on <em>Auto Lisp</em> in the <em>&hellip;</em> button.</li>
+<li><em>Settings</em>, on the ribbon or on top of the palette, shows every setting of the Assistant in one window.</li>
 <li>Other programs can add what they know: with DynALisp, the Assistant also knows its materials, assemblies and presets.</li>
 </ul>
 
@@ -43,6 +49,19 @@
 <table>
 <tr><th>Command</th><th>What it does</th></tr>
 <tr><td><code>AGLBASSISTANT</code></td><td>Opens the palette</td></tr>
+<tr><td><code>AGLBAUTO</code></td><td>Turns the Auto mode on or off</td></tr>
+<tr><td><code>AGLBAUTOPLAN</code></td><td>Turns the Auto mode with plan on or off</td></tr>
+<tr><td><code>AGLBFIXSELECTION</code></td><td>Asks to fix the drafting errors of the selection</td></tr>
+<tr><td><code>AGLBDESCRIBE</code></td><td>Asks what the selected objects are</td></tr>
+<tr><td><code>AGLBFIXTEXT</code></td><td>Asks to correct the spelling of the selected texts</td></tr>
+<tr><td><code>AGLBTRANSLATE</code></td><td>Asks to translate the selected texts between English and French</td></tr>
+<tr><td><code>AGLBALIGN</code></td><td>Asks to straighten and line up the selection</td></tr>
+<tr><td><code>AGLBDIMENSION</code></td><td>Asks to dimension the selection</td></tr>
+<tr><td><code>AGLBCOUNTBLOCKS</code></td><td>Asks to count the blocks of the selection or of the drawing</td></tr>
+<tr><td><code>AGLBCLEANLAYERS</code></td><td>Asks to clean up the layers</td></tr>
+<tr><td><code>AGLBCHECKDRAWING</code></td><td>Asks to check the drawing for common problems</td></tr>
+<tr><td><code>AGLBSETTINGS</code></td><td>Shows every setting of the Assistant in one window</td></tr>
+<tr><td><code>AGLBMYCOMMANDS</code></td><td>Writes, saves and runs your own requests to the Assistant</td></tr>
 <tr><td><code>AGLBINFO</code></td><td>Shows the state of the Assistant and of Claude Code, and whether a new version is out</td></tr>
 <tr><td><code>AGLBBUBBLES</code></td><td>Opens the bubble diagram of Aggio Labs in your browser</td></tr>
 <tr><td><code>AGLBHELP</code></td><td>Opens this help</td></tr>

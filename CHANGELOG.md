@@ -6,6 +6,18 @@ What each version of AggioAssistant for AutoCAD brings you. A version not releas
 
 ## Next
 
+### New: Quick actions on the ribbon
+
+Select objects and click one button: *Fix Selection*, *Describe*, *Fix Texts*, *Translate*, *Align*, *Dimension*, *Count Blocks*, *Clean Layers* or *Check Drawing* asks the Assistant for you, without typing the question. They are on the *Selection* and *Drawing* panels of the *AggioAssistant* tab.
+
+### New: My Commands
+
+Write your own requests once and run them in one click. *Edit* on the *My Commands* panel saves them under a name; choose one in the list beside it, then *Run* it on the selection, or from its arrow on the current space, the whole drawing or the project (the sheet set and the drawings open).
+
+### New: Auto mode
+
+Tired of clicking *Allow*? Choose *Auto* in the *Mode* list on top of the palette: the Assistant's changes go through without asking, each one written on the command line and still undone with one `U`. *Auto with Plan* shows you the whole plan first, on one card, then does it. AutoLISP is still asked unless you also turn on *Auto Lisp*. Choose the mode on top of the palette, or in the new *Settings* window (a button of the ribbon), which holds every setting of the Assistant.
+
 ### A tab of its own
 
 AggioAssistant has its own **AggioAssistant** tab on the ribbon, as DynALisp has: *AggioAssistant* opens the palette, *Info* says which version you have and whether Claude Code is ready, *Help* opens the help. In a French AutoCAD, the tab is in French.
