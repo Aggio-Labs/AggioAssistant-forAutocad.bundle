@@ -27,8 +27,8 @@
         Url="https://github.com/Aggio-Labs"
     />
 
-    <!-- The plug-in: its palette (AGLBASSISTANT), the requests of other programs
-         ((Agl:Run ...)) and the tools of the drawing. Loaded at startup: its Lisp
+    <!-- The plug-in: its palette (Aga-Assistant), the requests of other programs
+         ((Aga:Run ...)) and the tools of the drawing. Loaded at startup: its Lisp
          functions and the follow of the selection must exist before the first command, and
          its Initialize is light. -->
     <Components Description="Assistant">
@@ -58,7 +58,7 @@
         />
     </Components>
 
-    <!-- Its Lisp side in each drawing (run_lisp, Agl:Call): what the plug-in cannot do
+    <!-- Its Lisp side in each drawing (run_lisp, Aga:Call): what the plug-in cannot do
          in .NET. -->
     <Components Description="Assistant (Lisp)">
         <RuntimeRequirements

@@ -6,6 +6,10 @@ Ce que chaque version d'AggioAssistant pour AutoCAD vous apporte. Une version pa
 
 ## Prochaine
 
+### Changement : les commandes s'appellent Aga-*
+
+Toutes les commandes d'AggioAssistant commencent maintenant par `Aga-` : `Aga-Assistant` ouvre la palette, `Aga-Settings`, `Aga-Info`, `Aga-Help`, `Aga-FixSelection`... Elles ne partagent plus leur préfixe avec les commandes d'AggioCad (`Agl-*`). Les anciens noms (`AGLBASSISTANT`...) disparaissent ; les boutons du ruban restent les mêmes.
+
 ### Nouveau : des actions rapides dans le ruban
 
 Sélectionnez des objets et cliquez sur un bouton : *Corriger la sélection*, *Décrire*, *Corriger les textes*, *Traduire*, *Aligner*, *Coter*, *Compter les blocs*, *Nettoyer les calques* ou *Vérifier le dessin* pose la question à l'Assistant pour vous, sans la taper. Ils sont dans les groupes *Sélection* et *Dessin* de l'onglet *AggioAssistant*.
@@ -24,7 +28,7 @@ AggioAssistant a son propre onglet **AggioAssistant** dans le ruban, comme DynAL
 
 ### Nouveau : l'organigramme à bulles
 
-*Organigramme à bulles*, dans le groupe *Conception* de l'onglet (ou `AGLBBUBBLES`), ouvre l'organigramme à bulles d'Aggio Labs dans votre navigateur : dessinez le programme d'un bâtiment, ses pièces et leurs liens, et voyez le plan schématique de chaque étage sur son terrain.
+*Organigramme à bulles*, dans le groupe *Conception* de l'onglet (ou `Aga-Bubbles`), ouvre l'organigramme à bulles d'Aggio Labs dans votre navigateur : dessinez le programme d'un bâtiment, ses pièces et leurs liens, et voyez le plan schématique de chaque étage sur son terrain.
 
 L'aide est aussi sur le web : [Guide de l'utilisateur d'AggioAssistant pour AutoCAD](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html).
 

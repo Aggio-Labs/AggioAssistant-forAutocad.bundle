@@ -85,8 +85,8 @@ en.CloseAcadUninstall=Close AutoCAD (every AutoCAD window) to uninstall AggioAss
 fr.CloseAcadUninstall=Fermez AutoCAD (toutes ses fenêtres) pour désinstaller AggioAssistant, puis cliquez sur OK.
 en.GitClone=This AggioAssistant folder is a git clone:%n%1%n%nUpdate it with git pull instead.
 fr.GitClone=Ce dossier d'AggioAssistant est un clone git :%n%1%n%nMettez-le à jour avec git pull.
-en.Finished=AggioAssistant is installed. Start AutoCAD and click AggioAssistant on the AggioAssistant tab, or type AGLBASSISTANT. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
-fr.Finished=AggioAssistant est installé. Démarrez AutoCAD et cliquez sur AggioAssistant dans l'onglet AggioAssistant, ou tapez AGLBASSISTANT. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
+en.Finished=AggioAssistant is installed. Start AutoCAD and click AggioAssistant on the AggioAssistant tab, or type Aga-Assistant. It needs Claude Code, signed in with your own Claude account: the palette helps you install it.
+fr.Finished=AggioAssistant est installé. Démarrez AutoCAD et cliquez sur AggioAssistant dans l'onglet AggioAssistant, ou tapez Aga-Assistant. Il demande Claude Code, connecté avec votre propre compte Claude : la palette vous aide à l'installer.
 
 [Messages]
 en.FinishedLabel=AggioAssistant is installed.

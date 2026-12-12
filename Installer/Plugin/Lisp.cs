@@ -18,10 +18,10 @@
 // Application.Invoke on the main thread, in the command context of AutoCAD (Host.InCommand),
 // so never while a command runs:
 //   - the function of an extension (Extensions.cs), (fn op args), through
-//     (Agl:Call fn op text) of AggioAssistant.lsp, the arguments given as the text
+//     (Aga:Call fn op text) of AggioAssistant.lsp, the arguments given as the text
 //     of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of Invoke):
 //     DynALisp gives Remote>>Dyl:AssistantCall of Modules\Dynalisp\Remote\Dyl-Assistant.lsp;
-//   - (Agl:Eval code) of AggioAssistant.lsp, loaded in each drawing with the
+//   - (Aga:Eval code) of AggioAssistant.lsp, loaded in each drawing with the
 //     plugin, for run_lisp (Eval).
 //
 //   arguments  a string, a number, true / false (T / nil), null (nil), a list (a Lisp list),
@@ -45,11 +45,11 @@ namespace AggioLabs.Assistant.AutoCAD
 {
     static class Lisp
     {
-        const string EvalFunction = "AGL:EVAL", CallFunction = "AGL:CALL";
+        const string EvalFunction = "AGA:EVAL", CallFunction = "AGA:CALL";
 
         // (fn op args) of an extension, in the command context or a Lisp function only; who
         // names the extension in the error when it does not answer. The arguments go as the
-        // text of a Lisp expression, read by (Agl:Call fn op text) of
+        // text of a Lisp expression, read by (Aga:Call fn op text) of
         // AggioAssistant.lsp: AutoLISP refuses a dotted pair inside the arguments of
         // Application.Invoke ("extra :LE element in reslist").
         public static object Call(string fn, string who, string op, object args)
@@ -72,7 +72,7 @@ namespace AggioLabs.Assistant.AutoCAD
             return Answer(res);
         }
 
-        // (Agl:Eval code): the value of the AutoLISP code, as ("value" . text), in the
+        // (Aga:Eval code): the value of the AutoLISP code, as ("value" . text), in the
         // command context only.
         public static object Eval(string code)
         {

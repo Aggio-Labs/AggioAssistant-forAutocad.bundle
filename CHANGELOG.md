@@ -6,6 +6,10 @@ What each version of AggioAssistant for AutoCAD brings you. A version not releas
 
 ## Next
 
+### Change: the commands are named Aga-*
+
+Every command of AggioAssistant now starts with `Aga-`: `Aga-Assistant` opens the palette, `Aga-Settings`, `Aga-Info`, `Aga-Help`, `Aga-FixSelection`... They no longer share a prefix with the commands of AggioCad (`Agl-*`). The former names (`AGLBASSISTANT`...) are gone; the buttons of the ribbon are the same.
+
 ### New: Quick actions on the ribbon
 
 Select objects and click one button: *Fix Selection*, *Describe*, *Fix Texts*, *Translate*, *Align*, *Dimension*, *Count Blocks*, *Clean Layers* or *Check Drawing* asks the Assistant for you, without typing the question. They are on the *Selection* and *Drawing* panels of the *AggioAssistant* tab.
@@ -24,7 +28,7 @@ AggioAssistant has its own **AggioAssistant** tab on the ribbon, as DynALisp has
 
 ### New: the bubble diagram
 
-*Bubble Diagram*, in the *Design* panel of the tab (or `AGLBBUBBLES`), opens the bubble diagram of Aggio Labs in your browser: draw the programme of a building, its rooms and their links, and see the schematic plan of each floor on its lot.
+*Bubble Diagram*, in the *Design* panel of the tab (or `Aga-Bubbles`), opens the bubble diagram of Aggio Labs in your browser: draw the programme of a building, its rooms and their links, and see the schematic plan of each floor on its lot.
 
 The help is also on the web: [AggioAssistant for AutoCAD - User Guide](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/).
 

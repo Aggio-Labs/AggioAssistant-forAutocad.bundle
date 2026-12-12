@@ -42,7 +42,7 @@ namespace AggioLabs.Assistant.AutoCAD
             if (_ps == null)
             {
                 _view = new ChatView();
-                _ps = new PaletteSet("AggioAssistant", "AGLBASSISTANT", Id)
+                _ps = new PaletteSet("AggioAssistant", "Aga-Assistant", Id)
                 {
                     Style = PaletteSetStyles.ShowCloseButton | PaletteSetStyles.ShowAutoHideButton | PaletteSetStyles.ShowPropertiesMenu,
                     MinimumSize = new System.Drawing.Size(300, 360),

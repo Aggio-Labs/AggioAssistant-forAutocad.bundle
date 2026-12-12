@@ -23,11 +23,11 @@
 // user to select them, and keeps them as the selection of the drawing (Selection.Set), which
 // get_selection gives Claude.
 //
-//   Selection   AGLBFIXSELECTION, AGLBDESCRIBE, AGLBFIXTEXT, AGLBTRANSLATE, AGLBALIGN,
-//               AGLBDIMENSION
-//   Drawing     AGLBCOUNTBLOCKS (the selection, else the drawing), AGLBCLEANLAYERS,
-//               AGLBCHECKDRAWING
-//   Assistant   AGLBAUTO turns the Auto mode on or off, AGLBAUTOPLAN the Auto mode with plan
+//   Selection   Aga-FixSelection, Aga-Describe, Aga-FixText, Aga-Translate, Aga-Align,
+//               Aga-Dimension
+//   Drawing     Aga-CountBlocks (the selection, else the drawing), Aga-CleanLayers,
+//               Aga-CheckDrawing
+//   Assistant   Aga-Auto turns the Auto mode on or off, Aga-AutoPlan the Auto mode with plan
 //               (Settings.AutoMode, also in the menu of the palette): the changes go through
 //               without their card (Auto.Allows), each one said on the command line and undone
 //               by one U, and the title of the palette says Auto while it is on. With plan,
@@ -35,7 +35,7 @@
 //               of that request then go through, until its answer ends (Auto.Armed). AutoLISP
 //               goes through too only when Auto Lisp is on as well (Settings.AutoLisp, in the
 //               menu of the palette, with Allow Lisp). The mode is also chosen on top of
-//               the palette, and AGLBSETTINGS shows every setting in one window
+//               the palette, and Aga-Settings shows every setting in one window
 //               (SettingsWindow.cs).
 //
 // A new quick action is a row of Actions, a command below, a row of Installer/Ribbon/Ribbon.csv
@@ -124,27 +124,27 @@ namespace AggioLabs.Assistant.AutoCAD
 
         const CommandFlags Flags = CommandFlags.Modal | CommandFlags.UsePickSet | CommandFlags.Redraw;
 
-        [CommandMethod("AGLBFIXSELECTION", Flags)] public void FixSelection() => Run("FIXSELECTION");
-        [CommandMethod("AGLBDESCRIBE", Flags)] public void Describe() => Run("DESCRIBE");
-        [CommandMethod("AGLBFIXTEXT", Flags)] public void FixText() => Run("FIXTEXT");
-        [CommandMethod("AGLBTRANSLATE", Flags)] public void Translate() => Run("TRANSLATE");
-        [CommandMethod("AGLBALIGN", Flags)] public void Align() => Run("ALIGN");
-        [CommandMethod("AGLBDIMENSION", Flags)] public void Dimension() => Run("DIMENSION");
-        [CommandMethod("AGLBCOUNTBLOCKS", Flags)] public void CountBlocks() => Run("COUNTBLOCKS");
-        [CommandMethod("AGLBCLEANLAYERS", Flags)] public void CleanLayers() => Run("CLEANLAYERS");
-        [CommandMethod("AGLBCHECKDRAWING", Flags)] public void CheckDrawing() => Run("CHECKDRAWING");
+        [CommandMethod("Aga-FixSelection", Flags)] public void FixSelection() => Run("FIXSELECTION");
+        [CommandMethod("Aga-Describe", Flags)] public void Describe() => Run("DESCRIBE");
+        [CommandMethod("Aga-FixText", Flags)] public void FixText() => Run("FIXTEXT");
+        [CommandMethod("Aga-Translate", Flags)] public void Translate() => Run("TRANSLATE");
+        [CommandMethod("Aga-Align", Flags)] public void Align() => Run("ALIGN");
+        [CommandMethod("Aga-Dimension", Flags)] public void Dimension() => Run("DIMENSION");
+        [CommandMethod("Aga-CountBlocks", Flags)] public void CountBlocks() => Run("COUNTBLOCKS");
+        [CommandMethod("Aga-CleanLayers", Flags)] public void CleanLayers() => Run("CLEANLAYERS");
+        [CommandMethod("Aga-CheckDrawing", Flags)] public void CheckDrawing() => Run("CHECKDRAWING");
 
-        [CommandMethod("AGLBAUTO")]
+        [CommandMethod("Aga-Auto")]
         public void AutoCommand() => Auto.Set(Settings.AutoMode == 1 ? 0 : 1);
 
-        [CommandMethod("AGLBSETTINGS")]
+        [CommandMethod("Aga-Settings")]
         public void SettingsCommand()
         {
             try { SettingsWindow.Open(); }
             catch (System.Exception e) { Bridge.Say("\n--> Unable to show the settings: " + e.Message); }
         }
 
-        [CommandMethod("AGLBAUTOPLAN")]
+        [CommandMethod("Aga-AutoPlan")]
         public void AutoPlanCommand() => Auto.Set(Settings.AutoMode == 2 ? 0 : 2);
 
         static void Run(string name)

@@ -6,18 +6,18 @@ Panel:Drawing;Dessin;
 Panel:Design;Conception;
 Panel:My Commands;Mes commandes;
 Panel:Help;Aide;
-AGLBASSISTANT;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
-AGLBINFO;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
-AGLBHELP;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.
-AGLBSETTINGS;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
-AGLBMYCOMMANDS;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
-AGLBFIXSELECTION;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
-AGLBDESCRIBE;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
-AGLBFIXTEXT;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.
-AGLBTRANSLATE;Traduire;Demande à l'Assistant de traduire les textes sélectionnés entre le français et l'anglais.
-AGLBALIGN;Aligner;Demande à l'Assistant de redresser et d'aligner les objets sélectionnés.
-AGLBDIMENSION;Coter;Demande à l'Assistant d'ajouter les cotes principales des objets sélectionnés.
-AGLBCOUNTBLOCKS;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
-AGLBCLEANLAYERS;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
-AGLBCHECKDRAWING;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
-AGLBBUBBLES;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.
+Aga-Assistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
+Aga-Info;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
+Aga-Help;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.
+Aga-Settings;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
+Aga-MyCommands;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
+Aga-FixSelection;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
+Aga-Describe;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
+Aga-FixText;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.
+Aga-Translate;Traduire;Demande à l'Assistant de traduire les textes sélectionnés entre le français et l'anglais.
+Aga-Align;Aligner;Demande à l'Assistant de redresser et d'aligner les objets sélectionnés.
+Aga-Dimension;Coter;Demande à l'Assistant d'ajouter les cotes principales des objets sélectionnés.
+Aga-CountBlocks;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
+Aga-CleanLayers;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
+Aga-CheckDrawing;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
+Aga-Bubbles;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.

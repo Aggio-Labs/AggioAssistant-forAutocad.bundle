@@ -1,6 +1,6 @@
 # Developer docs
 
-How AggioAssistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`Contents/Help`, `AGLBHELP` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
+How AggioAssistant for AutoCAD is made: its files and how its code works. What it does and how to use it is in its help (`Contents/Help`, `Aga-Help` in AutoCAD). The rules every change follows are in [CLAUDE.md](../CLAUDE.md).
 
 ## Files
 
@@ -23,7 +23,7 @@ The CUIx is named after its menu group (`AggioAssistant.cuix` for `AGGIOASSISTAN
 
 ## The palette and Claude Code
 
-`AGLBASSISTANT` (or `(Agl:Show docs)`) shows the palette: a `PaletteSet` holding the `ChatView` of the core. It looks for Claude Code (`Cli.Find`: the PATH, `%USERPROFILE%\.local\bin`, the Links folder of WinGet), its version and whether it is signed in (`claude auth status --json`). Until both are there it shows a banner: *Install Claude Code* runs the installer of Anthropic in a console, *Sign in* runs `claude auth login --claudeai`.
+`Aga-Assistant` (or `(Aga:Show docs)`) shows the palette: a `PaletteSet` holding the `ChatView` of the core. It looks for Claude Code (`Cli.Find`: the PATH, `%USERPROFILE%\.local\bin`, the Links folder of WinGet), its version and whether it is signed in (`claude auth status --json`). Until both are there it shows a banner: *Install Claude Code* runs the installer of Anthropic in a console, *Sign in* runs `claude auth login --claudeai`.
 
 The first message starts one Claude Code for the conversation (`Chat` of the core): `claude -p --input-format stream-json --output-format stream-json`, isolated (`Cli.Isolated`: `--tools ""`, `--strict-mcp-config`, `--setting-sources project`, `--disable-slash-commands`, in the working folder, without the `CLAUDE_CODE_*` variables of a Claude app), with the instructions of the Assistant (`Prompt.txt`, then those of each extension) in `--append-system-prompt-file`. It also starts the MCP server and gives it by `--mcp-config`, its token in the variable `AGGIOLABS_ASSISTANT_TOKEN` of the process of Claude Code only, the tools that read in `--allowedTools`, and `--permission-prompt-tool mcp__aggiolabs-autocad__approve` for those that write. *Stop* ends the process, the next message resumes the session (`--resume`); *New chat* forgets it. At the end of each turn the conversation is written to `Last.json`, which *Resume last chat* takes up.
 
@@ -52,7 +52,7 @@ The MCP server of the core listens on `http://127.0.0.1:<free port>/mcp/`, a new
 | `erase_entities` | Erases objects by handle |
 | `set_layers` | Creates or changes layers, makes one current |
 | `run_command` | One command and its answers; the commands that leave the drawing are refused (`Tools.Refused`), and so is an answer that names a file (`Tools.NamesFile`) |
-| `run_lisp` | AutoLISP evaluated by `Agl:Eval` of the Lisp side, only while *Allow Lisp* is on |
+| `run_lisp` | AutoLISP evaluated by `Aga:Eval` of the Lisp side, only while *Allow Lisp* is on |
 
 A list gives 200 items a page at most, a write 500 objects at most; an item that fails stops the whole change.
 
@@ -62,19 +62,19 @@ Before a tool that writes, Claude Code calls `approve`; another model, or anothe
 
 **Auto mode** (`QuickActions.cs`, class `Auto`; setting `AggioLabsAssistantAuto`: `1` Auto, `2` Auto with plan). `AutoCadHost.Ask` returns *allow* without a card when `Auto.Allows(tool)`, and writes the title of the card on the command line. With plan, `propose_plan` (a tool that writes nothing, `Writes` so it goes through `approve`) shows the steps on one card without *Allow for this chat*; once allowed, `Auto.Arm` lets the changes through until the turn ends (`Chat.TurnEnd`, hooked in `Palette.Show`, calls `Auto.Disarm`). Without a plan, each change has its card. `run_lisp` also needs `AggioLabsAssistantAutoLisp` and *Allow Lisp*. `drawing_info` gives Claude the mode (`auto_mode`), and `Palette.Refresh` shows it in the title of the palette, its mode bar and the Settings window.
 
-**Settings** (`SettingsWindow.cs`): `AGLBSETTINGS` shows every setting of the plug-in in one WPF window made in code (the mode, *Allow Lisp*, *Auto Lisp*), in French or English after the AutoCAD installed, in the colours of the palette (`Look.Apply`: the theme of the host, else the plain colours of the core). `ModeBar`, a line the plug-in puts on top of the `ChatView` in the `PaletteSet`, chooses the mode and opens the window.
+**Settings** (`SettingsWindow.cs`): `Aga-Settings` shows every setting of the plug-in in one WPF window made in code (the mode, *Allow Lisp*, *Auto Lisp*), in French or English after the AutoCAD installed, in the colours of the palette (`Look.Apply`: the theme of the host, else the plain colours of the core). `ModeBar`, a line the plug-in puts on top of the `ChatView` in the `PaletteSet`, chooses the mode and opens the window.
 
 ## My Commands
 
-The user's own requests are kept in `%APPDATA%\AggioLabs\Assistant\AutoCAD\MyCommands.json` (`MyCommands.cs`), written in `MyCommandsWindow` (`AGLBMYCOMMANDS`, *Edit* of the *My Commands* panel). The CUIx cannot hold a list that changes, so `MyRibbon.cs` adds to that panel, when AutoCAD is idle, a `RibbonCombo` of the commands (the current one) and a `RibbonSplitButton` *Run* (its icon embedded in the DLL) whose items send `AGLBRUNSELECTION`, `AGLBRUNSPACE`, `AGLBRUNDRAWING` or `AGLBRUNPROJECT`; checked again every 2 s, since AutoCAD rebuilds the ribbon when the workspace changes. Each sends the request to the palette after a line that names its scope. `project_info`, a read tool, lists the drawings open and the sheet sets open in the Sheet Set Manager (its COM objects, late bound) with their sheets; the tools still reach the active drawing only.
+The user's own requests are kept in `%APPDATA%\AggioLabs\Assistant\AutoCAD\MyCommands.json` (`MyCommands.cs`), written in `MyCommandsWindow` (`Aga-MyCommands`, *Edit* of the *My Commands* panel). The CUIx cannot hold a list that changes, so `MyRibbon.cs` adds to that panel, when AutoCAD is idle, a `RibbonCombo` of the commands (the current one) and a `RibbonSplitButton` *Run* (its icon embedded in the DLL) whose items send `Aga-RunSelection`, `Aga-RunSpace`, `Aga-RunDrawing` or `Aga-RunProject`; checked again every 2 s, since AutoCAD rebuilds the ribbon when the workspace changes. Each sends the request to the palette after a line that names its scope. `project_info`, a read tool, lists the drawings open and the sheet sets open in the Sheet Set Manager (its COM objects, late bound) with their sheets; the tools still reach the active drawing only.
 
 ## Quick actions
 
-The buttons of the *Selection* and *Drawing* panels are commands of `QuickActions.cs` (`AGLBFIXSELECTION`, `AGLBDESCRIBE`, `AGLBFIXTEXT`, `AGLBTRANSLATE`, `AGLBALIGN`, `AGLBDIMENSION`, `AGLBCOUNTBLOCKS`, `AGLBCLEANLAYERS`, `AGLBCHECKDRAWING`), each a question in English and French (`Ribbon.Language`). An action on the selection takes the PICKFIRST set, else asks for one, and keeps it with `Selection.Set` so `get_selection` gives it. `Palette.Send` sends the question with `ChatView.Ask` of the core (0.1.2 and later: at once, or once Claude Code is ready or the answer running ends); with an older core it fills the box of the palette and sends it by reflection. A new action is a row of `Actions`, a command, a row of `Ribbon.csv` and of each `Ribbon.<code>.csv`, and its icon.
+The buttons of the *Selection* and *Drawing* panels are commands of `QuickActions.cs` (`Aga-FixSelection`, `Aga-Describe`, `Aga-FixText`, `Aga-Translate`, `Aga-Align`, `Aga-Dimension`, `Aga-CountBlocks`, `Aga-CleanLayers`, `Aga-CheckDrawing`), each a question in English and French (`Ribbon.Language`). An action on the selection takes the PICKFIRST set, else asks for one, and keeps it with `Selection.Set` so `get_selection` gives it. `Palette.Send` sends the question with `ChatView.Ask` of the core (0.1.2 and later: at once, or once Claude Code is ready or the answer running ends); with an older core it fills the box of the palette and sends it by reflection. A new action is a row of `Actions`, a command, a row of `Ribbon.csv` and of each `Ribbon.<code>.csv`, and its icon.
 
 ## Extensions
 
-A Lisp program adds its tools while it is loaded, announced in each drawing with `(Agl:Extension name fn tools prompt)`: `fn` the name of its function (made callable by `vl-acad-defun`), `tools` and `prompt` its answers to *Tools* and *Prompt* (left out, the plug-in asks `fn`). The plug-in calls `(fn op args)` through `(Agl:Call fn op text)` of the Lisp side, the arguments as the text of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of `Application.Invoke`):
+A Lisp program adds its tools while it is loaded, announced in each drawing with `(Aga:Extension name fn tools prompt)`: `fn` the name of its function (made callable by `vl-acad-defun`), `tools` and `prompt` its answers to *Tools* and *Prompt* (left out, the plug-in asks `fn`). The plug-in calls `(fn op args)` through `(Aga:Call fn op text)` of the Lisp side, the arguments as the text of a Lisp expression (AutoLISP refuses a dotted pair inside the arguments of `Application.Invoke`):
 
 | op | args | Answer |
 |---|---|---|
@@ -87,16 +87,16 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Lisp functions
 
-- `(Agl:Show docs)`: shows the palette, `docs` the page of its *Open Docs* button (nil: the help).
-- `(Agl:Run input system model schema timeout)`: one request without the palette (`claude -p --output-format json`, isolated, `--no-session-persistence`, `--json-schema` when a schema is given). `(T text)` or `(nil error)`. Check `(if Agl:Run ...)` first.
-- `(Agl:Info)`: the state of the plug-in and of Claude Code, as `AGLBINFO` says it.
-- `(Agl:Extension name fn tools prompt)`: an extension, above.
-- `(Agl:Selection)`: the handles of the objects selected in the active drawing.
+- `(Aga:Show docs)`: shows the palette, `docs` the page of its *Open Docs* button (nil: the help).
+- `(Aga:Run input system model schema timeout)`: one request without the palette (`claude -p --output-format json`, isolated, `--no-session-persistence`, `--json-schema` when a schema is given). `(T text)` or `(nil error)`. Check `(if Aga:Run ...)` first.
+- `(Aga:Info)`: the state of the plug-in and of Claude Code, as `Aga-Info` says it.
+- `(Aga:Extension name fn tools prompt)`: an extension, above.
+- `(Aga:Selection)`: the handles of the objects selected in the active drawing.
 - `Dyl:AssistantShow`, `Dyl:ClaudeRun`, `Dyl:ClaudeInfo`: the names of DynALisp before, kept for one version.
 
 ## Commands
 
-`AGLBASSISTANT` shows the palette, `AGLBINFO` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `AGLBHELP` the help in the language of AutoCAD (`Help.cs`, `LOCALE`). `AGLBBUBBLES` opens the bubble diagram (`Bubbles.cs`), a web tool of its own in `Aggio-Labs/AggioBubbles`, published at its GitHub Pages address: the plug-in only opens its page in the default browser.
+`Aga-Assistant` shows the palette, `Aga-Info` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `Aga-Help` the help in the language of AutoCAD (`Help.cs`, `LOCALE`). `Aga-Bubbles` opens the bubble diagram (`Bubbles.cs`), a web tool of its own in `Aggio-Labs/AggioBubbles`, published at its GitHub Pages address: the plug-in only opens its page in the default browser.
 
 ## Setup, release and uninstall
 
