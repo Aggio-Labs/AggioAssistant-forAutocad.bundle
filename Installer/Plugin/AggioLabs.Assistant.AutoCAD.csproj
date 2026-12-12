@@ -60,14 +60,8 @@
     <EmbeddedResource Include="..\Ribbon\icons\Run_32.png" LogicalName="AggioLabs.Assistant.AutoCAD.Run_32.png" />
   </ItemGroup>
 
-  <!-- The core: its package by version once published; while both change together, the clone
-       of AggioAssistant-Core beside this one (CI clones the branch named in ci.yml), never
-       merged so. -->
-  <PropertyGroup>
-    <CoreProject>$(MSBuildThisFileDirectory)..\..\..\AggioAssistant-Core\src\AggioLabs.Assistant.Core\AggioLabs.Assistant.Core.csproj</CoreProject>
-  </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="$(CoreProject)" />
+    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.3.0" />
   </ItemGroup>
 
   <!-- Compile only: AutoCAD gives its own assemblies at run time. -->
