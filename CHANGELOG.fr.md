@@ -28,6 +28,10 @@ AggioAssistant a son propre onglet **AggioAssistant** dans le ruban, comme DynAL
 
 L'aide est aussi sur le web : [Guide de l'utilisateur d'AggioAssistant pour AutoCAD](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html).
 
+### Modèles locaux
+
+En plus de Claude, la palette propose des modèles qui tournent sur votre propre ordinateur, avec Ollama (gratuit, sans compte) : **Qwen3 8B**, **Qwen3 14B** et **Llama 3.1 8B**. Rien de ce que vous tapez ni de ce que contient le dessin ne quitte votre ordinateur. Choisissez-en un dans la liste en haut de la palette : elle vous aide à installer Ollama et à télécharger le modèle. Chaque changement s'affiche toujours d'abord sur une carte. Voir [Modèles locaux](https://aggio-labs.github.io/AggioAssistant-forAutocad.docs/fr/index.html#modeles-locaux) dans l'aide.
+
 ## 1.0.0
 
 ### AggioAssistant, à part entière

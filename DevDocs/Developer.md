@@ -29,6 +29,12 @@ The first message starts one Claude Code for the conversation (`Chat` of the cor
 
 The user signs in to the official Claude Code with their own Claude account: the plug-in never reads, copies or sends its credentials, never calls the API with them, never runs it with `--bare`. When `ANTHROPIC_API_KEY` is set, Claude Code bills that key, and the palette says so.
 
+## Other models
+
+The list of models comes from `ModelCatalog` of the core: Claude Sonnet and Opus through Claude Code, and the local models of Ollama (Qwen3 8B, Qwen3 14B, Llama 3.1 8B) through `ApiChat`, which runs the loop of the agent itself: the conversation and the tools go to `http://localhost:11434/api/chat` (context of 16k, the thinking of Qwen3 off), each tool the model asks for runs through `ToolCalls.Run`, as for any MCP client. `capture_view` (`ToolSpec.Image`) is given only to a model that sees images. The banner of the palette offers *Install Ollama* (its page) or *Download model* (`ollama pull <model>` in a console).
+
+GPT of OpenAI is prepared but hidden: it shows only when `AggioLabsAssistantPreview` is `1` (`(setenv "AggioLabsAssistantPreview" "1")`, then AutoCAD started again), with *OpenAI API key...* and *Allow pay-per-use billing* in the menu of the palette. The key is kept encrypted for the Windows user (DPAPI, `OpenAI.key` of the working folder) and GPT is refused while pay-per-use billing is off. The model chosen and that box are in `Preferences.json` of the working folder.
+
 ## The tools of the drawing
 
 The MCP server of the core listens on `http://127.0.0.1:<free port>/mcp/`, a new token at each start (401 without it, 403 for a request from a web page). `Host.cs` runs each tool on the main thread of AutoCAD: a read in a transaction that changes nothing, at any time; a write in the command context (`ExecuteInCommandContextAsync`) between `_.UNDO _Begin` and `_End`, one U, refused while a command runs (`CMDACTIVE`) or when the active drawing is not the one approved.
@@ -52,7 +58,7 @@ A list gives 200 items a page at most, a write 500 objects at most; an item that
 
 ## Approval
 
-Before a tool that writes, Claude Code calls `approve`. `Approvals` of the core asks the host whether to refuse it before any card (`IHost.Refuse`: `run_lisp` while *Allow Lisp* is off), then for its card (`Tools.Summary`, or *Card* of an extension). `Palette.Ask` shows the card (the sentence, the drawing, the command line, the whole code of `run_lisp`; *Allow*, *Allow for this chat*, *Deny*) and highlights the objects it changes, 9 minutes at most. The tool then runs in that drawing only. *Allow for this chat* is never offered for `run_command` and `run_lisp`.
+Before a tool that writes, Claude Code calls `approve`; another model, or another MCP client, gets the same card when the tool is called (`Approvals.Ensure` in `ToolCalls.Run`). `Approvals` of the core asks the host whether to refuse it before any card (`IHost.Refuse`: `run_lisp` while *Allow Lisp* is off), then for its card (`Tools.Summary`, or *Card* of an extension). `Palette.Ask` shows the card (the sentence, the drawing, the command line, the whole code of `run_lisp`; *Allow*, *Allow for this chat*, *Deny*) and highlights the objects it changes, 9 minutes at most. The tool then runs in that drawing only. *Allow for this chat* is never offered for `run_command` and `run_lisp`.
 
 **Auto mode** (`QuickActions.cs`, class `Auto`; setting `AggioLabsAssistantAuto`: `1` Auto, `2` Auto with plan). `AutoCadHost.Ask` returns *allow* without a card when `Auto.Allows(tool)`, and writes the title of the card on the command line. With plan, `propose_plan` (a tool that writes nothing, `Writes` so it goes through `approve`) shows the steps on one card without *Allow for this chat*; once allowed, `Auto.Arm` lets the changes through until the turn ends (`Chat.TurnEnd`, hooked in `Palette.Show`, calls `Auto.Disarm`). Without a plan, each change has its card. `run_lisp` also needs `AggioLabsAssistantAutoLisp` and *Allow Lisp*. `drawing_info` gives Claude the mode (`auto_mode`), and `Palette.Refresh` shows it in the title of the palette, its mode bar and the Settings window.
 

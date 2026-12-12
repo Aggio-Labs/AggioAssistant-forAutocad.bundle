@@ -61,7 +61,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.1.1" />
+    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.3.0" />
   </ItemGroup>
 
   <!-- Compile only: AutoCAD gives its own assemblies at run time. -->

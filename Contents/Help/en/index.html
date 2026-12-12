@@ -14,12 +14,12 @@
 <main>
 <h1>AggioAssistant</h1>
 <p>Ask Claude about AutoCAD, AutoLISP and your drawing, in a palette beside it. It reads the drawing and can change it for you, once you say yes.</p>
-<p class="note">What you type, and what the Assistant reads in the drawing, is sent to Anthropic by Claude Code, under your account. Do not paste anything that must stay on your computer.</p>
+<p class="note">With Claude, what you type, and what the Assistant reads in the drawing, is sent to Anthropic by Claude Code, under your account. Do not paste anything that must stay on your computer, or choose a local model: it never leaves your computer.</p>
 
 <h2>Requirements</h2>
 <ul>
 <li>AutoCAD 2025 or later for Windows, or one of its verticals (AutoCAD Architecture...).</li>
-<li>Claude Code, signed in with your own Claude account, and an internet connection.</li>
+<li>Claude Code, signed in with your own Claude account, and an internet connection; or, for a local model, Ollama (free, no account).</li>
 </ul>
 
 <h2>How To Use</h2>
@@ -43,6 +43,19 @@
 <li>In the Auto mode, AutoLISP is still asked, unless you also turn on <em>Auto Lisp</em> in the <em>&hellip;</em> button.</li>
 <li><em>Settings</em>, on the ribbon or on top of the palette, shows every setting of the Assistant in one window.</li>
 <li>Other programs can add what they know: with DynALisp, the Assistant also knows its materials, assemblies and presets.</li>
+</ul>
+
+<h2 id="local-models">Local Models</h2>
+<p>Besides Claude, the list at the top of the palette has models that run on your own computer: <em>Qwen3 8B</em>, <em>Qwen3 14B</em> and <em>Llama 3.1 8B</em>. Nothing you type or the drawing holds leaves your computer, and they cost nothing.</p>
+<ol>
+<li>Choose one in the list. The first time, click <em>Install Ollama</em>, install it and start it, then <em>Check again</em>.</li>
+<li>Click <em>Download model</em>: a window downloads it (a few GB, once). Then click <em>Check again</em>.</li>
+<li>Ask as with Claude. Changes are shown on the same cards.</li>
+</ol>
+<ul>
+<li>They are slower than Claude and make more mistakes, above all on long tasks: read each card well. <em>Qwen3 8B</em> is the best start; <em>Qwen3 14B</em> is better, for a computer with a strong graphics card.</li>
+<li>They do not see the view: they read the drawing only.</li>
+<li>Going from Claude to a local model, or back, starts a new chat.</li>
 </ul>
 
 <h2>Commands</h2>
@@ -71,6 +84,7 @@
 <ul>
 <li>A change waits while a command runs.</li>
 <li>The palette is in English.</li>
+<li>A local model needs a recent computer: on an older one, an answer can take minutes.</li>
 </ul>
 
 <h2>Uninstall</h2>

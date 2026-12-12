@@ -14,12 +14,12 @@
 <main>
 <h1>AggioAssistant</h1>
 <p>Posez vos questions à Claude sur AutoCAD, AutoLISP et votre dessin, dans une palette à côté. Il lit le dessin et peut le modifier pour vous, une fois que vous dites oui.</p>
-<p class="note">Ce que vous tapez, et ce que l'Assistant lit dans le dessin, est envoyé à Anthropic par Claude Code, sous votre compte. Ne collez rien qui doit rester sur votre ordinateur.</p>
+<p class="note">Avec Claude, ce que vous tapez, et ce que l'Assistant lit dans le dessin, est envoyé à Anthropic par Claude Code, sous votre compte. Ne collez rien qui doit rester sur votre ordinateur, ou choisissez un modèle local : rien ne quitte votre ordinateur.</p>
 
 <h2>Requis</h2>
 <ul>
 <li>AutoCAD 2025 ou plus récent pour Windows, ou l'un de ses verticaux (AutoCAD Architecture...).</li>
-<li>Claude Code, connecté à votre propre compte Claude, et une connexion Internet.</li>
+<li>Claude Code, connecté à votre propre compte Claude, et une connexion Internet ; ou, pour un modèle local, Ollama (gratuit, sans compte).</li>
 </ul>
 
 <h2>Utilisation</h2>
@@ -43,6 +43,19 @@
 <li>En mode auto, l'AutoLISP est toujours demandé, sauf si vous activez aussi <em>Auto Lisp</em> dans le bouton <em>&hellip;</em>.</li>
 <li><em>Réglages</em>, dans le ruban ou en haut de la palette, montre tous les réglages de l'Assistant dans une fenêtre.</li>
 <li>D'autres programmes peuvent ajouter ce qu'ils savent : avec DynALisp, l'Assistant connaît aussi ses matériaux, assemblages et presets.</li>
+</ul>
+
+<h2 id="modeles-locaux">Modèles locaux</h2>
+<p>En plus de Claude, la liste en haut de la palette propose des modèles qui tournent sur votre propre ordinateur : <em>Qwen3 8B</em>, <em>Qwen3 14B</em> et <em>Llama 3.1 8B</em>. Rien de ce que vous tapez ni de ce que contient le dessin ne quitte votre ordinateur, et ils ne coûtent rien.</p>
+<ol>
+<li>Choisissez-en un dans la liste. La première fois, cliquez sur <em>Install Ollama</em>, installez-le et lancez-le, puis sur <em>Check again</em>.</li>
+<li>Cliquez sur <em>Download model</em> : une fenêtre le télécharge (quelques Go, une seule fois). Puis cliquez sur <em>Check again</em>.</li>
+<li>Posez vos questions comme avec Claude. Les changements s'affichent sur les mêmes cartes.</li>
+</ol>
+<ul>
+<li>Ils sont plus lents que Claude et se trompent plus souvent, surtout sur les longues tâches : lisez bien chaque carte. <em>Qwen3 8B</em> est le meilleur point de départ ; <em>Qwen3 14B</em> est meilleur, pour un ordinateur avec une bonne carte graphique.</li>
+<li>Ils ne voient pas la vue : ils lisent seulement le dessin.</li>
+<li>Passer de Claude à un modèle local, ou l'inverse, commence une nouvelle conversation.</li>
 </ul>
 
 <h2>Commandes</h2>
@@ -71,6 +84,7 @@
 <ul>
 <li>Un changement attend pendant qu'une commande tourne.</li>
 <li>La palette est en anglais.</li>
+<li>Un modèle local demande un ordinateur récent : sur un plus ancien, une réponse peut prendre plusieurs minutes.</li>
 </ul>
 
 <h2>Désinstaller</h2>
