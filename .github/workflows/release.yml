@@ -2,7 +2,7 @@
 # builds the bundle and its setup (Installer/Build.ps1) and publishes the release to the public
 # releases repository (Aggio-Labs/AggioAssistant-forAutocad, as DynALisp.bundle publishes to
 # DynALisp), with the setup and What's New (CHANGELOG.md, CHANGELOG.fr.md) as assets and the
-# section of the version as notes. AGLBINFO reads the latest release there (Updates.cs).
+# section of the version as notes. Aga-Info reads the latest release there (Updates.cs).
 #
 # Publishing to the other repository needs the RELEASE_TOKEN secret: a fine-grained token of
 # the Aggio-Labs organization with Contents: Read and write on AggioAssistant-forAutocad only. Run it

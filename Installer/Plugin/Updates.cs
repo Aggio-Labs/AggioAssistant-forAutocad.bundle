@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// AGLBINFO asks GitHub for the latest release of the plug-in (the releases of its repository,
+// Aga-Info asks GitHub for the latest release of the plug-in (the releases of its repository,
 // published by .github/workflows/release.yml from a tag v<version>) and says when it is newer
-// than the one loaded, with the page of its setup. Asked only when the user types AGLBINFO,
+// than the one loaded, with the page of its setup. Asked only when the user types Aga-Info,
 // never in the background; nothing is sent but the request itself (no name, no drawing, no
 // setting). The setup is run by the user: the plug-in never installs anything by itself. A git
 // clone of the repository is not asked about: it is updated with git pull.
@@ -47,7 +47,7 @@ namespace AggioLabs.Assistant.AutoCAD
             catch { return false; }
         }
 
-        // The line of AGLBINFO: the new version and its page, "up to date", or "unknown" when
+        // The line of Aga-Info: the new version and its page, "up to date", or "unknown" when
         // GitHub could not be reached (offline, no release yet); for a git clone, how to update it.
         public static string Line(Version current)
         {

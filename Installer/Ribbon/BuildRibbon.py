@@ -64,6 +64,11 @@ def rows(path):
         return [r for r in csv.DictReader(f, delimiter=';') if any((v or '').strip() for v in r.values())]
 
 
+def uid_of(command):
+    # the part of a UID named after a command: Aga-FixText -> AGAFIXTEXT (the UIDs keep AGLB_)
+    return command.upper().replace('-', '')
+
+
 def key(name):
     return ''.join(c for c in name.upper() if c.isalnum())
 
@@ -86,7 +91,7 @@ def panels():
 def build():
     macros, images, sources, refs = [], {}, [], []
     for b in BUTTONS:
-        cmd, icon = b['Command'].upper(), b['Icon']
+        cmd, icon = uid_of(b['Command']), b['Icon']
         small, large = 'AGLB_%s_16.png' % icon.upper(), 'AGLB_%s_32.png' % icon.upper()
         for name, size in ((small, 16), (large, 32)):
             with open(os.path.join(HERE, 'icons', '%s_%d.png' % (icon, size)), 'rb') as f:
@@ -97,7 +102,7 @@ def build():
             '        <Revision MajorVersion="16" MinorVersion="2" UserVersion="1" />',
             '        ' + REV,
             '        <Name xlate="true" UID="XLS_AGLB_MM_%s">%s</Name>' % (cmd, escape(b['Name'])),
-            '        <Command>%s</Command>' % escape('^C^C' + cmd),
+            '        <Command>%s</Command>' % escape('^C^C' + b['Command']),
             '        <HelpString xlate="true" UID="XLS_AGLB_HS_%s">%s</HelpString>' % (cmd, escape(b['Description'])),
             '        <SmallImage Name="%s" />' % small,
             '        <LargeImage Name="%s" />' % large,
@@ -107,7 +112,7 @@ def build():
         uid = 'RBN_AGLB_PANEL_' + key(name)
         buttons = []
         for b in items:
-            cmd = b['Command'].upper()
+            cmd = uid_of(b['Command'])
             style = 'SmallWithText' if (b.get('Size') or '').strip().lower() == 'small' else 'LargeWithText'
             buttons.append('\n'.join([
                 '        <RibbonCommandButton UID="RBN_AGLB_CMD_%s" Id="AcRibbonCommandButton" Text="%s" '
@@ -171,7 +176,7 @@ def translations():
             if not ADDINS:
                 add('RBN_AGLB_PANEL_' + key(name), 'Panel:' + name, name)
         for b in BUTTONS:
-            add('RBN_AGLB_CMD_' + b['Command'].upper(), b['Command'], b['Name'])
+            add('RBN_AGLB_CMD_' + uid_of(b['Command']), b['Command'], b['Name'])
         target = os.path.join(RES, 'AggioAssistant.Ribbon.%s.csv' % code)
         text = '\ufeff' + '\n'.join(out) + '\n'
         old = None

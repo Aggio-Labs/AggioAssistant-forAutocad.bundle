@@ -1,6 +1,6 @@
 <!--
-  AggioLabs.Assistant.AutoCAD - AggioAssistant in AutoCAD: its palette (AGLBASSISTANT),
-  the requests of other programs ((Agl:Run ...)) and the tools of the drawing, on the
+  AggioLabs.Assistant.AutoCAD - AggioAssistant in AutoCAD: its palette (Aga-Assistant),
+  the requests of other programs ((Aga:Run ...)) and the tools of the drawing, on the
   core shared with the other plug-ins (the package AggioLabs.Assistant.Core): Claude Code,
   installed and signed in by the user (their own Claude account), the conversation, the MCP
   server and the approval of each change.

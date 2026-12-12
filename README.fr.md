@@ -27,7 +27,7 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 
 3. Démarrez AutoCAD et acceptez l'avertissement de sécurité s'il demande de charger AggioAssistant. L'onglet **AggioAssistant** est dans le ruban.
 
-**Mises à jour :** fermez AutoCAD (il garde les DLL ouvertes), `git pull`, puis redémarrez AutoCAD. Pour essayer une branche de travail : `git checkout <branche>`, puis `git pull`. Les DLL et le CUIx sont commis, donc un clone tourne sans rien construire ; `AGLBINFO` dit que le plug-in est un clone et ne cherche pas de nouvelle version.
+**Mises à jour :** fermez AutoCAD (il garde les DLL ouvertes), `git pull`, puis redémarrez AutoCAD. Pour essayer une branche de travail : `git checkout <branche>`, puis `git pull`. Les DLL et le CUIx sont commis, donc un clone tourne sans rien construire ; `Aga-Info` dit que le plug-in est un clone et ne cherche pas de nouvelle version.
 
 ## Ce qu'il fait
 
@@ -38,8 +38,8 @@ Comme [DynALisp](https://github.com/samagior/DynALisp.bundle), le plug-in est d�
 - **Mes commandes** : l'utilisateur écrit et enregistre ses propres demandes, en choisit une dans une liste du ruban et l'exécute sur la sélection, l'espace courant, le dessin ou le projet (jeu de feuilles et dessins ouverts, lus par `project_info`).
 - **Mode auto**, sur demande : les changements et les commandes AutoCAD passent sans carte, chacun dit sur la ligne de commande et annulé d'un `U` ; *Auto avec plan* demande d'abord le plan de la requête, sur une carte. L'AutoLISP reste demandé sauf si *Auto Lisp* est aussi activé.
 - **AutoLISP en option** : l'outil `run_lisp` attend le réglage *Allow Lisp*, éteint à l'installation, dans le menu de la palette.
-- **Une requête unique** en Lisp (`Agl:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
-- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(Agl:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
+- **Une requête unique** en Lisp (`Aga:Run`), utilisée par d'autres programmes comme Text Fix de DynALisp.
+- **Des extensions** : un programme Lisp ou .NET s'annonce avec `(Aga:Extension ...)` et ajoute ses outils et ses instructions à la conversation. [DynALisp](https://github.com/samagior/DynALisp) est la première extension (matériaux, assemblages, préréglages, Quick Draw).
 
 Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisateur, jamais avec une clé d'API ; il n'atteint le dessin que par le serveur MCP du plug-in sur `127.0.0.1`, avec un jeton propre à chaque session. Rien n'est modifié dans le dessin sans l'approbation de l'utilisateur.
 
@@ -47,25 +47,25 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 
 | Commande | Rôle |
 |---|---|
-| `AGLBASSISTANT` | Ouvre la palette |
-| `AGLBAUTO` | Active ou désactive le mode auto |
-| `AGLBAUTOPLAN` | Active ou désactive le mode auto avec plan |
-| `AGLBFIXSELECTION` | Demande de corriger les erreurs de dessin de la sélection |
-| `AGLBDESCRIBE` | Demande ce que sont les objets sélectionnés |
-| `AGLBFIXTEXT` | Demande de corriger l'orthographe des textes sélectionnés |
-| `AGLBTRANSLATE` | Demande de traduire les textes sélectionnés entre le français et l'anglais |
-| `AGLBALIGN` | Demande de redresser et d'aligner la sélection |
-| `AGLBDIMENSION` | Demande de coter la sélection |
-| `AGLBCOUNTBLOCKS` | Demande de compter les blocs de la sélection ou du dessin |
-| `AGLBCLEANLAYERS` | Demande de nettoyer les calques |
-| `AGLBCHECKDRAWING` | Demande de vérifier les problèmes courants du dessin |
-| `AGLBSETTINGS` | Montre tous les réglages de l'Assistant dans une fenêtre |
-| `AGLBMYCOMMANDS` | Écrit, enregistre et exécute vos propres demandes |
-| `AGLBINFO` | Montre l'état du plug-in et de Claude Code |
-| `AGLBBUBBLES` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |
-| `AGLBHELP` | Ouvre l'aide |
+| `Aga-Assistant` | Ouvre la palette |
+| `Aga-Auto` | Active ou désactive le mode auto |
+| `Aga-AutoPlan` | Active ou désactive le mode auto avec plan |
+| `Aga-FixSelection` | Demande de corriger les erreurs de dessin de la sélection |
+| `Aga-Describe` | Demande ce que sont les objets sélectionnés |
+| `Aga-FixText` | Demande de corriger l'orthographe des textes sélectionnés |
+| `Aga-Translate` | Demande de traduire les textes sélectionnés entre le français et l'anglais |
+| `Aga-Align` | Demande de redresser et d'aligner la sélection |
+| `Aga-Dimension` | Demande de coter la sélection |
+| `Aga-CountBlocks` | Demande de compter les blocs de la sélection ou du dessin |
+| `Aga-CleanLayers` | Demande de nettoyer les calques |
+| `Aga-CheckDrawing` | Demande de vérifier les problèmes courants du dessin |
+| `Aga-Settings` | Montre tous les réglages de l'Assistant dans une fenêtre |
+| `Aga-MyCommands` | Écrit, enregistre et exécute vos propres demandes |
+| `Aga-Info` | Montre l'état du plug-in et de Claude Code |
+| `Aga-Bubbles` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |
+| `Aga-Help` | Ouvre l'aide |
 
-Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Autodesk.
+Le préfixe `Aga-` reste à enregistrer auprès d'Autodesk.
 
 ## Organisation
 

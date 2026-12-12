@@ -15,7 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
 // The bubble diagram (Organigramme a bulles) is a web tool of its own, in its own repository
-// (Aggio-Labs/AggioBubbles), independent of the plug-in: AGLBBUBBLES and its button only open
+// (Aggio-Labs/AggioBubbles), independent of the plug-in: Aga-Bubbles and its button only open
 // its page in the default browser. Its projects stay in that browser.
 
 using System.Diagnostics;

@@ -18,12 +18,12 @@
 // A command of the user is a name and a request written once (Renumber the doors...), kept in
 // %APPDATA%\AggioLabs\Assistant\AutoCAD\MyCommands.json ({"commands":[{"name","text"}],
 // "current":name}), for every drawing. The My Commands panel of the ribbon holds:
-//   - Edit (AGLBMYCOMMANDS, in the CUIx): the window where they are written, saved, deleted
+//   - Edit (Aga-MyCommands, in the CUIx): the window where they are written, saved, deleted
 //     and run (MyCommandsWindow);
 //   - the list of the commands and Run, a split button: on the selection, the current space,
 //     the drawing or the project; both put on the panel by the plug-in (Ribbon.cs, MyRibbon),
-//     since the CUIx cannot hold a list that changes. Run sends AGLBRUNSELECTION,
-//     AGLBRUNSPACE, AGLBRUNDRAWING or AGLBRUNPROJECT, which send the current command.
+//     since the CUIx cannot hold a list that changes. Run sends Aga-RunSelection,
+//     Aga-RunSpace, Aga-RunDrawing or Aga-RunProject, which send the current command.
 // Running one sends its request to the palette as a quick action does (QuickActions.cs), with
 // the scope said before it: its changes still go through their card, or the Auto mode.
 //
@@ -163,17 +163,17 @@ namespace AggioLabs.Assistant.AutoCAD
     {
         const CommandFlags Flags = CommandFlags.Modal | CommandFlags.UsePickSet | CommandFlags.Redraw;
 
-        [CommandMethod("AGLBMYCOMMANDS")]
+        [CommandMethod("Aga-MyCommands")]
         public void Edit()
         {
             try { MyCommandsWindow.Open(); }
             catch (System.Exception e) { Bridge.Say("\n--> Unable to show My Commands: " + e.Message); }
         }
 
-        [CommandMethod("AGLBRUNSELECTION", Flags)] public void OnSelection() => MyCommands.Run(Scope.Selection);
-        [CommandMethod("AGLBRUNSPACE", Flags)] public void OnSpace() => MyCommands.Run(Scope.Space);
-        [CommandMethod("AGLBRUNDRAWING", Flags)] public void OnDrawing() => MyCommands.Run(Scope.Drawing);
-        [CommandMethod("AGLBRUNPROJECT", Flags)] public void OnProject() => MyCommands.Run(Scope.Project);
+        [CommandMethod("Aga-RunSelection", Flags)] public void OnSelection() => MyCommands.Run(Scope.Selection);
+        [CommandMethod("Aga-RunSpace", Flags)] public void OnSpace() => MyCommands.Run(Scope.Space);
+        [CommandMethod("Aga-RunDrawing", Flags)] public void OnDrawing() => MyCommands.Run(Scope.Drawing);
+        [CommandMethod("Aga-RunProject", Flags)] public void OnProject() => MyCommands.Run(Scope.Project);
     }
 
     // project_info: the drawings open and the sheets of the sheet sets open in the Sheet Set

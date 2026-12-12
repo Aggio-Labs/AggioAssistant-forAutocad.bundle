@@ -27,7 +27,7 @@ As [DynALisp](https://github.com/samagior/DynALisp.bundle), the plug-in is split
 
 3. Start AutoCAD and accept the security prompt if it asks to load AggioAssistant. The **AggioAssistant** tab is on the ribbon.
 
-**Updates:** close AutoCAD (it keeps the DLLs open), `git pull`, start AutoCAD again. To try a work branch: `git checkout <branch>`, then `git pull`. The DLLs and the CUIx are committed, so a clone runs without building anything; `AGLBINFO` says the plug-in is a clone and looks for no release.
+**Updates:** close AutoCAD (it keeps the DLLs open), `git pull`, start AutoCAD again. To try a work branch: `git checkout <branch>`, then `git pull`. The DLLs and the CUIx are committed, so a clone runs without building anything; `Aga-Info` says the plug-in is a clone and looks for no release.
 
 ## What it does
 
@@ -38,8 +38,8 @@ As [DynALisp](https://github.com/samagior/DynALisp.bundle), the plug-in is split
 - **My Commands**: the user writes and saves their own requests, picks one in a list of the ribbon and runs it on the selection, the current space, the drawing or the project (sheet set and open drawings, read by `project_info`).
 - **Auto mode**, opt-in: the changes and AutoCAD commands go through without a card, each one said on the command line and undone by one `U`; *Auto with plan* asks the plan of the request first, on one card. AutoLISP stays asked unless *Auto Lisp* is on too.
 - **Optional AutoLISP**: the `run_lisp` tool waits for the *Allow Lisp* setting, off on installation, in the palette menu.
-- **A single request** in Lisp (`Agl:Run`), used by other programs such as DynALisp's Text Fix.
-- **Extensions**: a Lisp or .NET program registers with `(Agl:Extension ...)` and adds its tools and instructions to the conversation. [DynALisp](https://github.com/samagior/DynALisp) is the first extension (materials, assemblies, presets, Quick Draw).
+- **A single request** in Lisp (`Aga:Run`), used by other programs such as DynALisp's Text Fix.
+- **Extensions**: a Lisp or .NET program registers with `(Aga:Extension ...)` and adds its tools and instructions to the conversation. [DynALisp](https://github.com/samagior/DynALisp) is the first extension (materials, assemblies, presets, Quick Draw).
 
 Claude Code runs isolated, signed in with the user's own Claude account, never with an API key; it reaches the drawing only through the plug-in's MCP server on `127.0.0.1`, with a token of its own for each session. Nothing in the drawing is changed without the user's approval.
 
@@ -47,25 +47,25 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 
 | Command | Role |
 |---|---|
-| `AGLBASSISTANT` | Opens the palette |
-| `AGLBAUTO` | Turns the Auto mode on or off |
-| `AGLBAUTOPLAN` | Turns the Auto mode with plan on or off |
-| `AGLBFIXSELECTION` | Asks to fix the drafting errors of the selection |
-| `AGLBDESCRIBE` | Asks what the selected objects are |
-| `AGLBFIXTEXT` | Asks to correct the spelling of the selected texts |
-| `AGLBTRANSLATE` | Asks to translate the selected texts between English and French |
-| `AGLBALIGN` | Asks to straighten and line up the selection |
-| `AGLBDIMENSION` | Asks to dimension the selection |
-| `AGLBCOUNTBLOCKS` | Asks to count the blocks of the selection or of the drawing |
-| `AGLBCLEANLAYERS` | Asks to clean up the layers |
-| `AGLBCHECKDRAWING` | Asks to check the drawing for common problems |
-| `AGLBSETTINGS` | Shows every setting of the Assistant in one window |
-| `AGLBMYCOMMANDS` | Writes, saves and runs your own requests |
-| `AGLBINFO` | Shows the state of the plug-in and of Claude Code |
-| `AGLBBUBBLES` | Opens the bubble diagram of Aggio Labs in the browser |
-| `AGLBHELP` | Opens the help |
+| `Aga-Assistant` | Opens the palette |
+| `Aga-Auto` | Turns the Auto mode on or off |
+| `Aga-AutoPlan` | Turns the Auto mode with plan on or off |
+| `Aga-FixSelection` | Asks to fix the drafting errors of the selection |
+| `Aga-Describe` | Asks what the selected objects are |
+| `Aga-FixText` | Asks to correct the spelling of the selected texts |
+| `Aga-Translate` | Asks to translate the selected texts between English and French |
+| `Aga-Align` | Asks to straighten and line up the selection |
+| `Aga-Dimension` | Asks to dimension the selection |
+| `Aga-CountBlocks` | Asks to count the blocks of the selection or of the drawing |
+| `Aga-CleanLayers` | Asks to clean up the layers |
+| `Aga-CheckDrawing` | Asks to check the drawing for common problems |
+| `Aga-Settings` | Shows every setting of the Assistant in one window |
+| `Aga-MyCommands` | Writes, saves and runs your own requests |
+| `Aga-Info` | Shows the state of the plug-in and of Claude Code |
+| `Aga-Bubbles` | Opens the bubble diagram of Aggio Labs in the browser |
+| `Aga-Help` | Opens the help |
 
-The `AGLB` prefix is provisional until it is registered with Autodesk.
+The `Aga-` prefix is still to be registered with Autodesk.
 
 ## Layout
 

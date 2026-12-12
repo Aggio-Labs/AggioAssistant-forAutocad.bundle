@@ -6,18 +6,18 @@ RBN_AGLB_PANEL_DRAWING;Drawing;Dessin;
 RBN_AGLB_PANEL_DESIGN;Design;Conception;
 RBN_AGLB_PANEL_MYCOMMANDS;My Commands;Mes commandes;
 RBN_AGLB_PANEL_HELP;Help;Aide;
-RBN_AGLB_CMD_AGLBASSISTANT;AggioAssistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
-RBN_AGLB_CMD_AGLBSETTINGS;Settings;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
-RBN_AGLB_CMD_AGLBINFO;Info;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
-RBN_AGLB_CMD_AGLBFIXSELECTION;Fix Selection;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
-RBN_AGLB_CMD_AGLBDESCRIBE;Describe;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
-RBN_AGLB_CMD_AGLBFIXTEXT;Fix Texts;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.
-RBN_AGLB_CMD_AGLBTRANSLATE;Translate;Traduire;Demande à l'Assistant de traduire les textes sélectionnés entre le français et l'anglais.
-RBN_AGLB_CMD_AGLBALIGN;Align;Aligner;Demande à l'Assistant de redresser et d'aligner les objets sélectionnés.
-RBN_AGLB_CMD_AGLBDIMENSION;Dimension;Coter;Demande à l'Assistant d'ajouter les cotes principales des objets sélectionnés.
-RBN_AGLB_CMD_AGLBCOUNTBLOCKS;Count Blocks;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
-RBN_AGLB_CMD_AGLBCLEANLAYERS;Clean Layers;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
-RBN_AGLB_CMD_AGLBCHECKDRAWING;Check Drawing;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
-RBN_AGLB_CMD_AGLBBUBBLES;Bubble Diagram;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.
-RBN_AGLB_CMD_AGLBMYCOMMANDS;Edit;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
-RBN_AGLB_CMD_AGLBHELP;Help;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.
+RBN_AGLB_CMD_AGAASSISTANT;AggioAssistant;AggioAssistant;Ouvre la palette d'AggioAssistant : interrogez Claude sur AutoCAD, AutoLISP ou le dessin.
+RBN_AGLB_CMD_AGASETTINGS;Settings;Réglages;Tous les réglages d'AggioAssistant dans une fenêtre : le mode auto, Auto Lisp et Autoriser Lisp.
+RBN_AGLB_CMD_AGAINFO;Info;Infos;La version d'AggioAssistant, celle de Claude Code et si vous êtes connecté, et si une nouvelle version est sortie.
+RBN_AGLB_CMD_AGAFIXSELECTION;Fix Selection;Corriger la sélection;Demande à l'Assistant de vérifier les erreurs de dessin des objets sélectionnés et de les corriger.
+RBN_AGLB_CMD_AGADESCRIBE;Describe;Décrire;Demande à l'Assistant ce que sont les objets sélectionnés, leurs calques, leurs dimensions et ce qu'ils ont d'inhabituel.
+RBN_AGLB_CMD_AGAFIXTEXT;Fix Texts;Corriger les textes;Demande à l'Assistant de corriger l'orthographe et la grammaire des textes sélectionnés.
+RBN_AGLB_CMD_AGATRANSLATE;Translate;Traduire;Demande à l'Assistant de traduire les textes sélectionnés entre le français et l'anglais.
+RBN_AGLB_CMD_AGAALIGN;Align;Aligner;Demande à l'Assistant de redresser et d'aligner les objets sélectionnés.
+RBN_AGLB_CMD_AGADIMENSION;Dimension;Coter;Demande à l'Assistant d'ajouter les cotes principales des objets sélectionnés.
+RBN_AGLB_CMD_AGACOUNTBLOCKS;Count Blocks;Compter les blocs;Demande à l'Assistant de compter par nom les blocs de la sélection, ou du dessin.
+RBN_AGLB_CMD_AGACLEANLAYERS;Clean Layers;Nettoyer les calques;Demande à l'Assistant de trouver les calques inutilisés et les objets sur le mauvais calque, puis de les nettoyer.
+RBN_AGLB_CMD_AGACHECKDRAWING;Check Drawing;Vérifier le dessin;Demande à l'Assistant de vérifier les problèmes courants du dessin et comment corriger chacun.
+RBN_AGLB_CMD_AGABUBBLES;Bubble Diagram;Organigramme à bulles;Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur : le programme d'un bâtiment, ses pièces et leurs liens, et le plan schématique qui en découle.
+RBN_AGLB_CMD_AGAMYCOMMANDS;Edit;Modifier;Écrivez et enregistrez vos propres demandes à l'Assistant, puis choisissez-en une dans la liste à côté et exécutez-la sur la sélection, l'espace courant, le dessin ou le projet.
+RBN_AGLB_CMD_AGAHELP;Help;Aide;Ouvre l'aide d'AggioAssistant pour AutoCAD.

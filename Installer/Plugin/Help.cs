@@ -16,7 +16,7 @@
 //
 // The help installed with the plug-in (bundle\Contents\Help\<lang>\index.html, English and
 // French), in the language of AutoCAD (LOCALE: FRA opens the French one, any other the
-// English one). AGLBHELP and the Help button of the panel open it, and so does the Open Docs
+// English one). Aga-Help and the Help button of the panel open it, and so does the Open Docs
 // button of the palette, unless the program that showed the palette gave its own page.
 
 using System;

@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// AGLBSETTINGS (the Settings button of the ribbon, and the Settings button of the palette)
+// Aga-Settings (the Settings button of the ribbon, and the Settings button of the palette)
 // shows every setting of the Assistant in one window: the mode (Ask each change, Auto, Auto
 // with plan), Auto Lisp, Allow Lisp, then the help. Each choice is saved at once (Settings.cs),
 // as the menu of the palette does, and what changes it elsewhere is shown when the window is

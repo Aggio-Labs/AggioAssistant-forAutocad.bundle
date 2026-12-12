@@ -15,7 +15,7 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// AGLBMYCOMMANDS (Edit, on the My Commands panel): the commands on the left, the one chosen on
+// Aga-MyCommands (Edit, on the My Commands panel): the commands on the left, the one chosen on
 // the right (its name, its request), New, Save, Delete, then Run on a scope. The command chosen
 // here is the current one of the list of the ribbon. In French or English after AutoCAD, in the
 // colours of the palette (Look).
@@ -195,7 +195,7 @@ namespace AggioLabs.Assistant.AutoCAD
         {
             var c = Save();
             if (c == null) return;
-            var cmd = new[] { "AGLBRUNSELECTION", "AGLBRUNSPACE", "AGLBRUNDRAWING", "AGLBRUNPROJECT" }[Math.Max(0, _scope.SelectedIndex)];
+            var cmd = new[] { "Aga-RunSelection", "Aga-RunSpace", "Aga-RunDrawing", "Aga-RunProject" }[Math.Max(0, _scope.SelectedIndex)];
             MyRibbon.Send(cmd);
         }
     }

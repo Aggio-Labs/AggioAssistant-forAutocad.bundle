@@ -15,11 +15,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 //
-// The CUIx holds the My Commands panel and its Edit button (AGLBMYCOMMANDS); a list that the
+// The CUIx holds the My Commands panel and its Edit button (Aga-MyCommands); a list that the
 // user changes cannot be in it, so the plug-in adds to that panel, when AutoCAD is idle with no
 // command running, a list of the commands (the current one chosen there) and Run, a split
 // button: On Selection (its main part), On Current Space, On Drawing, On Project, each sending
-// its command (AGLBRUNSELECTION...). Checked again every 2 s, since AutoCAD builds the ribbon
+// its command (Aga-RunSelection...). Checked again every 2 s, since AutoCAD builds the ribbon
 // again when the workspace changes; the list is made again when the commands change.
 
 using System;
@@ -141,10 +141,10 @@ namespace AggioLabs.Assistant.AutoCAD
                 Image = Image("Run_16.png"),
                 ToolTip = Texts.T("Runs the command chosen in the list: on the selection, the current space, the drawing or the project.", "Exécute la commande choisie dans la liste : sur la sélection, l'espace courant, le dessin ou le projet."),
             };
-            split.Items.Add(B(MyCommands.ScopeName(Scope.Selection), "AGLBRUNSELECTION"));
-            split.Items.Add(B(MyCommands.ScopeName(Scope.Space), "AGLBRUNSPACE"));
-            split.Items.Add(B(MyCommands.ScopeName(Scope.Drawing), "AGLBRUNDRAWING"));
-            split.Items.Add(B(MyCommands.ScopeName(Scope.Project), "AGLBRUNPROJECT"));
+            split.Items.Add(B(MyCommands.ScopeName(Scope.Selection), "Aga-RunSelection"));
+            split.Items.Add(B(MyCommands.ScopeName(Scope.Space), "Aga-RunSpace"));
+            split.Items.Add(B(MyCommands.ScopeName(Scope.Drawing), "Aga-RunDrawing"));
+            split.Items.Add(B(MyCommands.ScopeName(Scope.Project), "Aga-RunProject"));
             split.Current = split.Items[0];
             return split;
         }
