@@ -37,6 +37,9 @@ namespace AggioLabs.Assistant.AutoCAD
         static System.Windows.Controls.DockPanel _root;
         static readonly Guid Id = new Guid("d7fce523-5001-486b-8ff1-d92dc0d3bc3b");
 
+        // The palette was made once (Ask can show a card in it).
+        public static bool Ready => _ps != null && _view != null;
+
         public static void Show(string docs)
         {
             if (_ps == null)

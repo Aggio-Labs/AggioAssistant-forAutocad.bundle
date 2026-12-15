@@ -61,7 +61,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.3.0" />
+    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.3.1" GeneratePathProperty="true" />
   </ItemGroup>
 
   <!-- Compile only: AutoCAD gives its own assemblies at run time. -->
@@ -83,6 +83,17 @@
     </ItemGroup>
     <Copy SourceFiles="@(BundleFiles)" DestinationFolder="$(BundleDir)" />
     <Message Importance="high" Text="Copied @(BundleFiles->'%(Filename)%(Extension)') ($(TargetFramework)) to $(BundleDir)" />
+  </Target>
+
+  <!-- The stdio bridge of the core, for the agents outside AutoCAD (Agents.cs): carried by the
+       package under tools/bridge, for .NET 8 and later, so one copy serves both builds. -->
+  <Target Name="CopyBridge" AfterTargets="Build" Condition="'$(Configuration)' == 'Release' and '$(TargetFramework)' == 'net8.0-windows'">
+    <ItemGroup>
+      <BridgeFiles Include="$(PkgAggioLabs_Assistant_Core)/tools/bridge/**/*" />
+    </ItemGroup>
+    <Error Condition="'@(BridgeFiles)' == ''" Text="The package AggioLabs.Assistant.Core has no tools/bridge: take a version that carries the bridge (0.3.1 or later)." />
+    <Copy SourceFiles="@(BridgeFiles)" DestinationFolder="$(MSBuildThisFileDirectory)..\..\Contents\Win64\Bridge" SkipUnchangedFiles="true" />
+    <Message Importance="high" Text="Copied the bridge to Contents\Win64\Bridge" />
   </Target>
 
 </Project>

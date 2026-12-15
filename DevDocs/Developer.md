@@ -96,6 +96,8 @@ A Lisp program adds its tools while it is loaded, announced in each drawing with
 
 ## Commands
 
+**External agents** (`Agents.cs`): while *Allow external agents* is on (`Preferences.ExternalAgents` of the core), the plug-in starts the named pipe of the core (`Pipe.Start`, at startup and when the setting is turned on; `Pipe.Stop` when it is turned off and when AutoCAD closes). An agent reaches it through the bridge, `Contents/Win64/Bridge/AggioLabs.Assistant.Bridge.exe autocad`, copied from the package by the target `CopyBridge` of the project (`$(PkgAggioLabs_Assistant_Core)/tools/bridge`, built once for .NET 8 and later). The card of its connection (tool `connect`) goes to the palette whatever the mode, the palette shown for it (`AutoCadHost.Ask`). `Aga-Connect` turns the setting on, writes `.mcp.json` (`mcpServers.aggioassistant-autocad`, `type` `stdio`, the bridge and `["autocad"]`, the other servers kept), copies `claude mcp add ...`, lists the agents (`Clients.List`) and disconnects one (`Clients.Disconnect`). `Aga-Info` says whether they are on and who is connected.
+
 `Aga-Assistant` shows the palette, `Aga-Info` the state of the plug-in and whether a new version is out (`Updates.cs`: the latest release of this repository on GitHub, asked only then), `Aga-Help` the help in the language of AutoCAD (`Help.cs`, `LOCALE`). `Aga-Bubbles` opens the bubble diagram (`Bubbles.cs`), a web tool of its own in `Aggio-Labs/AggioBubbles`, published at its GitHub Pages address: the plug-in only opens its page in the default browser.
 
 ## Setup, release and uninstall

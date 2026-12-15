@@ -6,6 +6,10 @@ Ce que chaque version d'AggioAssistant pour AutoCAD vous apporte. Une version pa
 
 ## Prochaine
 
+### Nouveau : travailler dans AutoCAD depuis un dossier de projet
+
+Lancez Claude Code (avec votre propre abonnement) ou Codex dans votre dossier de projet, et il travaille dans les dessins ouverts dans AutoCAD, avec les fichiers et les instructions de ce dossier. Tapez `Aga-Connect` pour l'autoriser et préparer le dossier ; AutoCAD vous demande d'accepter chaque connexion dans la palette, et chaque changement garde sa carte. Désactivé tant que vous ne l'activez pas.
+
 ### Changement : les commandes s'appellent Aga-*
 
 Toutes les commandes d'AggioAssistant commencent maintenant par `Aga-` : `Aga-Assistant` ouvre la palette, `Aga-Settings`, `Aga-Info`, `Aga-Help`, `Aga-FixSelection`... Elles ne partagent plus leur préfixe avec les commandes d'AggioCad (`Agl-*`). Les anciens noms (`AGLBASSISTANT`...) disparaissent ; les boutons du ruban restent les mêmes.

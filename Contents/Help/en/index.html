@@ -58,6 +58,21 @@
 <li>Going from Claude to a local model, or back, starts a new chat.</li>
 </ul>
 
+<h2 id="external-agents">External Agents</h2>
+<p>An agent you run in a project folder, such as Claude Code with your own subscription or Codex, can work in the drawings open in AutoCAD, with the files and the instructions of that folder.</p>
+<ol>
+<li>Type <code>Aga-Connect</code> and allow external agents (or tick <em>Allow external agents</em> in <em>Settings</em> or in the menu of the palette). They are off when installed.</li>
+<li>Choose <em>Folder</em> and pick your project folder: AutoCAD writes its <code>.mcp.json</code>. Or choose <em>Copy</em> to copy the line <code>claude mcp add ...</code> to run in a terminal.</li>
+<li>Run <code>claude</code> in that folder. The first time, Claude Code asks whether to use the server <em>aggioassistant-autocad</em>.</li>
+<li>AutoCAD shows a card in the palette: the agent and its folder. Click <em>Allow</em> to let it in for this session of AutoCAD, or <em>Deny</em>.</li>
+</ol>
+<ul>
+<li>It reads the drawing freely, and each change is shown on a card with its name, as for the palette, and undone with one <code>U</code>. The Auto mode never lets an agent in without its card.</li>
+<li>No password or key is written anywhere: Windows lets in your own account only.</li>
+<li><code>Aga-Connect</code>, <em>Disconnect</em>, ends the connection of an agent; <em>Off</em> turns external agents off and disconnects them all.</li>
+<li>For Codex, add to its <code>config.toml</code>: <code>[mcp_servers.aggioassistant-autocad]</code>, <code>command</code> the path of <code>AggioLabs.Assistant.Bridge.exe</code> (in <code>Contents\Win64\Bridge</code> of the plug-in, as <em>Copy</em> shows it), <code>args = ["autocad"]</code>.</li>
+</ul>
+
 <h2>Commands</h2>
 <table>
 <tr><th>Command</th><th>What it does</th></tr>
@@ -74,6 +89,7 @@
 <tr><td><code>Aga-CleanLayers</code></td><td>Asks to clean up the layers</td></tr>
 <tr><td><code>Aga-CheckDrawing</code></td><td>Asks to check the drawing for common problems</td></tr>
 <tr><td><code>Aga-Settings</code></td><td>Shows every setting of the Assistant in one window</td></tr>
+<tr><td><code>Aga-Connect</code></td><td>Lets an agent of a project folder (Claude Code, Codex) work in AutoCAD, or disconnects it</td></tr>
 <tr><td><code>Aga-MyCommands</code></td><td>Writes, saves and runs your own requests to the Assistant</td></tr>
 <tr><td><code>Aga-Info</code></td><td>Shows the state of the Assistant and of Claude Code, and whether a new version is out</td></tr>
 <tr><td><code>Aga-Bubbles</code></td><td>Opens the bubble diagram of Aggio Labs in your browser</td></tr>

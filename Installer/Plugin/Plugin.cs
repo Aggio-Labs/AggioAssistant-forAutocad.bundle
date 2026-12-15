@@ -78,12 +78,14 @@ namespace AggioLabs.Assistant.AutoCAD
             try { Selection.Watch(); } catch { }
             Ribbon.Start();
             MyRibbon.Start();
+            Agents.Start();
         }
 
         // AutoCAD closes: Claude Code and the server with it.
         public void Terminate()
         {
             Palette.Close();
+            Agents.Stop();
             Server.Stop();
         }
     }
@@ -109,6 +111,7 @@ namespace AggioLabs.Assistant.AutoCAD
                 + "\n  Allow Lisp: " + (V("lisp") == "1" ? "on" : "off")
                 + "\n  Extensions: " + (V("extensions") == "" ? "none" : V("extensions"))
                 + "\n  Server: " + (V("server") == "" ? "not started" : "127.0.0.1:" + V("server"))
+                + "\n  External agents: " + Agents.Line()
                 + "\n  Update: " + Updates.Line(typeof(Plugin).Assembly.GetName().Version) + "\n");
         }
 
