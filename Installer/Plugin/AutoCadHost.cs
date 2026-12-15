@@ -88,6 +88,13 @@ namespace AggioLabs.Assistant.AutoCAD
         // only said on the command line.
         public string Ask(Card c)
         {
+            // The connection of an external agent (Agents.cs) is always asked, the Auto mode
+            // never passes it, and the palette is shown for it if it was not yet.
+            if (c.Tool == "connect")
+            {
+                if (!Palette.Ready) try { Host.OnMain(() => { Palette.Show(null); return true; }, 10000); } catch { }
+                return Palette.Ask(c);
+            }
             if (c.Tool == Auto.PlanTool || !Auto.Allows(c.Tool)) return Palette.Ask(c);
             Say("\nAggioAssistant (Auto): " + (string.IsNullOrEmpty(c.Title) ? c.Tool : c.Title) + (string.IsNullOrEmpty(c.Where) ? "" : " - " + c.Where));
             return "allow";
@@ -148,6 +155,13 @@ namespace AggioLabs.Assistant.AutoCAD
                     SettingsWindow.RefreshOpen();
                     Say(on ? "\nAllow Lisp on: the Assistant may run AutoLISP, each code approved in its palette." : "\nAllow Lisp off.");
                 },
+            },
+            new Toggle
+            {
+                Label = "Allow external agents",
+                Note = "Lets an agent of a project folder (Claude Code, Codex) ask to work in AutoCAD: each connection and each change approved here (Aga-Connect).",
+                Get = () => Agents.Allowed,
+                Set = on => Agents.Set(on),
             },
             new Toggle
             {

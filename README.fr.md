@@ -60,6 +60,7 @@ Claude Code tourne isolé, connecté avec le propre compte Claude de l'utilisate
 | `Aga-CleanLayers` | Demande de nettoyer les calques |
 | `Aga-CheckDrawing` | Demande de vérifier les problèmes courants du dessin |
 | `Aga-Settings` | Montre tous les réglages de l'Assistant dans une fenêtre |
+| `Aga-Connect` | Laisse un agent d'un dossier de projet (Claude Code, Codex) travailler dans AutoCAD, par le pont stdio |
 | `Aga-MyCommands` | Écrit, enregistre et exécute vos propres demandes |
 | `Aga-Info` | Montre l'état du plug-in et de Claude Code |
 | `Aga-Bubbles` | Ouvre l'organigramme à bulles d'Aggio Labs dans le navigateur |

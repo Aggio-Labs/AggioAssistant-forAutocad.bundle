@@ -6,6 +6,10 @@ What each version of AggioAssistant for AutoCAD brings you. A version not releas
 
 ## Next
 
+### New: work in AutoCAD from a project folder
+
+Run Claude Code (with your own subscription) or Codex in your project folder, and it works in the drawings open in AutoCAD, with the files and the instructions of that folder. Type `Aga-Connect` to allow it and to set up the folder; AutoCAD asks you to accept each connection in the palette, and each change still gets its card. Off until you turn it on.
+
 ### Change: the commands are named Aga-*
 
 Every command of AggioAssistant now starts with `Aga-`: `Aga-Assistant` opens the palette, `Aga-Settings`, `Aga-Info`, `Aga-Help`, `Aga-FixSelection`... They no longer share a prefix with the commands of AggioCad (`Agl-*`). The former names (`AGLBASSISTANT`...) are gone; the buttons of the ribbon are the same.

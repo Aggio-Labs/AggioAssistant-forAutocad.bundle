@@ -58,6 +58,21 @@
 <li>Passer de Claude à un modèle local, ou l'inverse, commence une nouvelle conversation.</li>
 </ul>
 
+<h2 id="agents-externes">Agents externes</h2>
+<p>Un agent que vous lancez dans un dossier de projet, comme Claude Code avec votre propre abonnement ou Codex, peut travailler dans les dessins ouverts dans AutoCAD, avec les fichiers et les instructions de ce dossier.</p>
+<ol>
+<li>Tapez <code>Aga-Connect</code> et autorisez les agents externes (ou cochez <em>Autoriser les agents externes</em> dans <em>Réglages</em> ou dans le menu de la palette). Ils sont désactivés à l'installation.</li>
+<li>Choisissez <em>Folder</em> puis votre dossier de projet : AutoCAD y écrit son <code>.mcp.json</code>. Ou choisissez <em>Copy</em> pour copier la ligne <code>claude mcp add ...</code> à lancer dans un terminal.</li>
+<li>Lancez <code>claude</code> dans ce dossier. La première fois, Claude Code demande s'il peut utiliser le serveur <em>aggioassistant-autocad</em>.</li>
+<li>AutoCAD montre une carte dans la palette : l'agent et son dossier. Cliquez sur <em>Autoriser</em> pour le laisser entrer pour cette session d'AutoCAD, ou sur <em>Refuser</em>.</li>
+</ol>
+<ul>
+<li>Il lit le dessin librement, et chaque changement est montré sur une carte avec son nom, comme pour la palette, et s'annule d'un <code>U</code>. Le mode auto ne laisse jamais entrer un agent sans sa carte.</li>
+<li>Aucun mot de passe ni aucune clé n'est écrit nulle part : Windows ne laisse entrer que votre propre compte.</li>
+<li><code>Aga-Connect</code>, <em>Disconnect</em>, met fin à la connexion d'un agent ; <em>Off</em> désactive les agents externes et les déconnecte tous.</li>
+<li>Pour Codex, ajoutez à son <code>config.toml</code> : <code>[mcp_servers.aggioassistant-autocad]</code>, <code>command</code> le chemin de <code>AggioLabs.Assistant.Bridge.exe</code> (dans <code>Contents\Win64\Bridge</code> du plug-in, tel que <em>Copy</em> l'affiche), <code>args = ["autocad"]</code>.</li>
+</ul>
+
 <h2>Commandes</h2>
 <table>
 <tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
@@ -74,6 +89,7 @@
 <tr><td><code>Aga-CleanLayers</code></td><td>Demande de nettoyer les calques</td></tr>
 <tr><td><code>Aga-CheckDrawing</code></td><td>Demande de vérifier les problèmes courants du dessin</td></tr>
 <tr><td><code>Aga-Settings</code></td><td>Montre tous les réglages de l'Assistant dans une fenêtre</td></tr>
+<tr><td><code>Aga-Connect</code></td><td>Laisse un agent d'un dossier de projet (Claude Code, Codex) travailler dans AutoCAD, ou le déconnecte</td></tr>
 <tr><td><code>Aga-MyCommands</code></td><td>Écrit, enregistre et exécute vos propres demandes à l'Assistant</td></tr>
 <tr><td><code>Aga-Info</code></td><td>Montre l'état de l'Assistant et de Claude Code, et si une nouvelle version est sortie</td></tr>
 <tr><td><code>Aga-Bubbles</code></td><td>Ouvre l'organigramme à bulles d'Aggio Labs dans votre navigateur</td></tr>

@@ -60,6 +60,7 @@ Claude Code runs isolated, signed in with the user's own Claude account, never w
 | `Aga-CleanLayers` | Asks to clean up the layers |
 | `Aga-CheckDrawing` | Asks to check the drawing for common problems |
 | `Aga-Settings` | Shows every setting of the Assistant in one window |
+| `Aga-Connect` | Lets an agent of a project folder (Claude Code, Codex) work in AutoCAD, through the stdio bridge |
 | `Aga-MyCommands` | Writes, saves and runs your own requests |
 | `Aga-Info` | Shows the state of the plug-in and of Claude Code |
 | `Aga-Bubbles` | Opens the bubble diagram of Aggio Labs in the browser |

@@ -17,7 +17,7 @@
 //
 // Aga-Settings (the Settings button of the ribbon, and the Settings button of the palette)
 // shows every setting of the Assistant in one window: the mode (Ask each change, Auto, Auto
-// with plan), Auto Lisp, Allow Lisp, then the help. Each choice is saved at once (Settings.cs),
+// with plan), Auto Lisp, Allow Lisp, Allow external agents, then the help. Each choice is saved at once (Settings.cs),
 // as the menu of the palette does, and what changes it elsewhere is shown when the window is
 // shown again. In the language of the AutoCAD installed (French or English), in the colours of
 // the palette (the theme the host gives, else plain colours).
@@ -135,6 +135,7 @@ namespace AggioLabs.Assistant.AutoCAD
         readonly RadioButton[] _modes = new RadioButton[3];
         readonly CheckBox _autoLisp = new CheckBox();
         readonly CheckBox _allowLisp = new CheckBox();
+        readonly CheckBox _agents = new CheckBox();
         bool _showing;
 
         SettingsWindow()
@@ -184,6 +185,12 @@ namespace AggioLabs.Assistant.AutoCAD
                     Bridge.Say(on ? "\nAuto Lisp on: in the Auto mode, AutoLISP runs without asking (with Allow Lisp on)." : "\nAuto Lisp off: AutoLISP is asked each time.");
                 });
 
+            p.Children.Add(Heading(Texts.T("External agents", "Agents externes")));
+            Check(p, _agents, Texts.T("Allow external agents", "Autoriser les agents externes"),
+                Texts.T("Lets an agent of a project folder (Claude Code, Codex) ask to work in AutoCAD: each connection and each change approved in the palette (Aga-Connect). Off when installed.",
+                        "Permet à un agent d'un dossier de projet (Claude Code, Codex) de demander à travailler dans AutoCAD : chaque connexion et chaque changement approuvés dans la palette (Aga-Connect). Désactivé à l'installation."),
+                on => Agents.Set(on));
+
             var buttons = new DockPanel { Margin = new Thickness(0, 12, 0, 0), LastChildFill = false };
             var help = new Button { Content = Texts.T("Open Docs", "Ouvrir l'aide"), Padding = new Thickness(10, 2, 10, 2) };
             help.Click += (s, e) => { try { Help.Open(); } catch { } };
@@ -205,6 +212,7 @@ namespace AggioLabs.Assistant.AutoCAD
             _allowLisp.IsChecked = Settings.AllowLisp;
             _autoLisp.IsChecked = Settings.AutoLisp;
             _autoLisp.IsEnabled = Settings.AllowLisp;
+            _agents.IsChecked = Agents.Allowed;
             _showing = false;
         }
 

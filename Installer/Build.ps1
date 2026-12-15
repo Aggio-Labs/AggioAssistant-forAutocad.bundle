@@ -39,6 +39,7 @@ if (-not $python) { throw 'Python 3 not found: it writes the CUIx (Installer/Rib
 if ($LASTEXITCODE -ne 0) { throw 'Installer/Ribbon/BuildRibbon.py failed.' }
 foreach ($f in 'Contents/Win64/Net8/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net8/AggioLabs.Assistant.Core.dll',
                'Contents/Win64/Net10/AggioLabs.Assistant.AutoCAD.dll', 'Contents/Win64/Net10/AggioLabs.Assistant.Core.dll',
+               'Contents/Win64/Bridge/AggioLabs.Assistant.Bridge.exe',
                'Contents/Resources/AggioAssistant.lsp', 'Contents/Resources/AggioAssistant.cuix',
                'Contents/Resources/AggioAssistant.Ribbon.fr.csv',
                'Contents/Help/en/index.html', 'Contents/Help/fr/index.html') {
