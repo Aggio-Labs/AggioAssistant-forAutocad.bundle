@@ -24,9 +24,11 @@
 ;;  same tests run on every branch. AGGIO_TEST_CLAUDE=1 also sends one request to Claude
 ;;  (Run), with the user's own Claude Code.
 
-(defun agt:fn (name / f)
-  (setq f (eval (read (strcat agt:pre name))))
-  (if (member (type f) '(SUBR USUBR EXRXSUBR)) f)
+;; The symbol of the function, not its value: apply refuses the value of a function of
+;; .NET (EXRXSUBR, "bad function"), but takes its symbol.
+(defun agt:fn (name / s)
+  (setq s (read (strcat agt:pre name)))
+  (if (member (type (eval s)) '(SUBR USUBR EXRXSUBR)) s)
 )
 
 (defun agt:str (x) (if (= 'STR (type x)) x (vl-prin1-to-string x)))
@@ -74,6 +76,8 @@
 (defun agt:run (/ ev call r)
   (setq agt:pre (if (eval (read "Aga:Eval")) "Aga:" "Agl:"))
   (setq ev (agt:fn "Eval") call (agt:fn "Call"))
+  (if ev (setq ev (eval ev)))
+  (if call (setq call (eval call)))
 
   ;; ---- the Lisp side (AggioAssistant.lsp) ----
   (agt:case "lsp.loaded" '(lambda () (if (and ev call) (strcat "pass:prefix " agt:pre) "AggioAssistant.lsp is not loaded: no Eval or Call.")))

@@ -171,8 +171,33 @@ namespace AggioLabs.Assistant.AutoCAD.Tests
                     tab = rb?.Tabs.FirstOrDefault(t => (t.Id ?? "").EndsWith("RBN_AGLB_TAB", StringComparison.OrdinalIgnoreCase)
                                                     || (t.Title ?? "").Contains("AggioAssistant"));
                     return tab != null;
-                }, 20000);
-                if (!found) return Autodesk.Windows.ComponentManager.Ribbon == null ? "The ribbon is not shown in this AutoCAD." : "No tab RBN_AGLB_TAB nor AggioAssistant on the ribbon.";
+                }, 60000);
+                if (!found)
+                {
+                    // The partial menus load after AutoCAD starts: say which tabs were there.
+                    var tabs = C.Main(() => string.Join(", ", Autodesk.Windows.ComponentManager.Ribbon?.Tabs.Where(t => t.IsVisible && !t.IsContextualTab).Select(t => t.Title) ?? new string[0]));
+                    var groups = C.Main(() =>
+                    {
+                        try
+                        {
+                            var names = new List<string>();
+                            foreach (dynamic g in ((dynamic)AcApp.AcadApplication).MenuGroups)
+                            {
+                                string n = g.Name;
+                                names.Add(n.StartsWith("AGGIO") ? n + " (" + (string)g.MenuFileName + ")" : n);
+                            }
+                            return string.Join(", ", names);
+                        }
+                        catch (System.Exception e) { return "? " + e.Message; }
+                    });
+                    C.Screenshot("ribbon-missing");
+                    // Does the tab come once the workspace is set again (the ribbon built before
+                    // the partial menus were loaded)?
+                    try { C.Main(() => { AcApp.SetSystemVariable("WSCURRENT", AcApp.GetSystemVariable("WSCURRENT")); return true; }); } catch { }
+                    if (C.WaitFor(() => Autodesk.Windows.ComponentManager.Ribbon?.Tabs.Any(t => (t.Id ?? "").EndsWith("RBN_AGLB_TAB", StringComparison.OrdinalIgnoreCase) && t.IsVisible) == true, 15000))
+                        groups += "; the tab came once WSCURRENT was set again";
+                    return Autodesk.Windows.ComponentManager.Ribbon == null ? "The ribbon is not shown in this AutoCAD." : "No tab RBN_AGLB_TAB nor AggioAssistant on the ribbon after 60 s (tabs shown: " + tabs + "; menu groups: " + groups + "), see screens\\ribbon-missing.png.";
+                }
                 return C.Main(() => "pass:" + tab.Title + ", panels: " + string.Join(", ", tab.Panels.Select(p => p.Source?.Title)));
             });
             if (tab == null) return;
@@ -417,16 +442,23 @@ namespace AggioLabs.Assistant.AutoCAD.Tests
             C.Case("tools.get_selection", "get_selection gives the objects the user selected", () =>
             {
                 if (line == null) return "skip: no line";
-                C.InCommand((d, ed) =>
+                // Selected as the user does, between commands: a selection made inside a command
+                // context is cleared when that context ends.
+                C.Main(() =>
                 {
-                    var db = d.Database;
-                    if (!db.TryGetObjectId(new Handle(Convert.ToInt64(line, 16)), out var id)) throw new InvalidOperationException("No object " + line);
-                    ed.SetImpliedSelection(new[] { id });
-                    return System.Threading.Tasks.Task.CompletedTask;
+                    var d = AcApp.DocumentManager.MdiActiveDocument;
+                    if (!d.Database.TryGetObjectId(new Handle(Convert.ToInt64(line, 16)), out var id)) throw new InvalidOperationException("No object " + line);
+                    using (d.LockDocument()) d.Editor.SetImpliedSelection(new[] { id });
+                    return true;
                 });
                 System.Threading.Thread.Sleep(500);
                 var t = Call("get_selection", "{}").Text();
-                C.InCommand((d, ed) => { ed.SetImpliedSelection(new ObjectId[0]); return System.Threading.Tasks.Task.CompletedTask; });
+                C.Main(() =>
+                {
+                    var d = AcApp.DocumentManager.MdiActiveDocument;
+                    using (d.LockDocument()) d.Editor.SetImpliedSelection(new ObjectId[0]);
+                    return true;
+                });
                 return t.Contains(line) ? "" : "The line " + line + " is not in the answer: " + Cut(t);
             });
 
@@ -446,32 +478,54 @@ namespace AggioLabs.Assistant.AutoCAD.Tests
             {
                 int before = Total(Layer);
                 Autodesk.AutoCAD.ApplicationServices.Document first = C.Main(() => AcApp.DocumentManager.MdiActiveDocument), second = null;
+                var errs = new System.Collections.Concurrent.ConcurrentBag<string>();
+                // A drawing is switched in the application context only (eDocumentSwitchDisabled
+                // otherwise), which runs once the main thread is free: wait for it here.
                 U.OnAsk = () =>
                 {
-                    second = C.Main(() =>
+                    C.Main(() =>
                     {
-                        Autodesk.AutoCAD.ApplicationServices.Document d = null;
-                        foreach (var dwt in new[] { "acad.dwt", "acadiso.dwt", "" })
-                            try { d = AcApp.DocumentManager.Add(dwt); break; } catch { }
-                        if (d != null) AcApp.DocumentManager.MdiActiveDocument = d;
-                        return d;
+                        AcApp.DocumentManager.ExecuteInApplicationContext(_ =>
+                        {
+                            Autodesk.AutoCAD.ApplicationServices.Document d = null;
+                            foreach (var dwt in new[] { "acad.dwt", "acadiso.dwt", "" })
+                                try { d = AcApp.DocumentManager.Add(dwt); break; } catch { }
+                            if (d == null) return;
+                            if (AcApp.DocumentManager.MdiActiveDocument != d)
+                                try { AcApp.DocumentManager.MdiActiveDocument = d; } catch (System.Exception e) { errs.Add("activate second: " + e.Message); }
+                            second = d;
+                        }, null);
+                        return true;
                     });
+                    C.WaitFor(() => second != null && AcApp.DocumentManager.MdiActiveDocument == second, 20000);
                 };
                 ToolCalls.Answer a;
                 try { a = Call("create_entities", "{\"items\":[{\"type\":\"point\",\"layer\":\"" + Layer + "\",\"position\":[0,-120]}]}"); }
                 finally
                 {
                     U.OnAsk = null;
+                    // Closing the second drawing gives the first one back: done when AutoCAD is
+                    // idle (Application.Idle), since the second drawing is still busy right
+                    // after the refused change ("Drawing is busy", eDocumentSwitchDisabled).
                     C.Main(() =>
                     {
-                        if (first != null) AcApp.DocumentManager.MdiActiveDocument = first;
-                        if (second != null) AcApp.DocumentManager.ExecuteInApplicationContext(_ => { try { second.CloseAndDiscard(); } catch { } }, null);
+                        EventHandler idle = null;
+                        idle = (s, e) =>
+                        {
+                            AcApp.Idle -= idle;
+                            try { second?.CloseAndDiscard(); } catch (System.Exception x) { errs.Add("close second: " + x.Message); }
+                            if (first != null && AcApp.DocumentManager.MdiActiveDocument != first)
+                                try { AcApp.DocumentManager.MdiActiveDocument = first; } catch (System.Exception x) { errs.Add("activate first: " + x.Message); }
+                        };
+                        AcApp.Idle += idle;
                         return true;
                     });
-                    C.WaitFor(() => AcApp.DocumentManager.MdiActiveDocument == first, 10000);
+                    C.WaitFor(() => AcApp.DocumentManager.MdiActiveDocument == first, 20000);
                 }
-                if (second == null) return "skip: could not open a second drawing";
+                if (second == null) return "skip: could not open a second drawing" + (errs.Count > 0 ? " (" + string.Join("; ", errs) + ")" : "");
                 if (!a.IsError) return "The change ran in a drawing the user did not approve.";
+                if (!C.Main(() => AcApp.DocumentManager.MdiActiveDocument == first))
+                    return "The first drawing did not come back: the count cannot be checked (" + string.Join("; ", errs) + "). The change was refused: " + Cut(a.Text());
                 return Total(Layer) == before ? "pass:" + Cut(a.Text()) : "Objects were made anyway.";
             });
         }
