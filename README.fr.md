@@ -76,6 +76,7 @@ Le préfixe `AGLB` est provisoire, en attendant son enregistrement auprès d'Aut
 | `Installer/Ribbon` | L'onglet du ruban : `Ribbon.csv`, ses icônes et traductions, `BuildRibbon.py` |
 | `Installer/Docs` | `BuildSite.py`, le site de la documentation |
 | `Installer/Build.ps1`, `Setup.iss` | Le setup (Inno Setup 6) |
+| `Installer/Tests` | Le banc de tests : essaie le plug-in dans AutoCAD sans personne au clavier (`Run-AutoCADTests.ps1`, [son README](Installer/Tests/README.md)) |
 | `DevDocs` | Les docs développeur |
 
 ## Construire

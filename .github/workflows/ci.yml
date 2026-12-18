@@ -36,6 +36,13 @@ jobs:
         shell: pwsh
         run: ./Installer/Build.ps1
 
+      - name: Build the test bench and check the files of the bundle
+        shell: pwsh
+        run: |
+          dotnet build Installer/Tests/AutoCAD -c Release
+          if ($LASTEXITCODE -ne 0) { throw 'The test bench did not build.' }
+          ./Installer/Tests/Run-AutoCADTests.ps1 -StaticOnly -Out "$env:RUNNER_TEMP/tests"
+
       - name: Commit the built files to the branch
         if: github.event_name == 'push' && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/')
         shell: pwsh

@@ -7,3 +7,6 @@ obj/
 .vs/
 __pycache__/
 Releases/
+# The logs of the error reports of AutoCAD, written in its working folder when the test
+# bench starts it from the clone.
+ErrorReports/

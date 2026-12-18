@@ -1,0 +1,43 @@
+<!--
+  AggioLabs.Assistant.AutoCAD.Tests - the test bench of AggioAssistant in AutoCAD itself.
+
+  Never part of the bundle: Run-AutoCADTests.ps1 builds it into a folder of its own, outside the
+  repository, and NETLOADs it in an AutoCAD started for the tests only. Its command
+  AgaTest-Run calls the tools of the plug-in as Claude does (ToolCalls.Run of the core, the
+  approvals and their cards included), answers the cards as a test user would, checks the
+  drawing, and writes its report (README.md of this folder).
+
+    dotnet build -c Release -f net10.0-windows   (AutoCAD 2027)
+    dotnet build -c Release -f net8.0-windows    (AutoCAD 2025 and 2026)
+
+  It uses the core and the API of AutoCAD the plug-in loaded: nothing of them is copied beside it.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0-windows;net10.0-windows</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Library</OutputType>
+    <AssemblyName>AggioLabs.Assistant.AutoCAD.Tests</AssemblyName>
+    <RootNamespace>AggioLabs.Assistant.AutoCAD.Tests</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.0</Version>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The lowest version the plug-in may load: the core it loaded is used at run time. -->
+    <PackageReference Include="AggioLabs.Assistant.Core" Version="0.3.0" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="25.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="AutoCAD.NET" Version="26.0.0" ExcludeAssets="runtime" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>
