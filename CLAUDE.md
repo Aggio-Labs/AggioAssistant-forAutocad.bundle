@@ -54,6 +54,13 @@ Split as DynALisp is (DynALisp.bundle, DynALisp, DynALisp.docs):
 
 *Why: a tab of its own, as DynALisp, leaves room for the tools to come and is found at once, and the App Store may still get its panel on the Add-ins tab; the App Store asks for a SeriesMax; the ribbon changed during a command froze AutoCAD in DynALisp; AutoCAD 2027 is not binary compatible with 2025 and 2026; a clone that runs as it is lets the plug-in be tried and updated with a `git pull`, without uninstalling and installing a setup each time; a setup copied over a clone would leave files git no longer knows.*
 
+## Tests
+
+- The test bench (`Installer/Tests`, its README) tries the plug-in in AutoCAD itself, with nobody at the keyboard: `pwsh Installer/Tests/Run-AutoCADTests.ps1` checks the files, the Lisp side in accoreconsole, then every tool in an AutoCAD of its own, and writes `summary.md`. A change of the plug-in is run through it on a computer with AutoCAD before it is merged; a new tool or command gets its case in the same change. CI runs its checks of the files (`-StaticOnly`) and builds the bench.
+- The bench answers the cards in place of the user only in the AutoCAD it starts, through a host of its own put before the plug-in's for the time of the tests (`TestUser.cs`): it is never part of the bundle, never loaded by `PackageContents.xml`, and never turns on Allow Lisp or the Auto mode. What it cannot judge (the pictures marked REVIEW, the cards in the palette, a real conversation) stays for a person.
+
+*Why: Samuel asked (2026-12-18) that an AI run the AutoCAD tests in his place, so the work moves on without him; the approvals stay whole, since only a test drawing, closed without saving, is changed.*
+
 ## Git
 
 - Branches have descriptive names: `feature/<name>`, `fix/<name>` or `refactor/<name>`, in lower case with hyphens, made from `main`. `main` always builds.

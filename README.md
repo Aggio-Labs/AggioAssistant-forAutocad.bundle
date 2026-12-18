@@ -76,6 +76,7 @@ The `AGLB` prefix is provisional until it is registered with Autodesk.
 | `Installer/Ribbon` | The tab of the ribbon: `Ribbon.csv`, its icons and translations, `BuildRibbon.py` |
 | `Installer/Docs` | `BuildSite.py`, the docs website |
 | `Installer/Build.ps1`, `Setup.iss` | The setup (Inno Setup 6) |
+| `Installer/Tests` | The test bench: tries the plug-in in AutoCAD with nobody at the keyboard (`Run-AutoCADTests.ps1`, [its README](Installer/Tests/README.md)) |
 | `DevDocs` | The Developer docs |
 
 ## Build
